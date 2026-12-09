@@ -42,7 +42,7 @@ export const Portfolio: React.FC = () => {
     <Section
       id="work"
       title="Selected Work"
-      subtitle="Case studies in sales enablement, technical training, medical education and compliance: the problem, what I designed, and what changed."
+      subtitle="Case studies in sales enablement, content governance and compliance training: the problem, what I designed, and what changed."
     >
       {/* 1. Main Grid View */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">

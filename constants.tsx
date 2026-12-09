@@ -191,87 +191,6 @@ export const PROJECTS: Project[] = [
     detailImages: [],
   },
   {
-    id: 17,
-    title: "Product Training: eLab Analyzer",
-    category: "Technical Training",
-    year: "2023",
-    description: "An interactive hardware guide that simplifies complex machinery operation for new lab technicians.",
-    image: "https://i.imgur.com/CVYi306.png",
-    imageAlt: "Interactive training screen for the eLab Analyzer diagnostic equipment.",
-    role: "Lead Instructional Designer",
-    timeline: "3 months",
-    tools: ["Articulate Storyline", "Adobe Illustrator", "Blender"],
-    overview: "The eLab Analyzer is a sophisticated piece of medical diagnostic equipment. New technicians were struggling to understand the port configurations and maintenance protocols using only paper manuals. This project transformed the technical documentation into an interactive, 3D-style exploration guide.",
-    challenges: [
-      {
-        title: "Cognitive overload",
-        description: "Technicians were overwhelmed by the density of information in the 200-page manual."
-      },
-      {
-        title: "No access to the equipment",
-        description: "Training often happened before technicians had physical access to the machine."
-      }
-    ],
-    detailImages: [
-      "https://i.imgur.com/CVYi306.png",
-      "https://i.imgur.com/MfGsZya.png"
-    ]
-  },
-  {
-    id: 13,
-    title: "Onboarding Learning Path Journey",
-    category: "Gamification",
-    year: "2024",
-    description: "A visual, gamified roadmap for employee onboarding and certification progression.",
-    image: "https://i.imgur.com/YI8rznF.png",
-    imageAlt: "Gamified onboarding roadmap with milestones and achievements.",
-    role: "L&D Program Manager",
-    timeline: "2 months",
-    tools: ["Replit", "Rise 360", "Photoshop"],
-    overview: "New hires lacked a clear onboarding structure during their first 90 days. I designed a 'Hero's Journey' themed learning path that visually tracked progress, unlocked achievements and gave new hires clear milestones.",
-    challenges: [
-      {
-        title: "Lack of engagement",
-        description: "Traditional checklists didn't motivate new hires to complete training."
-      },
-      {
-        title: "Visibility",
-        description: "Managers had no easy way to see where their new hires were getting stuck."
-      }
-    ],
-    detailImages: [
-      "https://i.imgur.com/KiF1h7f.gif",
-      "https://i.imgur.com/L7wunp5.png"
-    ]
-  },
-  {
-    id: 3,
-    title: "Neuroscience for Social Work Practice",
-    category: "Medical Education",
-    year: "2023",
-    description: "Scientific infographic series simplifying complex biological processes for social workers.",
-    image: "https://i.imgur.com/ieS005Y.png",
-    imageAlt: "Infographic explaining adolescent brain development.",
-    role: "Visual Designer & SME Liaison",
-    timeline: "2 months",
-    tools: ["Adobe Creative Suite", "Articulate 360"],
-    overview: "Social workers needed to understand the biological basis of adolescent behavior to better serve their clients. I collaborated with neuroscientists to translate dense academic papers into accessible, visually compelling infographics and microlearning modules.",
-    challenges: [
-      {
-        title: "Complex jargon",
-        description: "Converting PhD-level terminology into actionable insights for field workers."
-      },
-      {
-        title: "Visual abstraction",
-        description: "Accurately representing brain development stages without oversimplifying the science."
-      }
-    ],
-    detailImages: [
-      "https://i.imgur.com/ieS005Y.png",
-      "https://i.imgur.com/GmHXEmH.png"
-    ]
-  },
-  {
     id: 9,
     title: "Hand Hygiene Microlearning",
     category: "Compliance Training",
@@ -279,7 +198,7 @@ export const PROJECTS: Project[] = [
     description: "A visual tutorial and job aids that replaced a dry, click-next compliance module for medical staff.",
     image: "https://i.imgur.com/TGvi6Cm.png",
     imageAlt: "Illustrated tutorial pairing each handwashing step with its instruction.",
-    role: "E-Learning Developer",
+    role: "Learning Experience Designer",
     timeline: "6 weeks",
     tools: ["Storyline 360", "Vyond", "Audacity"],
     overview: "Typical compliance training is a dry, click-next experience. I redesigned the handwashing module as a highly visual tutorial that pairs each correct technique with its instructional concept at the moment it's shown.",

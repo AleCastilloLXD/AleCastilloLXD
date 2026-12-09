@@ -194,14 +194,14 @@ export const PROJECTS: Project[] = [
     id: 9,
     title: "Hand Hygiene Microlearning",
     category: "Compliance Training",
-    year: "2022",
+    year: "MedTrainer project · Recreated 2026",
     description: "A visual tutorial and job aids that replaced a dry, click-next compliance module for medical staff.",
     image: "/hand-hygiene-cover.webp",
     imageAlt: "Illustrated tutorial pairing each handwashing step with its instruction.",
     role: "Learning Experience Designer",
     timeline: "6 weeks",
-    tools: ["Storyline 360", "Vyond", "Audacity"],
-    overview: "Typical compliance training is a dry, click-next experience. I redesigned the handwashing module as a highly visual tutorial that pairs each correct technique with its instructional concept at the moment it's shown.",
+    tools: ["Storyline 360", "Vyond", "Audacity", "Vector illustration", "NotebookLM (recreation prototype)"],
+    overview: "Typical compliance training is a dry, click-next experience. I redesigned the handwashing module as a highly visual tutorial that pairs each correct technique with its instructional concept at the moment it's shown. The original files stayed with MedTrainer, so the visuals shown here are a 2026 recreation for my portfolio, following the same design steps.",
     challenges: [
       {
         title: "Passive compliance training",
@@ -212,7 +212,7 @@ export const PROJECTS: Project[] = [
         description: "Staff needed a quick reminder at the point of care, not just during the course."
       }
     ],
-    solution: "A microlearning tutorial plus printable job aids, so the technique stays visible where staff actually wash their hands.",
+    solution: "A microlearning tutorial plus printable job aids, so the technique stays visible where staff actually wash their hands. In the original, I designed every visual myself with vector illustrations. For this recreation, I prototyped the visual approach with NotebookLM, then produced the final screens with stock imagery.",
     detailImages: [
       "/hand-hygiene-1.webp",
       "/hand-hygiene-2.webp"

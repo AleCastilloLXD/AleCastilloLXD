@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+<title id="t">Enablement Content Migration</title><desc id="d">Four steps: audit partner content, decide what stays with partners and the Enablement team, set naming and governance standards, test the SCORM migration and plan what moves, updates or gets rebuilt.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#020617"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#g)"/>
+<circle cx="1450" cy="120" r="260" fill="#14b8a6" opacity="0.08"/><circle cx="150" cy="820" r="220" fill="#2563eb" opacity="0.08"/>
+<text x="800" y="170" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28" font-weight="600" fill="#2dd4bf" letter-spacing="6">CONTENT GOVERNANCE CASE STUDY</text>
+<text x="800" y="245" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="58" font-weight="700" fill="#f8fafc">From content chaos to one source of truth</text>
+<rect x="145" y="380" width="290" height="300" rx="24" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+<text x="175" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#2dd4bf">01</text>
+<text x="175" y="515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="700" fill="#f8fafc">Audit</text>
+<text x="175" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#cbd5e1">Inventory of all</text>
+<text x="175" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#cbd5e1">partner content</text>
+<path d="M447 530 l26 0 m-10 -10 l10 10 l-10 10" stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="485" y="380" width="290" height="300" rx="24" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+<text x="515" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#2dd4bf">02</text>
+<text x="515" y="515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="700" fill="#f8fafc">Decide</text>
+<text x="515" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#cbd5e1">Keep or retire, with</text>
+<text x="515" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#cbd5e1">partners and team</text>
+<path d="M787 530 l26 0 m-10 -10 l10 10 l-10 10" stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="825" y="380" width="290" height="300" rx="24" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+<text x="855" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#2dd4bf">03</text>
+<text x="855" y="515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="700" fill="#f8fafc">Govern</text>
+<text x="855" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#cbd5e1">Naming rules for</text>
+<text x="855" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#cbd5e1">files and folders</text>
+<path d="M1127 530 l26 0 m-10 -10 l10 10 l-10 10" stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1165" y="380" width="290" height="300" rx="24" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+<text x="1195" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#2dd4bf">04</text>
+<text x="1195" y="515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="700" fill="#f8fafc">Migrate</text>
+<text x="1195" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#cbd5e1">Test SCORM: reuse,</text>
+<text x="1195" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#cbd5e1">update or rebuild</text>
+<text x="800" y="780" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" fill="#94a3b8">Highspot to Sana Labs · For AEs, SEs, Customer Success and partners</text></svg>

@@ -26,13 +26,13 @@ export const PROJECTS: Project[] = [
     id: 21,
     title: "Sales Readiness Program: From Calls to Closed Deals",
     category: "Sales Enablement",
-    year: "Global SaaS company",
+    year: "Global SaaS company · NORAM & EMEA",
     description: "A diagnostic built from real Gong calls revealed why sellers weren't closing, and led to a new onboarding program and team-wide refresher.",
     image: "/case-sales-readiness.svg",
     imageAlt: "Diagram of the program: diagnose with Gong call simulations, find the gap, build onboarding and job aids, practice in MindTickle, close deals.",
     role: "Global Enablement Learning Experience Designer",
-    timeline: "Diagnostic and rollout over several months",
-    tools: ["Gong call recordings", "MindTickle", "Call simulations", "Job aids"],
+    timeline: "4 months, diagnostic to rollout",
+    tools: ["Gong call recordings", "MindTickle", "Call simulations", "Job aids", "Microlearning"],
     overview: "At a global tax compliance SaaS company, sellers were reaching prospects and booking calls, but they weren't closing deals. Instead of guessing, we built a diagnostic first: a short course that put sellers through a simulated sales call, modeled on real Gong recordings.",
     challenges: [
       {
@@ -44,8 +44,8 @@ export const PROJECTS: Project[] = [
         description: "Sellers didn't know the product catalog in depth and had no job aids for quick lookups during live calls."
       }
     ],
-    solution: "We designed a more robust onboarding program for new hires and a refresher for AEs, BDRs, SDRs, SEs and CSMs, combining product catalog training, in-call job aids and recurring sales simulations in MindTickle.",
-    outcome: "Within a few months, sellers felt more confident in customer conversations, and that confidence translated into closed deals.",
+    solution: "We designed a more robust onboarding program for new hires and a refresher for AEs, BDRs, SDRs, SEs and CSMs, combining product catalog training, in-call job aids and recurring sales simulations in MindTickle. Alongside it, I designed a customer-centricity soft-skills refresher and trained reps on how partner platforms work, and we redesigned the BANT microlearning.",
+    outcome: "The job aids became a regular resource in most enablement trainings. Within a few months, sellers felt more confident in customer conversations, and that confidence translated into closed deals.",
     detailImages: [],
   },
   {
@@ -119,6 +119,76 @@ export const PROJECTS: Project[] = [
       label: "Try the Live Simulation",
       note: "Explore the simulation as a learner, then turn on Designer's Notes to see the instructional thinking behind each screen."
     },
+  },
+  {
+    id: 23,
+    title: "Enablement Content Migration: From Chaos to One Source of Truth",
+    category: "Content Governance",
+    year: "Identity security SaaS",
+    description: "Duplicate decks and unowned versions made enablement content impossible to trust. I audited partner content and set governance rules for the move from Highspot to Sana Labs.",
+    image: "/case-content-migration.svg",
+    imageAlt: "Diagram of the migration: audit partner content, decide what stays, set naming and governance rules, test the SCORM migration.",
+    role: "GTM Enablement Instructional Designer (partner content scope)",
+    timeline: "Migration planning and testing, 2026",
+    tools: ["Highspot", "Sana Labs", "SCORM", "Content audit", "Governance standards"],
+    overview: "Highspot had grown into a repository with no clear owner. Categories existed, but nobody centralized the content, so different people created their own versions of the same material. Searching for a deck returned several versions, and no one knew which was the most complete or current. The move to Sana Labs was a chance to modernize, organize and optimize the content for AEs, SEs, Customer Success and partners, not just copy the mess into a new platform.",
+    challenges: [
+      {
+        title: "Duplicate versions, no owner",
+        description: "Content couldn't be reused or kept up to date, because nobody could tell which version was the right one."
+      },
+      {
+        title: "Not everything could move as-is",
+        description: "Existing SCORM packages had to be tested before migration to know what could be reused, updated or rebuilt."
+      }
+    ],
+    solution: "I audited all partner content in Highspot and decided what stayed and what was retired together with partners, my manager and the Enablement team. I wrote governance documents, including naming conventions for files and folders, so the new platform wouldn't repeat the old problem. With the team, we tested whether our SCORM packages worked in Sana Labs and sorted every asset into move as-is, update or rebuild.",
+    outcome: "I left the company before the migration was completed, but the partner content inventory, keep/retire decisions, naming standards and migration plan were in place.",
+    decisions: {
+      eyebrow: "Behind the migration",
+      heading: "Three decisions that shaped the work",
+      items: [
+        {
+          title: "Let users shape the cut",
+          description: "Partners helped decide what stayed, because they knew which content they actually used."
+        },
+        {
+          title: "Governance before migration",
+          description: "Naming rules came first, so every contributor would follow the same structure from day one."
+        },
+        {
+          title: "Test before moving",
+          description: "Validating SCORM compatibility early showed what could be reused and avoided rebuilding content that still worked."
+        }
+      ]
+    },
+    detailImages: [],
+  },
+  {
+    id: 24,
+    title: "Biosafety Training: Making Dense Compliance Content Stick",
+    category: "Compliance Training",
+    year: "Hospital client",
+    description: "Custom, regulation-aligned Biosafety Level (BSL) e-learning for a hospital, with a design solution matched to each type of content and downloadable job aids.",
+    image: "/case-biosafety.svg",
+    imageAlt: "Diagram of the project: map content by type, match each need to a design solution, negotiate functional visuals, deliver on deadline with job aids.",
+    role: "Learning Experience Designer: QC across all modules, consistency across designers, downloadable job aids",
+    timeline: "Fixed client deadline, delivered alongside parallel projects",
+    tools: ["Articulate Storyline", "Adobe Creative Suite", "Motion graphics", "Infographic job aids"],
+    overview: "A hospital needed complete Biosafety Level (BSL) training that met specific regulatory standards. The content was dense: step-by-step procedures, many acronyms and technical terminology that staff had to remember and apply on the job. Several designers built the modules in parallel, on a fixed deadline.",
+    challenges: [
+      {
+        title: "Dense, high-stakes content",
+        description: "Procedures, acronyms and terminology all needed a different treatment to be remembered and applied correctly."
+      },
+      {
+        title: "3D wishes vs. a fixed deadline",
+        description: "The client asked for 3D scenarios that the timeline and the tools available at the time couldn't support."
+      }
+    ],
+    solution: "The team mapped the content by type and validated a solution for each with the client: procedure graphics, flip cards for acronyms, an interactive glossary, downloadable infographic job aids recapping each module, and reinforcement acknowledgements with case studies and short quizzes. We negotiated real photography, vector illustrations and simple motion graphics instead of 3D. My role: running QC rounds across every module, keeping modules built by different designers consistent, and developing the downloadable job aids.",
+    outcome: "A complete, regulation-aligned BSL course delivered on deadline, with a visual approach the client agreed to and job aids staff could keep after the course.",
+    detailImages: [],
   },
   {
     id: 17,

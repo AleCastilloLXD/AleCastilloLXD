@@ -165,6 +165,78 @@ export const PROJECTS: Project[] = [
     detailImages: [],
   },
   {
+    id: 25,
+    title: "The Front Desk: Privacy Under Pressure",
+    category: "Compliance Microlearning",
+    year: "2026 · Fictional case",
+    description: "A Rise-style microlearning course where front desk staff calm an upset family member while protecting a patient's privacy. Bilingual, keyboard friendly, with a two-meter trade-off and a rubric debrief.",
+    image: "/front-desk-cover.webp",
+    imageAlt: "Cover of The Front Desk course: an illustrated woman in a glowing circle beside the title Privacy Under Pressure and a Start course button.",
+    role: "Learning strategy, script (EN/ES), scenario and rubric design, visual direction, UX and AI-assisted build",
+    timeline: "Portfolio proof of concept",
+    tools: ["Scenario design", "HHS HIPAA guidance (45 CFR 164.510(b))", "HTML/CSS/JS", "AI-assisted coding", "WCAG 2.2 AA targets"],
+    overview: "A fictional, browser-native microlearning course for front desk and patient access staff at outpatient clinics. Lena arrives scared and angry, demanding to know why her brother Marco is having more tests. Across seven short lessons, in person and later on the phone, the learner has to lower her tension without disclosing anything Marco hasn't agreed to share.",
+    challenges: [
+      {
+        title: "The designed performance problem",
+        description: "Under emotional pressure, staff tend to either over-share to make the conflict stop, or shut down with \"I can't tell you anything, HIPAA,\" which escalates it. This is a fictional case, not a claim about any employer or client."
+      },
+      {
+        title: "Make an abstract rule feel like a real trade-off",
+        description: "Privacy rules are easy to recite and hard to apply when someone is yelling at the counter. The learner needs to feel why the fastest way to calm someone is often the riskiest."
+      }
+    ],
+    solution: "Seven lessons in a Rise-style flow: a briefing card, three in-person scenes, a care team chat, a phone call and a debrief. Every response moves two meters at once, Lena's tension and Marco's privacy, and over-sharing calms her for a moment but opens the door to the next demand. The debrief shows a tension timeline, flags each privacy breach and rates four behaviors (acknowledge, protect, offer a path, right-size) with the learner's own words quoted back. A Designer's Notes toggle explains the reasoning behind each lesson. English is the source language with a full Spanish localization.",
+    outcome: "Built as a working prototype with AI-assisted coding. Performance impact has not been measured; the accessibility section below lists exactly what has and hasn't been verified.",
+    decisions: {
+      eyebrow: "Behind the learning",
+      heading: "Three design decisions that shaped the experience",
+      items: [
+        {
+          title: "Two meters, one decision",
+          description: "Tension and privacy move together, so learners discover that strong responses lower the tension and keep privacy intact, instead of trading one for the other."
+        },
+        {
+          title: "Over-sharing has a visible cost",
+          description: "When the learner discloses too much, Lena calms down for a moment and then asks for more, showing why giving in doesn't end the conflict."
+        },
+        {
+          title: "The phone raises the stakes",
+          description: "The final scene moves to a phone call, where staff can't verify who they're talking to and earlier permission doesn't carry over to new information."
+        }
+      ]
+    },
+    accessibility: {
+      done: [
+        "Keyboard-only run-through: native buttons and radio groups, visible focus, and focus moved to the feedback after each response",
+        "Live announcements for tension and privacy changes; tension always shown with a text label, never color alone",
+        "Text contrast checked against WCAG 2.2 AA, including white text on gradients",
+        "Reflow at 320 px wide with no horizontal scrolling",
+        "Respects reduced-motion settings; no timers or auto-advance"
+      ],
+      next: [
+        "Screen reader testing with NVDA + Chrome and VoiceOver + Safari (macOS and iOS)",
+        "Text resize, 200% zoom and text spacing checks",
+        "Usability sessions with front desk staff, then a documented list of findings and fixes"
+      ]
+    },
+    detailImages: [
+      "/front-desk-arrival.webp",
+      "/front-desk-phone.webp",
+      "/front-desk-debrief.webp"
+    ],
+    detailCaptions: [
+      "Lesson 2: the learner acknowledges Lena's fear without confirming Marco is a patient. Both meters update with the response.",
+      "Lesson 6: two days later, Lena calls demanding Marco's results. Her portrait and the scene colors reflect her tension.",
+      "Debrief: an animated tension timeline flags each privacy breach, and four behaviors are rated with the learner's own words quoted back."
+    ],
+    link: {
+      href: "/front-desk/",
+      label: "Start the Course",
+      note: "Go through it as a learner, then turn on Designer's Notes to see the instructional thinking behind each lesson."
+    },
+  },
+  {
     id: 24,
     title: "Biosafety Training: Making Dense Compliance Content Stick",
     category: "Compliance Training",

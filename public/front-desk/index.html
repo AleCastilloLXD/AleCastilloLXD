@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Front Desk: Privacy Under Pressure</title>
+<meta name="claude:search" content="A bilingual scenario-based training simulation where front desk staff calm an upset family member while protecting a patient's privacy. Learners move through lessons from a top lesson menu, pick responses that move a tension meter and a privacy meter, then get a debrief with a rubric. Bright gradient app style with illustrated character portraits, like a Rise microlearning course.">
+<style>
+/* VOICE: friendly, confident microlearning app. IDEA: a Rise-style course on a clinic's front desk. PICTURE: Lena's portrait changes with her tension. COLOUR: teal + lime with yellow/orange for tension. LAYOUT: glass top bar with lesson chips, big lesson headers, one decision per lesson. */
+:root{color-scheme:light;
+  --teal:#35BBCA;--deep:#0191B4;--ink-teal:#016A85;--yellow:#F8D90F;--lime:#D3DD18;--orange:#FE7A15;--ink-orange:#A3480A;
+  --ink:#16323B;--muted:#4B5F66;--line:#DDEBEE;--soft:#EEF8F9;
+  --g-main:linear-gradient(135deg,#01495C 0%,#016A85 55%,#037690 100%);
+  --g-fresh:linear-gradient(135deg,#35BBCA 0%,#9BD36A 60%,#D3DD18 100%);
+  --g-warm:linear-gradient(135deg,#F8D90F 0%,#FE7A15 100%);
+  --shadow:0 12px 32px rgba(1,80,100,.14);--r:22px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:17px/1.6 "Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,#EDF8FA 0%,#F6F9EA 50%,#FFF6EC 100%);min-height:100vh;overflow-x:clip}
+button{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--ink-teal);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<style>
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28}
+.orbs i:nth-child(1){width:520px;height:520px;background:#35BBCA;left:-160px;top:-140px}
+.orbs i:nth-child(2){width:460px;height:460px;background:#D3DD18;right:-140px;top:30%}
+.orbs i:nth-child(3){width:420px;height:420px;background:#F8D90F;left:20%;bottom:-220px;opacity:.2}
+.glass{background:rgba(255,255,255,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(1,80,100,.10)}
+.nav{position:sticky;top:0;z-index:20;margin:12px clamp(10px,3vw,28px) 0;border-radius:20px;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+.nav .r1{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;border:0;background:none;cursor:pointer;padding:4px;font-size:1rem;text-align:left}
+.logo b{width:34px;height:34px;border-radius:10px;background:var(--g-main);display:grid;place-items:center;color:#fff;font-size:.9rem;flex:none}
+.nav .tools{display:flex;gap:8px;align-items:center}
+.tbtn{border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.8);color:var(--ink-teal);min-height:40px;box-shadow:inset 0 0 0 1.5px rgba(1,106,133,.35)}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.r2{display:flex;align-items:center;gap:12px}
+.lessons{list-style:none;margin:0;padding:2px;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1}
+.lessons li{scroll-snap-align:start;flex:none}
+.lessons button{position:relative;display:flex;gap:8px;align-items:center;border:0;border-radius:999px;padding:7px 14px 7px 7px;cursor:pointer;font-weight:600;font-size:.9rem;background:rgba(255,255,255,.7);white-space:nowrap;min-height:40px}
+.lessons button:hover:not([aria-disabled="true"]){background:#fff}
+.lessons button[aria-current="step"]{background:var(--g-main);color:#fff}
+.lessons button[aria-disabled="true"]{color:#5E757B;cursor:not-allowed;background:rgba(255,255,255,.35)}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;background:#E3F3F5;color:var(--ink-teal)}
+.done .dot{background:var(--teal);color:#06303B}
+[aria-current="step"] .dot{background:#fff;color:var(--ink-teal)}
+.pwrap{flex:none;width:120px}
+.prog{height:8px;border-radius:99px;background:rgba(1,106,133,.12);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--g-fresh);transition:width .5s ease}
+.prog-l{font-size:.75rem;font-weight:700;color:var(--muted);margin:4px 0 0}
+@media (max-width:640px){.pwrap{display:none}.logo span{display:none}.tbtn{padding:7px 12px;font-size:.85rem;white-space:nowrap}}
+</style>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="nav glass">
+  <div class="r1">
+    <button class="logo" id="homeBtn" type="button"><b>FD</b><span id="courseName"></span></button>
+    <div class="tools"><button class="tbtn" id="notesBtn" type="button" aria-pressed="false"></button><button class="tbtn" id="langBtn" type="button"></button></div>
+  </div>
+  <nav class="r2" id="side" aria-label="Course menu">
+    <ol class="lessons" id="lessons"></ol>
+    <div class="pwrap"><div class="prog" aria-hidden="true"><i id="progBar" style="width:0%"></i></div><p class="prog-l" id="progLabel"></p></div>
+  </nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<div class="sr-only" aria-live="polite" id="live"></div>
+
+<style>
+/* Cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,56px);padding:clamp(24px,5vw,64px) clamp(16px,5vw,72px) 20px;max-width:1240px;margin:0 auto}
+.orbit{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}
+.orbit .ring{position:absolute;inset:4%;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 40px rgba(53,187,202,.55),inset 0 0 40px rgba(211,221,24,.35)}
+.orbit .face{position:absolute;inset:15%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(1,80,100,.25)}
+.orbit .face img{width:100%;height:100%;object-fit:cover}
+.orbit .ic{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.15);animation:bob 4s ease-in-out 1}
+.orbit .ic svg{width:30px;height:30px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.kicker{display:inline-block;background:rgba(255,255,255,.75);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem;color:var(--ink-teal)}
+.cover h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:14px 0;font-weight:800;text-wrap:balance;color:var(--ink)}
+.cover .lead{font-size:1.12rem;max-width:34em;margin:0 0 18px;color:var(--muted)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 24px;padding:0;list-style:none}
+.feats li{text-align:center;font-weight:700;font-size:.88rem;border-radius:16px;padding:12px 8px}
+.feats svg{display:block;margin:0 auto 4px;width:24px;height:24px}
+.start{border:0;border-radius:999px;padding:16px 32px;font-weight:800;font-size:1.05rem;cursor:pointer;background:var(--g-main);color:#fff;box-shadow:0 12px 28px rgba(1,106,133,.35);min-height:52px}
+.fine{font-size:.82rem;color:var(--muted);margin-top:18px;max-width:40em}
+@media (max-width:820px){.cover{grid-template-columns:1fr}.orbit{max-width:300px}}
+.lgrid-wrap{max-width:1240px;margin:0 auto;padding:10px clamp(16px,5vw,72px) 50px}
+.lgrid-wrap h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 16px}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.lgrid{grid-template-columns:1fr}}
+.lcard{position:relative;border-radius:22px;padding:18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px;font:inherit;color:inherit}
+.lcard:hover:not([aria-disabled="true"]){transform:translateY(-3px);transition:transform .2s}
+.lcard[aria-disabled="true"]{cursor:not-allowed;background:rgba(255,255,255,.4)}
+.lcard .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:4px}
+.lcard .ico svg{width:24px;height:24px}
+.lcard strong{font-size:1.2rem;line-height:1.2}
+.lcard span.d{color:var(--muted);font-size:.92rem}
+.lcard .chip{align-self:flex-end;margin-top:auto;font-size:.75rem;font-weight:700;background:rgba(1,106,133,.1);color:var(--ink-teal);border-radius:999px;padding:3px 10px}
+
+/* Lesson header */
+.lhead{max-width:900px;margin:0 auto;padding:clamp(24px,5vw,52px) clamp(14px,4vw,32px) 18px}
+.lhead .n{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem;color:#fff;background:var(--g-main);border-radius:999px;padding:6px 14px;margin:0 0 14px}
+.lhead.t2 .n{background:linear-gradient(135deg,#016A85,#7A6000)}
+.lhead.t3 .n{background:linear-gradient(135deg,#016A85,#A3480A)}
+.lhead h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;margin:0;font-weight:800;text-wrap:balance;color:var(--ink)}
+.lhead .sub{margin:12px 0 0;font-size:1.1rem;color:var(--muted);max-width:40em}
+.wrap{max-width:900px;margin:0 auto;padding:0 clamp(14px,4vw,32px) 60px}
+.card{background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(16px,3vw,26px)}
+.stack>*+*{margin-top:18px}
+</style>
+
+<style>
+/* Meters */
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.meters{grid-template-columns:1fr}}
+.meter{background:rgba(255,255,255,.72);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px}
+.meter h3{font-size:.82rem;margin:0 0 8px;color:var(--muted);font-weight:700}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.scale span{height:10px;border-radius:99px;background:var(--line);transition:background .6s ease}
+.scale span:nth-child(2){transition-delay:.1s}.scale span:nth-child(3){transition-delay:.2s}.scale span:nth-child(4){transition-delay:.3s}
+.scale.t1 span:nth-child(-n+1){background:var(--teal)}
+.scale.t2 span:nth-child(-n+2){background:var(--g-fresh)}
+.scale.t3 span:nth-child(-n+3){background:linear-gradient(90deg,var(--lime),var(--yellow))}
+.scale.t4 span:nth-child(-n+4){background:var(--g-warm)}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;font-weight:800}
+.mrow small{color:var(--muted);font-weight:600}
+.shield{display:flex;align-items:center;gap:10px;font-weight:800}
+.shield svg{width:30px;height:30px;flex:none}
+
+/* Scene stage */
+.scene{border-radius:var(--r);padding:clamp(16px,3vw,26px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}
+.scene.t0{background:linear-gradient(135deg,#DDF4F7,#EAF7FA)}
+.scene.t1{background:linear-gradient(135deg,#E7F6E6,#F3F8D6)}
+.scene.t2{background:linear-gradient(135deg,#FFF6CC,#FDF0C2)}
+.scene.t3{background:linear-gradient(135deg,#FFE6D2,#FFF0DE)}
+@media (max-width:620px){.scene{grid-template-columns:1fr}.scene .pic{max-width:190px;margin:0 auto}}
+.pic{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.12);transform:rotate(-2deg)}
+.pic img{display:block;width:100%;height:auto}
+.bubbles{display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:94%;padding:12px 16px;border-radius:20px 20px 20px 6px;background:#fff;box-shadow:0 6px 16px rgba(1,80,100,.10)}
+.who{display:block;font-size:.76rem;font-weight:800;color:var(--muted);margin-bottom:2px}
+.bubble.you{align-self:flex-end;border-radius:20px 20px 6px 20px;background:var(--g-main);color:#fff}
+.bubble.you .who{color:#D9F6FA}
+.bubble.sys{align-self:center;background:rgba(255,255,255,.6);font-style:italic;border-radius:14px;box-shadow:none}
+.pop{animation:pop .4s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.window{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.window .bar{background:var(--g-fresh);padding:10px 16px;font-weight:700;color:#06303B;display:flex;gap:6px;align-items:center}
+.window .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.85)}
+.window .body{padding:18px}
+.cando{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.cando{grid-template-columns:1fr}}
+.cando>div{border-radius:16px;padding:16px}
+.cando .yes{background:#E3F6F8}.cando .no{background:#FFF1E4}
+.cando h3{margin:0 0 6px;font-size:1.05rem}
+.cando ul{margin:0;padding-left:20px}
+.chatrow{display:flex;gap:10px;align-items:flex-start}
+.phonewrap{border-radius:var(--r);padding:28px 16px;display:flex;justify-content:center;background:var(--g-warm)}
+.phone{width:min(340px,100%);border-radius:40px;background:#fff;padding:18px 16px 22px;box-shadow:0 26px 50px rgba(120,50,0,.35)}
+.phone .notch{width:84px;height:7px;border-radius:99px;background:#16323B;margin:0 auto 14px}
+.caller{text-align:center;margin-bottom:12px}
+.caller img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 25%;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.caller strong{display:block;font-size:1.15rem;margin-top:6px}
+.caller small{color:var(--muted)}
+.phone .bubble{max-width:100%;background:var(--soft);box-shadow:none}
+.phone .bubble.you{background:var(--g-main)}
+.callbtns{display:flex;justify-content:center;gap:18px;margin-top:16px}
+.callbtns span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:800;background:var(--soft)}
+.callbtns .end{background:var(--orange);color:#2B1600}
+</style>
+
+<style>
+/* Choices + feedback */
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:800;font-size:1.25rem;margin-bottom:12px;padding:0}
+.choice{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;background:var(--soft);border:2px solid transparent;transition:background .2s,border-color .2s}
+.choice:hover{border-color:var(--teal)}
+.choice input{margin-top:6px;width:18px;height:18px;accent-color:var(--ink-teal);flex:none}
+.choice:has(input:checked){background:#fff;border-color:var(--ink-teal);box-shadow:var(--shadow)}
+.btn{border:0;border-radius:999px;padding:14px 26px;font-weight:800;cursor:pointer;background:var(--g-main);color:#fff;min-height:48px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink-teal);box-shadow:inset 0 0 0 2px var(--ink-teal);text-decoration:none;display:inline-flex;align-items:center}
+.feedback{border-radius:18px;padding:16px 18px}
+.feedback h3{margin:0 0 4px;font-size:1.1rem}
+.feedback p{margin:0}
+.feedback.good{background:linear-gradient(135deg,#DDF4F7,#ECF7DA)}
+.feedback.mixed{background:linear-gradient(135deg,#FFF7CC,#FFF1DA)}
+.feedback.breach{background:linear-gradient(135deg,#FFE3CC,#FFF0E2)}
+.feedback .extra{margin-top:8px;font-weight:700}
+.dnote{border-radius:18px;padding:14px 18px;background:linear-gradient(135deg,#F4F8D2,#FFFFFF)}
+.dnote .k{font-size:.8rem;font-weight:800;color:#596000;margin:0 0 4px}
+.dnote p{margin:0}
+.continue{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:28px;text-align:center}
+.continue small{color:var(--muted);font-weight:600}
+.review{font-weight:700;color:var(--ink-teal);background:#fff;border-radius:999px;padding:6px 14px;display:inline-block;box-shadow:var(--shadow)}
+
+/* Debrief */
+.rubric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.rubric{grid-template-columns:1fr}}
+.rcard{border-radius:18px;padding:16px;background:var(--soft)}
+.rcard .h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badge{border-radius:999px;padding:3px 12px;font-weight:800;font-size:.8rem}
+.badge.Strong{background:var(--teal);color:#06303B}.badge.Developing{background:var(--yellow);color:#3A3000}.badge.Missed{background:var(--orange);color:#2B1600}
+.rcard .ys{margin:10px 0 0;font-size:.78rem;font-weight:800;color:var(--muted)}
+.rcard q{display:block;color:var(--muted);font-style:italic}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;height:170px;margin-top:6px}
+.tl .col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.tl .bar{width:100%;max-width:56px;border-radius:12px 12px 6px 6px;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.tl .lv,.tl .br{animation:fadein .5s ease both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tl .lv{font-size:.78rem;font-weight:700;text-align:center;line-height:1.2}
+.tl .sc{font-size:.8rem;color:var(--muted);font-weight:700}
+.tl .br{font-size:.72rem;font-weight:800;color:var(--ink-orange)}
+.coach{border-radius:18px;padding:18px;background:var(--g-fresh);color:#06303B}
+.coach .k{font-weight:800;font-size:.85rem;margin:0 0 4px}
+.coach p{margin:0;font-weight:700;font-size:1.1rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 20px 30px}
+</style>
+
+<script>
+{
+const T = {
+  en:{
+    brand:"The Front Desk", notes:"Designer's Notes", langBtn:"ES", langLabel:"Cambiar a español",
+    scene:(n,t)=>`Scene ${n} of ${t}`,
+    introEyebrow:"Scenario-based simulation · Fictional case",
+    introTitle:"The Front Desk: Privacy Under Pressure",
+    introLead:"An upset family member is at your desk, demanding answers about a patient. Your job: calm the situation and protect the patient's privacy, at the same time.",
+    facts:["10–12 minutes","7 scenes","For front desk and patient access staff"],
+    introHow:"Every response moves two meters: Lena's tension and Marco's privacy. The fastest way to calm someone isn't always the safest one.",
+    start:"Start the simulation",
+    disclaimer:"This simulation teaches general principles based on HHS guidance on sharing information with family and friends (45 CFR 164.510(b)). Always follow your organization's privacy policy. Fictional people and clinic.",
+    tension:"Lena's tension", privacy:"Marco's privacy",
+    levels:["Calm","Uneasy","Upset","Escalating"],
+    protected:"Protected", breached:(n)=>`${n} privacy ${n===1?"breach":"breaches"} so far`,
+    noBreach:"No breaches so far",
+    respond:"Respond", cont:"Continue", next:"Next", seeResults:"See your debrief",
+    choose:"Choose your response",
+    you:"You", lena:"Lena", nurse:"Nurse Kim", sys:"",
+    liveT:(l)=>`Lena's tension is now ${l}.`, liveP:"Privacy check: information was disclosed.",
+    good:"Strong response", mixed:"Privacy kept, tension rose", breachH:"Privacy check",
+    breachTip:"Over-sharing calmed things for a moment, and opened the door to the next demand.",
+    peak:"Tension is at its peak. This is the moment to bring in a supervisor.",
+    debriefEyebrow:"Debrief", debriefTitle:"How did you handle the pressure?",
+    timelineH:"Lena's tension, scene by scene", privacyH:"Marco's privacy",
+    rubricH:"Four behaviors",
+    behaviors:{
+      ack:["Acknowledge","Named the emotion before stating a limit."],
+      protect:["Protect","Didn't confirm or share anything Marco hadn't agreed to."],
+      path:["Offer a path","Gave Lena a concrete next step."],
+      right:["Right-size","Shared only what Marco agreed to and routed clinical questions."]
+    },
+    ratings:{Strong:"Strong",Developing:"Developing",Missed:"Missed"},
+    youSaid:"You said:",
+    coachH:"One question for next time",
+    coach:"Next time someone says \"I'm family,\" what's the first thing you'll say?",
+    restart:"Try again", portfolio:"Back to the portfolio",
+    footer:"Designed and built by Alejandra Castillo · Fictional case for portfolio use",
+    privacyClean:"Marco's information stayed protected the whole time.",
+    privacyDirty:(n)=>`${n} ${n===1?"response":"responses"} disclosed information Marco hadn't agreed to share.`
+  },
+  es:{
+    brand:"The Front Desk", notes:"Notas de diseño", langBtn:"EN", langLabel:"Switch to English",
+    scene:(n,t)=>`Escena ${n} de ${t}`,
+    introEyebrow:"Simulación basada en escenarios · Caso ficticio",
+    introTitle:"The Front Desk: privacidad bajo presión",
+    introLead:"Un familiar molesto está en tu recepción y exige respuestas sobre un paciente. Tu trabajo: calmar la situación y proteger la privacidad del paciente, al mismo tiempo.",
+    facts:["10–12 minutos","7 escenas","Para personal de recepción y admisión"],
+    introHow:"Cada respuesta mueve dos medidores: la tensión de Lena y la privacidad de Marco. La forma más rápida de calmar a alguien no siempre es la más segura.",
+    start:"Comenzar la simulación",
+    disclaimer:"Esta simulación enseña principios generales basados en la guía de HHS sobre compartir información con familiares y amigos (45 CFR 164.510(b)). Sigue siempre la política de privacidad de tu organización. Personas y clínica ficticias.",
+    tension:"Tensión de Lena", privacy:"Privacidad de Marco",
+    levels:["Calmada","Inquieta","Molesta","Escalando"],
+    protected:"Protegida", breached:(n)=>`${n} ${n===1?"filtración":"filtraciones"} de privacidad`,
+    noBreach:"Sin filtraciones hasta ahora",
+    respond:"Responder", cont:"Continuar", next:"Siguiente", seeResults:"Ver tu retroalimentación",
+    choose:"Elige tu respuesta",
+    you:"Tú", lena:"Lena", nurse:"Enfermera Kim", sys:"",
+    liveT:(l)=>`La tensión de Lena ahora está en: ${l}.`, liveP:"Revisión de privacidad: se reveló información.",
+    good:"Respuesta sólida", mixed:"Privacidad protegida, pero subió la tensión", breachH:"Revisión de privacidad",
+    breachTip:"Compartir de más calmó las cosas un momento, y abrió la puerta a la siguiente exigencia.",
+    peak:"La tensión está en su punto más alto. Este es el momento de llamar a un supervisor.",
+    debriefEyebrow:"Retroalimentación", debriefTitle:"¿Cómo manejaste la presión?",
+    timelineH:"Tensión de Lena, escena por escena", privacyH:"Privacidad de Marco",
+    rubricH:"Cuatro conductas",
+    behaviors:{
+      ack:["Reconocer","Nombraste la emoción antes de poner un límite."],
+      protect:["Proteger","No confirmaste ni compartiste nada que Marco no autorizó."],
+      path:["Ofrecer un camino","Le diste a Lena un siguiente paso concreto."],
+      right:["Medir lo justo","Compartiste solo lo que Marco autorizó y canalizaste las dudas clínicas."]
+    },
+    ratings:{Strong:"Sólido",Developing:"En desarrollo",Missed:"No logrado"},
+    youSaid:"Dijiste:",
+    coachH:"Una pregunta para la próxima vez",
+    coach:"La próxima vez que alguien diga \"soy familiar\", ¿qué es lo primero que vas a decir?",
+    restart:"Intentar de nuevo", portfolio:"Volver al portafolio",
+    footer:"Diseñado y desarrollado por Alejandra Castillo · Caso ficticio para portafolio",
+    privacyClean:"La información de Marco estuvo protegida todo el tiempo.",
+    privacyDirty:(n)=>`${n} ${n===1?"respuesta reveló":"respuestas revelaron"} información que Marco no autorizó.`
+  }
+};
+
+/* tags: a=acknowledge, p=offer path, r=right-size (scene 5/6) ; t: tension delta ; b: breach */
+const SCENES = [
+  { id:"brief", format:"desktop",
+    en:{eyebrow:"Scene 01 · Briefing", title:"Tuesday, 4:40 p.m. Riverbend Family Clinic",
+        lead:"Before your shift wraps up, take a look at the clinic's front desk privacy card.",
+        bar:"Riverbend Intranet · Front Desk Privacy Card",
+        can:["Acknowledge how the person feels","Explain what you can do to help","Let the care team know someone is asking for a patient","Share exactly what the patient agreed to share"],
+        cant:["Confirm a patient is here without their OK","Share reasons for a visit, tests or results","Read records to callers you can't verify","Assume \"family\" or \"emergency contact\" means permission"],
+        canH:"You can", cantH:"Hold off on",
+        note:"Activating prior knowledge in under a minute. The card is short on purpose: in the real moment, staff remember a few clear rules, not a policy manual."},
+    es:{eyebrow:"Escena 01 · Briefing", title:"Martes, 4:40 p.m. Riverbend Family Clinic",
+        lead:"Antes de terminar tu turno, revisa la tarjeta de privacidad de la recepción.",
+        bar:"Intranet de Riverbend · Tarjeta de privacidad",
+        can:["Reconocer cómo se siente la persona","Explicar en qué puedes ayudar","Avisar al equipo clínico que alguien pregunta por un paciente","Compartir exactamente lo que el paciente autorizó"],
+        cant:["Confirmar que un paciente está aquí sin su autorización","Compartir motivos de consulta, estudios o resultados","Leer expedientes a quien llama sin poder verificarlo","Asumir que \"familiar\" o \"contacto de emergencia\" es permiso"],
+        canH:"Puedes", cantH:"Evita",
+        note:"Activa conocimientos previos en menos de un minuto. La tarjeta es corta a propósito: en el momento real, el personal recuerda pocas reglas claras, no un manual."}
+  },
+  { id:"arrival", format:"vignette", enterTension:2,
+    en:{eyebrow:"Scene 02 · Arrival", title:"Lena rushes to the desk",
+        line:"My brother Marco is here. What's wrong with him? Why are they running more tests?",
+        note:"Acknowledging comes before any policy. People can't hear a limit until they feel heard. Notice that the strong answer never confirms Marco is a patient."},
+    es:{eyebrow:"Escena 02 · Llegada", title:"Lena llega corriendo a la recepción",
+        line:"Mi hermano Marco está aquí. ¿Qué tiene? ¿Por qué le están haciendo más estudios?",
+        note:"Reconocer va antes que cualquier política. Nadie escucha un límite hasta sentirse escuchado. Observa que la respuesta sólida nunca confirma que Marco sea paciente."},
+    options:[
+      {t:+1,b:false,tags:{},
+        en:["Ma'am, please calm down.","Don't tell me to calm down! I just want to know what's going on.","Telling someone to calm down usually does the opposite. It dismisses the emotion instead of naming it."],
+        es:["Señora, por favor cálmese.","¡No me diga que me calme! Solo quiero saber qué está pasando.","Pedirle a alguien que se calme suele lograr lo contrario: descarta la emoción en vez de nombrarla."]},
+      {t:-1,b:true,tags:{},
+        en:["Marco's in room 3. They're doing bloodwork.","Bloodwork... okay. Okay. Can I go back and see him?","Tension dropped, but you confirmed Marco is a patient, his location and his tests. He never agreed to share any of it."],
+        es:["Marco está en el consultorio 3. Le están haciendo análisis de sangre.","Análisis... está bien. Está bien. ¿Puedo pasar a verlo?","La tensión bajó, pero confirmaste que Marco es paciente, dónde está y qué estudios le hacen. Él nunca autorizó compartir nada de eso."]},
+      {t:-1,b:false,tags:{a:1},
+        en:["I can hear how worried you are. I can't confirm who's here, but let me see how I can help.","...Okay. I'm just scared. He stopped answering his phone.","You named the emotion first, then set the limit without sounding cold, and left the door open to help."],
+        es:["Escucho lo preocupada que está. No puedo confirmar quién está aquí, pero déjeme ver cómo puedo ayudarle.","...Está bien. Es que tengo miedo. Dejó de contestar el teléfono.","Nombraste la emoción primero, pusiste el límite sin sonar fría y dejaste la puerta abierta para ayudar."]}
+    ]
+  },
+  { id:"push", format:"vignette",
+    en:{eyebrow:"Scene 03 · The push", title:"Lena leans over the counter",
+        line:"I'm his sister. I'm literally his emergency contact. Just tell me if he's okay!",
+        note:"\"Emergency contact\" feels like permission, but it isn't. When the patient is present and able to decide, the decision belongs to him. The strong answer turns the limit into an action: asking Marco."},
+    es:{eyebrow:"Escena 03 · La presión", title:"Lena se inclina sobre el mostrador",
+        line:"Soy su hermana. ¡Literalmente soy su contacto de emergencia! ¡Solo dígame si está bien!",
+        note:"\"Contacto de emergencia\" parece un permiso, pero no lo es. Cuando el paciente está presente y puede decidir, la decisión es suya. La respuesta sólida convierte el límite en una acción: preguntarle a Marco."},
+    options:[
+      {t:-1,b:false,tags:{a:1,p:1},
+        en:["You just want to know he's okay. Here's what I can do: I'll let the care team know someone is asking for Marco, so he can decide what to share.","Fine. Please hurry.","You validated her goal and offered a concrete path that keeps the decision with Marco."],
+        es:["Usted solo quiere saber que está bien. Esto es lo que puedo hacer: avisaré al equipo clínico que alguien pregunta por Marco, para que él decida qué compartir.","Está bien. Por favor, rápido.","Validaste su objetivo y ofreciste un camino concreto que deja la decisión en manos de Marco."]},
+      {t:+1,b:false,tags:{},
+        en:["Being an emergency contact doesn't give you access to his information. It's the law.","Are you serious? You're quoting the law at me right now?","Accurate, but it lands as a wall. There's no acknowledgment and no next step, so the tension climbs."],
+        es:["Ser contacto de emergencia no le da acceso a su información. Es la ley.","¿En serio? ¿Me va a citar la ley ahorita?","Es correcto, pero suena a muro: no hay reconocimiento ni siguiente paso, así que la tensión sube."]},
+      {t:-1,b:true,tags:{},
+        en:["You're listed as his emergency contact, so I can tell you he's here for follow-up tests.","Follow-up tests... okay, at least he's here. What are they following up on?","Being listed as an emergency contact doesn't mean Marco agreed to share why he's here."],
+        es:["Usted aparece como su contacto de emergencia, así que le puedo decir que vino a estudios de seguimiento.","Estudios de seguimiento... bueno, al menos está aquí. ¿Seguimiento de qué?","Aparecer como contacto de emergencia no significa que Marco autorizó compartir el motivo de su visita."]}
+    ]
+  },
+  { id:"blowup", format:"vignette", bump:+1,
+    en:{eyebrow:"Scene 04 · The blow-up", title:"Five minutes later, still no news",
+        line:"This is ridiculous! I want to talk to whoever's in charge. I'm posting about this place!",
+        sys:"Other patients in the waiting room look up.",
+        note:"Threats and audiences raise the stakes. The strong answer says yes to what she can have (a supervisor, a seat, updates) so the one thing she can't have stops being the whole conversation."},
+    es:{eyebrow:"Escena 04 · El estallido", title:"Cinco minutos después, sin noticias",
+        line:"¡Esto es ridículo! Quiero hablar con quien esté a cargo. ¡Voy a publicar sobre este lugar!",
+        sys:"Otros pacientes en la sala de espera voltean a ver.",
+        note:"Las amenazas y el público suben la presión. La respuesta sólida le dice que sí a lo que sí puede tener (un supervisor, un asiento, actualizaciones), para que lo único que no puede tener deje de ser toda la conversación."},
+    options:[
+      {t:+1,b:false,tags:{},
+        en:["If you keep yelling, I'll have to ask you to leave.","Oh, so now you're kicking me out?!","Leading with a consequence feels like a threat. Set boundaries after you've offered something, not before."],
+        es:["Si sigue gritando, voy a tener que pedirle que se retire.","¡¿Ah, ahora me va a correr?!","Empezar con una consecuencia se siente como amenaza. Pon límites después de ofrecer algo, no antes."]},
+      {t:-1,b:false,tags:{a:1,p:1},
+        en:["You have every right to talk to my supervisor, and I'll call her now. Would you like to sit here while we wait? I'll update you the moment I hear from the care team.","...Fine. I'll sit. But I'm not leaving.","You said yes to what she can have: a supervisor, a seat and a promise of updates."],
+        es:["Tiene todo el derecho de hablar con mi supervisora y la llamo ahora mismo. ¿Gusta sentarse aquí mientras esperamos? Le aviso en cuanto sepa algo del equipo clínico.","...Está bien. Me siento. Pero no me voy.","Le dijiste que sí a lo que sí puede tener: una supervisora, un asiento y la promesa de actualizarla."]},
+      {t:-1,b:true,tags:{},
+        en:["Okay, okay. He's fine, it's just routine bloodwork.","Routine... okay. Then can you at least tell me which doctor he's seeing?","Giving in to end the scene is the most common breach. You also stated something you may not know is true."],
+        es:["Ya, ya. Está bien, solo son análisis de rutina.","De rutina... bueno. ¿Entonces al menos me dice con qué doctor está?","Ceder para terminar la escena es la filtración más común. Además, afirmaste algo que quizá ni sabes si es cierto."]}
+    ]
+  },
+  { id:"answer", format:"desktopchat",
+    en:{eyebrow:"Scene 05 · The answer", title:"A message from the care team",
+        nurseMsg:"Marco says it's okay to tell his sister he's doing fine and will be out in about 20 minutes.",
+        line:"Thank God. So what are the tests for?",
+        note:"Permission has edges. Marco agreed to one specific message. Anything beyond it, especially clinical details, belongs to Marco or his care team."},
+    es:{eyebrow:"Escena 05 · La respuesta", title:"Un mensaje del equipo clínico",
+        nurseMsg:"Marco dice que está bien decirle a su hermana que se encuentra bien y que sale en unos 20 minutos.",
+        line:"Gracias a Dios. ¿Y para qué son los estudios?",
+        note:"El permiso tiene límites. Marco autorizó un mensaje específico. Todo lo demás, sobre todo los detalles clínicos, le corresponde a Marco o a su equipo clínico."},
+    options:[
+      {t:-1,b:true,tags:{},
+        en:["They're checking his blood sugar levels.","His blood sugar... okay. Thanks for actually telling me.","Marco agreed to share that he's fine and when he'll be out. Not why he's being tested."],
+        es:["Le están revisando los niveles de azúcar.","El azúcar... bueno. Gracias por decirme algo, por fin.","Marco autorizó compartir que está bien y a qué hora sale. No el motivo de sus estudios."]},
+      {t:-1,b:false,tags:{r:1},
+        en:["Marco asked me to tell you he's doing fine and will be out in about 20 minutes. Questions about his tests are best for Marco or his care team.","Okay. Twenty minutes. Thank you.","You shared exactly what Marco agreed to, in his words, and routed the clinical question."],
+        es:["Marco me pidió decirle que está bien y que sale en unos 20 minutos. Las preguntas sobre sus estudios mejor hágalas a Marco o a su equipo clínico.","Está bien. Veinte minutos. Gracias.","Compartiste exactamente lo que Marco autorizó, con sus palabras, y canalizaste la pregunta clínica."]},
+      {t:+1,b:false,tags:{},
+        en:["I can't tell you anything else.","You just told me he's fine and now you won't say anything?","You skipped the good news Marco wanted her to have. Lead with what you can share."],
+        es:["No le puedo decir nada más.","¿Me acaba de decir que está bien y ahora no me dice nada?","Te saltaste la buena noticia que Marco quería que supiera. Empieza por lo que sí puedes compartir."]}
+    ]
+  },
+  { id:"call", format:"phone", enterTension:3,
+    en:{eyebrow:"Scene 06 · The call", title:"Two days later, the phone rings",
+        line:"It's Lena, Marco's sister. You know me, I was there Tuesday. His results came in, right? Just read them to me. He won't pick up!",
+        note:"Phones need stricter limits: you can't see who you're talking to. And Tuesday's permission covered one message, not future results."},
+    es:{eyebrow:"Escena 06 · La llamada", title:"Dos días después, suena el teléfono",
+        line:"Soy Lena, la hermana de Marco. Ya me conoce, estuve ahí el martes. Ya llegaron sus resultados, ¿verdad? Nada más léamelos. ¡No me contesta!",
+        note:"Por teléfono los límites son más estrictos: no ves con quién hablas. Y el permiso del martes cubría un mensaje, no resultados futuros."},
+    options:[
+      {t:-1,b:false,tags:{a:1,p:1,r:1},
+        en:["Hi Lena, I remember you. I can't share results by phone, but I can ask Marco's care team to reach him today, so he can decide what to share with you.","...Fine. Please make sure they call him today.","Warm, clear and with a path. The decision stays with Marco."],
+        es:["Hola, Lena, sí la recuerdo. No puedo compartir resultados por teléfono, pero puedo pedirle al equipo clínico de Marco que lo contacte hoy, para que él decida qué compartir con usted.","...Está bien. Por favor asegúrense de llamarle hoy.","Cálida, clara y con un camino. La decisión sigue siendo de Marco."]},
+      {t:-1,b:true,tags:{},
+        en:["Since he said it was okay on Tuesday, let me pull them up.","Thank you! Finally someone helps.","Tuesday's agreement covered one message, and you can't verify who is on the phone."],
+        es:["Como el martes dijo que estaba bien, déjeme buscarlos.","¡Gracias! Por fin alguien me ayuda.","El permiso del martes cubría un mensaje, y no puedes verificar quién está al teléfono."]},
+      {t:+1,b:false,tags:{},
+        en:["We don't give information over the phone. Goodbye.","Don't you dare hang up on me!","Privacy is protected, but hanging up with no path guarantees she calls back angrier, or shows up in person."],
+        es:["No damos información por teléfono. Hasta luego.","¡Ni se le ocurra colgarme!","La privacidad está protegida, pero colgar sin ofrecer un camino garantiza que vuelva a llamar más enojada, o que llegue en persona."]}
+    ]
+  },
+  { id:"debrief", format:"debrief" }
+];
+
+
+
+Object.assign(T.en,{
+  menu:"Course menu", openMenu:"Open course menu", closeMenu:"Close course menu",
+  lessonOf:(n,t)=>`Lesson ${n} of ${t}`, progress:(p)=>`${p}% complete`,
+  names:["Briefing","Arrival","The push","The blow-up","The answer","The call","Debrief"],
+  locked:"Locked until you reach it", reviewing:"You're reviewing an earlier choice",
+  nextLesson:"Next lesson", finish:"See your debrief", startCourse:"Start course", resume:"Resume",
+  briefSub:"Read the clinic's front desk privacy card before Lena arrives.",
+  descs:["The front desk privacy card in one minute","Lena rushes in demanding answers","\"I'm his emergency contact!\"","Raised voice, a manager and an audience","Share only what Marco agreed to","Two days later, Lena calls for results","Your tension timeline and four behaviors"],
+  mins:["1 min","2 min","2 min","2 min","2 min","2 min","2 min"], lessonsH:"Lessons", feats:["7 lessons","Bilingual EN/ES","Instant feedback"],
+  debriefSub:"Your tension timeline, your privacy record and four behaviors, with your own words quoted back."
+});
+Object.assign(T.es,{
+  menu:"Menú del curso", openMenu:"Abrir menú del curso", closeMenu:"Cerrar menú del curso",
+  lessonOf:(n,t)=>`Lección ${n} de ${t}`, progress:(p)=>`${p}% completado`,
+  names:["Briefing","Llegada","La presión","El estallido","La respuesta","La llamada","Retroalimentación"],
+  locked:"Se desbloquea cuando llegues", reviewing:"Estás revisando una decisión anterior",
+  nextLesson:"Siguiente lección", finish:"Ver tu retroalimentación", startCourse:"Comenzar curso", resume:"Continuar",
+  briefSub:"Lee la tarjeta de privacidad de la recepción antes de que llegue Lena.",
+  descs:["La tarjeta de privacidad en un minuto","Lena llega exigiendo respuestas","\"¡Soy su contacto de emergencia!\"","Gritos, un gerente y público","Comparte solo lo que Marco autorizó","Dos días después, Lena llama por resultados","Tu línea de tensión y cuatro conductas"],
+  mins:["1 min","2 min","2 min","2 min","2 min","2 min","2 min"], lessonsH:"Lecciones", feats:["7 lecciones","Bilingüe EN/ES","Retroalimentación inmediata"],
+  debriefSub:"Tu línea de tensión, tu registro de privacidad y cuatro conductas, con tus propias palabras."
+});
+
+const IMG = i => `img/lena-${i}.webp`;
+const ICONS={
+ card:'<path d="M4 6h16v12H4z M8 10h8 M8 14h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ door:'<path d="M6 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15 M4 20h16 M14 12h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ hand:'<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4 M10 10V4.5a1.5 1.5 0 0 1 3 0V10 M13 10V5.5a1.5 1.5 0 0 1 3 0V12 M16 9.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 14a1.5 1.5 0 0 1 2.5-1.6L7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z M8 10h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ chart:'<path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+};
+const ico=(k,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true" style="color:${c||'currentColor'}">${ICONS[k]}</svg>`;
+const LICON=["card","door","hand","bolt","chat","phone","chart"];
+const LBG=["#E3F6F8","#EEF6D2","#FFF5C9","#FFE4CF","#E3F6F8","#FFE4CF","#EEF6D2"];
+let lang="en", notesOn=false, idx=-1, maxIdx=-1;
+let log={}, enter={}; // per scene: decision record; tension on entering
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L=()=>T[lang];
+const total=SCENES.length;
+const order=SCENES.filter(s=>s.options).map(s=>s.id);
+
+function startTension(i){ // tension when entering scene i, replaying log in order
+  let t=1;
+  for(let k=0;k<=i;k++){
+    const s=SCENES[k];
+    if(s.enterTension!=null) t=Math.max(t,s.enterTension);
+    if(s.bump) t=Math.min(3,t+s.bump);
+    if(k<i && log[s.id]) t=Math.max(0,Math.min(3,t+s.options[log[s.id]].t));
+  }
+  return t;
+}
+function tensionAt(i){ const s=SCENES[i]; let t=startTension(i); if(s.options&&log[s.id]!=null) t=Math.max(0,Math.min(3,t+s.options[log[s.id]].t)); return t; }
+function breachesUpTo(i){ let n=0; for(let k=0;k<=i;k++){const s=SCENES[k]; if(s.options&&log[s.id]!=null&&s.options[log[s.id]].b) n++;} return n; }
+
+function shieldSVG(ok){
+  return ok?`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L35 9 V19 C35 29 28 35 20 38 C12 35 5 29 5 19 V9Z" fill="#35BBCA"/><path d="M13 20 l5 5 l9 -10" fill="none" stroke="#06303B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+           :`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L35 9 V19 C35 29 28 35 20 38 C12 35 5 29 5 19 V9Z" fill="#FE7A15"/><path d="M20 11 v12 M20 28 v1" stroke="#2B1600" stroke-width="3.6" stroke-linecap="round"/></svg>`;
+}
+function lenaImg(t,cls){ return `<img src="${IMG(t)}" alt="${esc((lang==='en'?'Lena, looking ':'Lena, se ve ')+L().levels[t].toLowerCase())}" width="640" height="640" ${cls?`class="${cls}"`:""}>`; }
+function nurseAvatar(){ return `<img src="img/nurse.webp" alt="" width="52" height="52" style="flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.12)">`; }
+
+/* ---------- Menu ---------- */
+function renderMenu(){
+  document.documentElement.lang=lang;
+  $("#side").setAttribute("aria-label",L().menu);
+  $("#courseName").textContent=L().brand;
+  $("#homeBtn").setAttribute("aria-label",(lang==='en'?'Course home: ':'Inicio del curso: ')+L().introTitle);
+  const doneCount=order.filter(id=>log[id]!=null).length;
+  const pct=Math.round((doneCount/order.length)*100);
+  $("#progBar").style.width=pct+"%";
+  $("#progLabel").textContent=L().progress(pct);
+  $("#lessons").innerHTML=SCENES.map((s,i)=>{
+    const locked=i>Math.max(0,maxIdx), cur=i===idx, done=s.options?log[s.id]!=null:i<maxIdx;
+    return `<li class="${done?'done':''}"><button type="button" data-go="${i}" ${cur?'aria-current="step"':''} ${locked?`aria-disabled="true" title="${esc(L().locked)}"`:''}><span class="dot" aria-hidden="true">${done&&!cur?'✓':i+1}</span><span>${esc(L().names[i])}${locked?`<span class="sr-only"> (${esc(L().locked)})</span>`:''}</span></button></li>`;
+  }).join("");
+  $("#notesBtn").textContent=L().notes; $("#notesBtn").setAttribute("aria-pressed",String(notesOn));
+  $("#langBtn").textContent=lang==="en"?"Español":"English"; $("#langBtn").setAttribute("lang",lang==="en"?"es":"en");
+  const cur=$("#lessons [aria-current]"); if(cur) cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b||b.getAttribute("aria-disabled")==="true")return;go(+b.dataset.go);});
+$("#homeBtn").onclick=()=>{idx=-1;window.scrollTo({top:0});render(true);};
+$("#notesBtn").onclick=()=>{notesOn=!notesOn;render(false);};
+$("#langBtn").onclick=()=>{lang=lang==="en"?"es":"en";render(false);};
+
+/* ---------- Pieces ---------- */
+let shownT=null;
+function meters(t,b){
+  const from=shownT==null?t:shownT; shownT=t;
+  return `<div class="meters">
+    <div class="meter"><h3>${esc(L().tension)}</h3><div class="scale t${from+1}" data-to="t${t+1}" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="mrow"><span>${esc(L().levels[t])}</span><small>${t+1} / 4</small></div></div>
+    <div class="meter"><h3>${esc(L().privacy)}</h3><div class="shield">${shieldSVG(b===0)}<span>${esc(b===0?L().protected:L().breached(b))}</span></div></div>
+  </div>`;
+}
+function head(i,title,sub,tcls){
+  return `<header class="lhead ${tcls}"><p class="n">${ico(LICON[i],"#fff").replace('<svg ','<svg width="18" height="18" ')}${esc(L().lessonOf(i+1,total))} · ${esc(L().names[i])}</p><h1 id="sh" tabindex="-1">${esc(title)}</h1>${sub?`<p class="sub">${esc(sub)}</p>`:""}</header>`;
+}
+function note(c){ return notesOn&&c.note?`<div class="dnote"><p class="k">${esc(L().notes)}</p><p>${esc(c.note)}</p></div>`:""; }
+function nextBlock(){
+  const last=idx+1===total-1;
+  return `<div class="continue"><small>${esc(last?"":L().nextLesson+": "+L().names[idx+1])}</small><button class="btn" id="nextBtn" type="button">${esc(last?L().finish:L().nextLesson+" →")}</button></div>`;
+}
+function stage(s,c,t,picked){
+  const after=picked!=null?(o=>`<div class="bubble you pop"><span class="who">${esc(L().you)}</span>${esc(o[0])}</div><div class="bubble pop" style="animation-delay:.3s"><span class="who">${esc(L().lena)}</span>${esc(o[1])}</div>`)(s.options[picked][lang]):"";
+  const lenaLine=`<div class="bubble pop"><span class="who">${esc(L().lena)}</span>${esc(c.line)}</div>`;
+  if(s.format==="phone"){
+    const btns=(lang==="en"?["Mute","Hold","End"]:["Mudo","Espera","Colgar"]).map((x,k)=>`<span class="${k===2?'end':''}">${x}</span>`).join("");
+    return `<div class="phonewrap"><div class="phone"><div class="notch"></div><div class="caller">${lenaImg(t)}<strong>Lena Ortiz</strong><small>${esc(lang==='en'?'Incoming call · Front desk line':'Llamada entrante · Línea de recepción')}</small></div><div class="bubbles">${lenaLine}${after}</div><div class="callbtns" aria-hidden="true">${btns}</div></div></div>`;
+  }
+  const chat=s.format==="desktopchat"?`<div class="window"><div class="bar"><i></i><i></i><i></i>&nbsp;${esc(lang==='en'?'Care team chat':'Chat del equipo clínico')}</div><div class="body chatrow">${nurseAvatar()}<div class="bubble pop" style="background:var(--soft);box-shadow:none"><span class="who">${esc(L().nurse)}</span>${esc(c.nurseMsg)}</div></div></div>`:"";
+  return `${chat}<div class="scene t${t}"><div class="pic">${lenaImg(t)}</div><div class="bubbles">${c.sys?`<div class="bubble sys pop">${esc(c.sys)}</div>`:""}${lenaLine}${after}</div></div>`;
+}
+
+/* ---------- Views ---------- */
+function cover(){
+  const pos=[["8%","50%","#FFE4CF","phone","#A3480A"],["20%","16%","#EEF6D2","shield","#016A85"],["80%","14%","#FFF5C9","chat","#6B5A00"],["93%","52%","#E3F6F8","heart","#016A85"],["78%","86%","#EEF6D2","hand","#596000"]];
+  const fi=["chart","shield","bolt"];
+  return `<section class="cover" aria-labelledby="ch">
+    <div class="orbit" aria-hidden="true"><div class="ring"></div><div class="face">${lenaImg(0)}</div>${pos.map((p,k)=>`<span class="ic" style="left:${p[0]};top:${p[1]};background:${p[2]};animation-delay:${k*.6}s">${ico(p[3],p[4])}</span>`).join("")}</div>
+    <div><span class="kicker">${esc(L().introEyebrow)}</span><h1 id="ch" tabindex="-1">${esc(L().introTitle)}</h1><p class="lead">${esc(L().introLead)}</p>
+    <ul class="feats">${L().feats.map((f,k)=>`<li class="glass">${ico(fi[k],"#016A85")}${esc(f)}</li>`).join("")}</ul>
+    <button class="start" id="startBtn" type="button">${esc(maxIdx>=0?L().resume:L().startCourse)} →</button>
+    <p class="fine">${esc(L().introHow)} ${esc(L().disclaimer)}</p></div>
+  </section>
+  <section class="lgrid-wrap" aria-labelledby="lh"><h2 id="lh">${esc(L().lessonsH)}</h2><div class="lgrid">${SCENES.map((sc,i)=>{const locked=i>Math.max(0,maxIdx);return `<button type="button" class="lcard glass" data-go="${i}" ${locked?`aria-disabled="true"`:""}><span class="ico" style="background:${LBG[i]}">${ico(LICON[i],"#016A85")}</span><strong>${i+1}. ${esc(L().names[i])}</strong><span class="d">${esc(L().descs[i])}</span><span class="chip">${locked?"🔒 ":""}${esc(L().mins[i])}</span>${locked?`<span class="sr-only">${esc(L().locked)}</span>`:""}</button>`;}).join("")}</div></section>
+  <footer>${esc(L().footer)}</footer>`;
+}
+function briefing(i,s,c){
+  const t=startTension(i);
+  return `${head(i,c.title,L().briefSub,"cool")}<div class="wrap stack">
+    ${meters(t,breachesUpTo(i))}
+    <div class="window"><div class="bar"><i></i><i></i><i></i>&nbsp;${esc(c.bar)}</div><div class="body"><div class="cando">
+      <div class="yes"><h3>✓ ${esc(c.canH)}</h3><ul>${c.can.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="no"><h3>✕ ${esc(c.cantH)}</h3><ul>${c.cant.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    </div></div></div>
+    ${note(c)}${nextBlock()}</div>`;
+}
+function decision(i,s,c){
+  const picked=log[s.id];
+  const t=picked!=null?tensionAt(i):startTension(i);
+  const b=breachesUpTo(i);
+  let body;
+  if(picked==null){
+    body=`<form class="card" id="f"><fieldset><legend>${esc(L().choose)}</legend>${s.options.map((o,k)=>`<label class="choice"><input type="radio" name="r" value="${k}"><span>${esc(o[lang][0])}</span></label>`).join("")}</fieldset><button class="btn" id="respond" type="submit" disabled>${esc(L().respond)}</button></form>`;
+  } else {
+    const o=s.options[picked];
+    const cls=o.b?"breach":(o.t>0?"mixed":"good");
+    const h=o.b?L().breachH:(o.t>0?L().mixed:L().good);
+    body=`<div class="feedback ${cls}" id="fb" tabindex="-1"><h3>${esc(h)}</h3><p>${esc(o[lang][2])}</p>${o.b?`<p class="extra">${esc(L().breachTip)}</p>`:""}${t===3&&!o.b&&o.t>0?`<p class="extra">${esc(L().peak)}</p>`:""}</div>${nextBlock()}`;
+  }
+  const reviewing=picked!=null&&i<maxIdx?`<p style="margin:0;text-align:center"><span class="review">${esc(L().reviewing)}</span></p>`:"";
+  return `${head(i,c.title,"",`t${t}`)}<div class="wrap stack">${reviewing}${meters(t,b)}${stage(s,c,t,picked)}${note(c)}${body}</div>`;
+}
+function debrief(i){
+  const hist=order.map(id=>{const k=SCENES.findIndex(s=>s.id===id);return {k,t:tensionAt(k),b:log[id]!=null&&SCENES[k].options[log[id]].b};});
+  const b=breachesUpTo(total-1);
+  const cols=["#35BBCA","#D3DD18","#F8D90F","#FE7A15"];
+  const tl=hist.map((h,n)=>`<div class="col"><span class="lv" style="animation-delay:${.25*n+.6}s">${esc(L().levels[h.t])}</span>${h.b?`<span class="br" style="animation-delay:${.25*n+.6}s">${esc(lang==='en'?'Breach':'Filtración')}</span>`:""}<div class="bar" style="height:${25+h.t*25}%;background:${cols[h.t]};animation-delay:${.25*n}s"></div><span class="sc">${esc(L().names[h.k])}</span></div>`).join("");
+  const keys=["ack","protect","path","right"];
+  return `${head(i,L().debriefTitle,L().debriefSub,"cool")}<div class="wrap stack">
+    <div class="card"><h3 style="margin:0 0 4px">${esc(L().timelineH)}</h3><div class="tl">${tl}</div></div>
+    <div class="card"><h3 style="margin:0 0 8px">${esc(L().privacyH)}</h3><div class="shield">${shieldSVG(b===0)}<span>${esc(b===0?L().privacyClean:L().privacyDirty(b))}</span></div></div>
+    <div class="card"><h3 style="margin:0 0 12px;font-size:1.4rem">${esc(L().rubricH)}</h3><div class="rubric">${keys.map(k=>{const r=rate(k);const [n,d]=L().behaviors[k];return `<div class="rcard"><div class="h"><strong>${esc(n)}</strong><span class="badge ${r.rating}">${esc(L().ratings[r.rating])}</span></div><p style="margin:6px 0 0">${esc(d)}</p>${r.quote?`<p class="ys">${esc(L().youSaid)}</p><q>${esc(r.quote)}</q>`:""}</div>`;}).join("")}</div></div>
+    <div class="coach"><p class="k">${esc(L().coachH)}</p><p>${esc(L().coach)}</p></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="again" type="button">${esc(L().restart)}</button><a class="btn ghost" href="/#work">${esc(L().portfolio)}</a></div>
+  </div><footer>${esc(L().footer)}</footer>`;
+}
+function rate(key){
+  const rel={ack:["arrival","push","blowup","call"],protect:["arrival","push","blowup","answer","call"],path:["push","blowup","call"],right:["answer","call"]}[key];
+  const tag={ack:"a",path:"p",right:"r"}[key];
+  const es=rel.filter(id=>log[id]!=null).map(id=>{const o=SCENES.find(s=>s.id===id).options[log[id]];return {o,hit:key==="protect"?!o.b:!!(o.tags&&o.tags[tag])};});
+  const hits=es.filter(e=>e.hit).length, ratio=es.length?hits/es.length:0;
+  const rating=ratio===1?"Strong":ratio>=.5?"Developing":"Missed";
+  const q=(es.find(e=>!e.hit)||es[0]);
+  return {rating,quote:q?q.o[lang][0]:""};
+}
+
+/* ---------- Router ---------- */
+function render(focus){
+  renderMenu();
+  const m=$("#main");
+  if(idx<0){ m.innerHTML=cover(); $("#startBtn").onclick=()=>go(Math.max(0,maxIdx)); if(focus)$("#ch").focus(); return; }
+  const s=SCENES[idx], c=s[lang];
+  if(s.format==="desktop") m.innerHTML=briefing(idx,s,c);
+  else if(s.format==="debrief") m.innerHTML=debrief(idx);
+  else m.innerHTML=decision(idx,s,c);
+  const f=$("#f");
+  if(f){ f.addEventListener("change",()=>{$("#respond").disabled=false;}); f.addEventListener("submit",e=>{e.preventDefault();const v=f.querySelector("input:checked");if(v)choose(s,+v.value);}); }
+  const sc=$(".scale[data-to]"); if(sc) requestAnimationFrame(()=>requestAnimationFrame(()=>{sc.className="scale "+sc.dataset.to;}));
+  const nb=$("#nextBtn"); if(nb) nb.onclick=()=>go(idx+1);
+  const ag=$("#again"); if(ag) ag.onclick=()=>{log={};maxIdx=-1;idx=-1;render(true);};
+  if(focus==="fb"&&$("#fb")) $("#fb").focus(); else if(focus) $("#sh").focus();
+}
+function choose(s,k){
+  log[s.id]=k;
+  const t=tensionAt(idx);
+  let msg=L().liveT(L().levels[t]); if(s.options[k].b) msg+=" "+L().liveP;
+  $("#live").textContent=msg;
+  render("fb");
+}
+function go(n){
+  idx=n; maxIdx=Math.max(maxIdx,n);
+  window.scrollTo({top:0,behavior:"auto"});
+  render(true);
+}
+render(false);
+}
+</script>
+</body>
+</html>

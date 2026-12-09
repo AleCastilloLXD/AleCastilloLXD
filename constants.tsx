@@ -196,7 +196,7 @@ export const PROJECTS: Project[] = [
     category: "Compliance Training",
     year: "2022",
     description: "A visual tutorial and job aids that replaced a dry, click-next compliance module for medical staff.",
-    image: "https://i.imgur.com/TGvi6Cm.png",
+    image: "/hand-hygiene-cover.webp",
     imageAlt: "Illustrated tutorial pairing each handwashing step with its instruction.",
     role: "Learning Experience Designer",
     timeline: "6 weeks",
@@ -214,8 +214,8 @@ export const PROJECTS: Project[] = [
     ],
     solution: "A microlearning tutorial plus printable job aids, so the technique stays visible where staff actually wash their hands.",
     detailImages: [
-      "https://i.imgur.com/QM8PPQy.png",
-      "https://i.imgur.com/ytBOvQS.png"
+      "/hand-hygiene-1.webp",
+      "/hand-hygiene-2.webp"
     ]
   }
 ];

@@ -181,7 +181,7 @@ export const PROJECTS: Project[] = [
     role: "Learning strategy, script (EN/ES), scenario and rubric design, visual direction, UX and AI-assisted build",
     timeline: "Portfolio proof of concept",
     tools: ["Scenario design", "HHS HIPAA guidance (45 CFR 164.510(b))", "HTML/CSS/JS", "AI-assisted coding", "WCAG 2.2 AA targets"],
-    overview: "A reimagining of the de-escalation training I developed at MedTrainer for customer success and support teams. Here I moved those techniques to a clinic front desk and added a second skill: protecting patient privacy under pressure. The result is a fictional, browser-native microlearning course for front desk and patient access staff at outpatient clinics. Lena arrives scared and angry, demanding to know why her brother Marco is having more tests. Across seven short lessons, in person and later on the phone, the learner has to lower her tension without disclosing anything Marco hasn't agreed to share.",
+    overview: "A reimagining of a de-escalation module I designed at MedTrainer for a healthcare training client, which taught healthcare staff to calm tense situations in clinical settings. Here I focused it on the clinic front desk and added a second skill: protecting patient privacy under pressure. The result is a fictional, browser-native microlearning course for front desk and patient access staff at outpatient clinics. Lena arrives scared and angry, demanding to know why her brother Marco is having more tests. Across seven short lessons, in person and later on the phone, the learner has to lower her tension without disclosing anything Marco hasn't agreed to share.",
     challenges: [
       {
         title: "The designed performance problem",

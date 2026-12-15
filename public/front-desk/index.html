@@ -40,6 +40,7 @@ button{font:inherit;color:inherit}
 .logo b{width:34px;height:34px;border-radius:10px;background:var(--g-main);display:grid;place-items:center;color:#fff;font-size:.9rem;flex:none}
 .nav .tools{display:flex;gap:8px;align-items:center}
 .tbtn{border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.8);color:var(--ink-teal);min-height:40px;box-shadow:inset 0 0 0 1.5px rgba(1,106,133,.35)}
+.tbtn.back{display:inline-flex;align-items:center;text-decoration:none}
 .tbtn[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
 .r2{display:flex;align-items:center;gap:12px}
 .lessons{list-style:none;margin:0;padding:2px;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1}
@@ -61,7 +62,7 @@ button{font:inherit;color:inherit}
 <header class="nav glass">
   <div class="r1">
     <button class="logo" id="homeBtn" type="button"><b>FD</b><span id="courseName"></span></button>
-    <div class="tools"><button class="tbtn" id="notesBtn" type="button" aria-pressed="false"></button><button class="tbtn" id="langBtn" type="button"></button></div>
+    <div class="tools"><a class="tbtn back" id="backLink" href="/#work"></a><button class="tbtn" id="notesBtn" type="button" aria-pressed="false"></button><button class="tbtn" id="langBtn" type="button"></button></div>
   </div>
   <nav class="r2" id="side" aria-label="Course menu">
     <ol class="lessons" id="lessons"></ol>
@@ -230,7 +231,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 20px 3
 {
 const T = {
   en:{
-    brand:"The Front Desk", notes:"Designer's Notes", langBtn:"ES", langLabel:"Cambiar a español",
+    brand:"The Front Desk", back:"Portfolio", backLabel:"Back to portfolio", notes:"Designer's Notes", langBtn:"ES", langLabel:"Cambiar a español",
     scene:(n,t)=>`Scene ${n} of ${t}`,
     introEyebrow:"Scenario-based simulation · Fictional case",
     introTitle:"The Front Desk: Privacy Under Pressure",
@@ -269,7 +270,7 @@ const T = {
     privacyDirty:(n)=>`${n} ${n===1?"response":"responses"} disclosed information Marco hadn't agreed to share.`
   },
   es:{
-    brand:"The Front Desk", notes:"Notas de diseño", langBtn:"EN", langLabel:"Switch to English",
+    brand:"The Front Desk", back:"Portafolio", backLabel:"Volver al portafolio", notes:"Notas de diseño", langBtn:"EN", langLabel:"Switch to English",
     scene:(n,t)=>`Escena ${n} de ${t}`,
     introEyebrow:"Simulación basada en escenarios · Caso ficticio",
     introTitle:"The Front Desk: privacidad bajo presión",
@@ -502,6 +503,8 @@ function renderMenu(){
   document.documentElement.lang=lang;
   $("#side").setAttribute("aria-label",L().menu);
   $("#courseName").textContent=L().brand;
+  $("#backLink").innerHTML='<span aria-hidden="true">&larr;&nbsp;</span>'+L().back;
+  $("#backLink").setAttribute("aria-label",L().backLabel);
   $("#homeBtn").setAttribute("aria-label",(lang==='en'?'Course home: ':'Inicio del curso: ')+L().introTitle);
   const doneCount=order.filter(id=>log[id]!=null).length;
   const pct=Math.round((doneCount/order.length)*100);

@@ -59,6 +59,7 @@ button{font:inherit;color:inherit}
 .cover-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,5vw,64px)}
 .cover-brand{font-family:var(--f-head);font-weight:700;font-size:16px;color:#fff;text-decoration:none}
 .cover-brand span{color:var(--mint)}
+.cover-brand{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .cover-main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding:24px clamp(20px,5vw,64px) 48px;max-width:1280px;margin:0 auto;width:100%}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(103,222,210,.14);color:var(--mint);border:1px solid rgba(103,222,210,.35)}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--mint)}
@@ -73,6 +74,8 @@ button{font:inherit;color:inherit}
 /* ---------- App shell ---------- */
 .app-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .app-header-inner{max-width:1240px;margin:0 auto;padding:10px clamp(16px,3vw,32px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.back-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:600;color:var(--purple);text-decoration:none}
+.back-link:hover{background:var(--lavender)}
 .app-brand{font-family:var(--f-head);font-weight:800;font-size:17px;color:var(--navy);margin-right:auto;text-decoration:none}
 .app-brand span{color:var(--purple)}
 .progress{flex-basis:100%;order:3;display:flex;flex-direction:column;gap:6px;padding-bottom:4px}
@@ -769,6 +772,7 @@ function header(){
   const n = S.scene;
   const bars = [0,1,2,3,4,5].map(i=>`<span class="${i<n?"done":i===n?"now":""}"></span>`).join("");
   return `<header class="app-header"><div class="app-header-inner">
+    <a class="back-link" href="/#work"><span aria-hidden="true">&larr;</span> ${t("backPortfolio")}</a>
     <a class="app-brand" href="#" data-act="home">${t("brandA")} <span>${t("brandB")}</span></a>
     <div class="hdr-tools">
       <button type="button" class="switch" role="switch" id="dn-toggle" aria-checked="${S.dn}" data-act="dn" title="${esc(t("notesHint"))}"><span class="track" aria-hidden="true"></span><span>${t("notesToggle")}</span></button>
@@ -852,7 +856,7 @@ function layout(colHTML, withNotes=true){
    ========================================================= */
 function renderCover(){
   return `<div class="cover dark">
-    <div class="cover-top"><a class="cover-brand" href="/">Alejandra Castillo<span>.</span></a>${langToggle()}</div>
+    <div class="cover-top"><a class="cover-brand" href="/#work"><span aria-hidden="true">&larr;</span> ${t("backPortfolio")}</a>${langToggle()}</div>
     <main id="main" class="cover-main" tabindex="-1">
       <div class="fade">
         <span class="pill mono"><span class="dot" aria-hidden="true"></span>${t("coverEyebrow")}</span>
@@ -864,7 +868,7 @@ function renderCover(){
       </div>
       <div class="cover-art"><img src="${COVER_IMG}" alt="" width="1200" height="675" /></div>
     </main>
-    <footer class="cover-foot">${t("coverFoot")} <a href="/">${t("backPortfolio")}</a></footer>
+    <footer class="cover-foot">${t("coverFoot")} <a href="/#work">${t("backPortfolio")}</a></footer>
   </div>`;
 }
 function renderBriefing(){
@@ -962,7 +966,7 @@ function renderS5(){
     <div class="closing fade"><p>${t("closing")}</p><div class="actions" style="justify-content:center">
       <button type="button" class="btn btn-mint" data-act="replay">${ic.redo} ${t("replay")}</button>
       <button type="button" class="btn btn-ghost" data-act="home">${t("backStart")}</button></div></div>
-    <p class="disclaim">${t("disclaim")} <a href="/">${t("backPortfolio")}</a></p>`, false);
+    <p class="disclaim">${t("disclaim")} <a href="/#work">${t("backPortfolio")}</a></p>`, false);
 }
 
 function render(){

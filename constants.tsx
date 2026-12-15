@@ -3,9 +3,8 @@ import { NavItem, Service, Project, ExperienceCard, ContactInfo } from './types'
 
 // NAVIGATION
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'Approach', href: '#experience' },
   { label: 'Work', href: '#work' },
+  { label: 'Approach', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
 

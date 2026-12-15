@@ -53,7 +53,7 @@ export const Navbar: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-white bg-violet hover:bg-violet-dark shadow-card transition-all rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
-            Résumé <ArrowUpRight size={16} aria-hidden="true" />
+            Resume <ArrowUpRight size={16} aria-hidden="true" />
             <span className="sr-only"> (PDF, opens in a new tab)</span>
           </a>
         </div>
@@ -91,7 +91,7 @@ export const Navbar: React.FC = () => {
             className="inline-flex items-center justify-center gap-1.5 px-5 py-3 font-semibold text-white bg-violet rounded-xl"
             onClick={() => setIsOpen(false)}
           >
-            Résumé <ArrowUpRight size={16} aria-hidden="true" />
+            Resume <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
       )}

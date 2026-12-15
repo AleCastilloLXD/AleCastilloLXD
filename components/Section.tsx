@@ -25,11 +25,15 @@ export const Section: React.FC<SectionProps> = ({ id, children, className = "", 
           >
             <div>
               {eyebrow && (
-                <p className="text-sm font-bold text-violet uppercase tracking-[0.14em] mb-3">{eyebrow}</p>
+                <p className="mb-4">
+                  <span className="inline-block bg-aqua-light text-plum text-sm font-bold uppercase tracking-[0.14em] px-3 py-1 rounded-md -rotate-1">{eyebrow}</span>
+                </p>
               )}
               {title && (
                 <h2 className="font-display text-3xl md:text-[2.75rem] md:leading-[1.1] font-extrabold tracking-tight text-plum">
-                  {title}
+                  {title.split(/([.?!])/).map((part, i) =>
+                    /^[.?!]$/.test(part) ? <span key={i} className="text-vteal">{part}</span> : part
+                  )}
                 </h2>
               )}
               {subtitle && (

@@ -4,6 +4,7 @@ import { EXPERIENCE_CARDS } from '../constants';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Search, Lightbulb, Layers, BarChart3, ArrowRight } from 'lucide-react';
 import { Spark } from './Hero';
+import { PopIcon } from './PopIcon';
 
 const PROCESS = [
   { icon: Search, title: 'Diagnose', text: 'Understand the real performance need.', tone: 'violet' },
@@ -17,7 +18,7 @@ export const Experience: React.FC = () => {
     <Section
       id="experience"
       eyebrow="My approach"
-      title="Learning that changes what people do"
+      title="Learning that changes what people do."
       subtitle="Turning complex products and processes into practical, business-aligned learning."
     >
       {/* Process strip */}
@@ -28,7 +29,7 @@ export const Experience: React.FC = () => {
         className="relative rounded-3xl bg-gradient-to-br from-violet-50 to-white border border-violet-100 p-8 md:p-10 mb-12 grid lg:grid-cols-12 gap-8 items-center"
       >
         <div className="lg:col-span-4 lg:pr-8 lg:border-r lg:border-violet-200">
-          <Spark className="w-8 h-8 text-violet mb-2" />
+          <Spark className="w-8 h-8 text-vviolet mb-2" />
           <p className="text-lg text-ink leading-relaxed">
             "I'm a Learning Experience Designer with 15+ years in e-learning and 7+ years leading enterprise instructional design and GTM enablement for SaaS companies."
           </p>
@@ -36,14 +37,14 @@ export const Experience: React.FC = () => {
         <ol className="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">
           {PROCESS.map(({ icon: Icon, title, text, tone }, i) => (
             <li key={title} className="relative text-center">
-              <span
-                aria-hidden="true"
-                className={`mx-auto mb-4 w-16 h-16 rounded-full flex items-center justify-center ${
-                  tone === 'violet' ? 'bg-violet-100 text-violet' : 'bg-brandteal-100 text-brandteal-ink'
+              <PopIcon
+                delay={i * 0.12}
+                className={`mx-auto mb-4 w-16 h-16 rounded-full ${
+                  tone === 'violet' ? 'bg-vviolet-50 text-vviolet' : 'bg-vteal-50 text-vteal'
                 }`}
               >
                 <Icon size={28} />
-              </span>
+              </PopIcon>
               {i < PROCESS.length - 1 && (
                 <ArrowRight aria-hidden="true" size={20} className="hidden md:block absolute top-6 -right-3 text-lavender" />
               )}
@@ -66,9 +67,9 @@ export const Experience: React.FC = () => {
             className="flex flex-col h-full bg-white border border-violet-100 rounded-2xl overflow-hidden shadow-card hover:shadow-lift transition-shadow duration-300"
           >
             <div className="p-8 pb-4">
-              <div className="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center mb-6">
-                <card.icon className="text-violet" size={24} aria-hidden="true" />
-              </div>
+              <PopIcon delay={index * 0.1} className={`w-12 h-12 rounded-xl mb-6 ${index % 2 ? 'bg-vteal-50 text-vteal' : 'bg-vviolet-50 text-vviolet'}`}>
+                <card.icon size={24} />
+              </PopIcon>
               <h3 className="font-display text-xl font-bold text-plum leading-snug mb-2">{card.title}</h3>
             </div>
 

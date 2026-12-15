@@ -33,7 +33,7 @@ const BackButton = React.forwardRef<HTMLButtonElement, { onClick: () => void; cl
       ref={ref}
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-violet-200 text-plum font-semibold text-sm hover:border-violet hover:text-violet transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 ${className}`}
+      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brandteal-ink hover:bg-[#0E5C60] text-white font-semibold text-sm transition-colors shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brandteal-ink focus-visible:ring-offset-2 ${className}`}
     >
       <ArrowLeft size={18} aria-hidden="true" /> Back to portfolio
     </button>

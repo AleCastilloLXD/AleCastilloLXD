@@ -1,18 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, MapPin, Languages, Briefcase, Target, Sparkles, Accessibility } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, MapPin, Languages, Briefcase, Globe2 } from 'lucide-react';
+import { PopIcon } from './PopIcon';
 import { CONTACT } from '../constants';
 
-const FACTS = [
-  { icon: Briefcase, text: 'Sales Enablement · Customer Education · AI-Powered Learning' },
-  { icon: Languages, text: 'EN / ES bilingual' },
-  { icon: MapPin, text: 'Querétaro, MX · US Central Time' },
-];
+const SPECIALTIES = ['Sales & GTM Enablement', 'Customer Education', 'AI-Powered Learning', 'Accessible by Default'];
 
-const CHIPS = [
-  { icon: Target, label: 'Sales & GTM Enablement', pos: 'top-[10%] -right-4' },
-  { icon: Sparkles, label: 'AI-Accelerated Content', pos: 'top-[40%] -right-6' },
-  { icon: Accessibility, label: 'Accessible by Default', pos: 'top-[70%] -right-2' },
+const FACTS = [
+  { icon: Languages, text: 'EN / ES bilingual', tone: 'teal' },
+  { icon: MapPin, text: 'Querétaro, MX · US Central Time', tone: 'violet' },
+  { icon: Globe2, text: 'Open to full-time remote roles', tone: 'teal' },
 ];
 
 /** Small decorative "spark" mark used across the site, as in the brand mockup. */
@@ -30,11 +27,6 @@ export const Hero: React.FC = () => {
       {/* Background decor */}
       <div aria-hidden="true" className="absolute -top-40 right-[-10%] w-[720px] h-[720px] rounded-full bg-violet-100 blur-3xl opacity-70 pointer-events-none" />
       <div aria-hidden="true" className="absolute bottom-[-20%] left-[-10%] w-[480px] h-[480px] rounded-full bg-brandteal-50 blur-3xl opacity-80 pointer-events-none" />
-      <svg aria-hidden="true" className="absolute left-4 bottom-24 hidden lg:block text-lavender/60" width="40" height="80" viewBox="0 0 40 80">
-        {Array.from({ length: 24 }).map((_, i) => (
-          <circle key={i} cx={4 + (i % 4) * 10} cy={4 + Math.floor(i / 4) * 12} r="2" fill="currentColor" />
-        ))}
-      </svg>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid lg:grid-cols-12 items-center gap-12 lg:gap-8">
@@ -72,25 +64,31 @@ export const Hero: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-white hover:bg-violet-50 border-2 border-violet text-violet font-semibold rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
-                View résumé <ArrowUpRight size={18} aria-hidden="true" />
+                View resume <ArrowUpRight size={18} aria-hidden="true" />
                 <span className="sr-only"> (PDF, opens in a new tab)</span>
               </a>
             </div>
 
-            <ul className="flex flex-wrap gap-x-8 gap-y-4 text-sm text-ink font-medium">
-              {FACTS.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-2.5">
-                  <Icon size={20} className="text-violet shrink-0" aria-hidden="true" /> {text}
-                </li>
-              ))}
-              <li className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="relative flex w-2.5 h-2.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-brandteal opacity-60 animate-ping" />
-                  <span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-brandteal" />
+            <div className="space-y-4">
+              <p className="flex items-start gap-3 text-[0.95rem] font-bold text-plum">
+                <PopIcon className="w-9 h-9 rounded-xl bg-vviolet-50 text-vviolet shrink-0"><Briefcase size={18} /></PopIcon>
+                <span className="pt-1.5 flex flex-wrap gap-x-2 gap-y-1">
+                  {SPECIALTIES.map((sp, i) => (
+                    <span key={sp} className="whitespace-nowrap">{sp}{i < SPECIALTIES.length - 1 && <span className="text-vteal ml-2" aria-hidden="true">·</span>}</span>
+                  ))}
                 </span>
-                Open to full-time remote roles
-              </li>
-            </ul>
+              </p>
+              <ul className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-ink font-medium">
+                {FACTS.map(({ icon: Icon, text, tone }, i) => (
+                  <li key={text} className="flex items-center gap-2.5">
+                    <PopIcon delay={0.1 + i * 0.1} className={`w-8 h-8 rounded-lg ${tone === 'teal' ? 'bg-vteal-50 text-vteal' : 'bg-vviolet-50 text-vviolet'}`}>
+                      <Icon size={16} />
+                    </PopIcon>
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </motion.div>
 
           {/* Portrait column */}
@@ -101,7 +99,7 @@ export const Hero: React.FC = () => {
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
             <div className="relative w-[300px] sm:w-[360px] lg:w-[400px]">
-              <Spark className="absolute -top-8 -left-6 w-12 h-12 text-violet" />
+              <Spark className="absolute -top-8 -left-6 w-12 h-12 text-vviolet" />
               {/* Organic lavender blob behind the photo */}
               <div aria-hidden="true" className="absolute -inset-6 bg-gradient-to-br from-violet-200 via-violet-100 to-brandteal-50 rounded-[46%_54%_42%_58%/52%_44%_56%_48%]" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-[44%_56%_40%_60%/50%_42%_58%_50%] ring-8 ring-white shadow-lift">
@@ -113,21 +111,6 @@ export const Hero: React.FC = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-
-              {/* Specialty chips (desktop only, decorative restatement of the Approach section) */}
-              <ul aria-label="Specialties" className="hidden lg:block">
-                {CHIPS.map(({ icon: Icon, label, pos }, i) => (
-                  <motion.li
-                    key={label}
-                    initial={{ opacity: 0, x: 12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 + i * 0.12 }}
-                    className={`absolute ${pos} flex items-center gap-2.5 bg-white/95 backdrop-blur px-4 py-3 rounded-2xl shadow-card border border-violet-100 text-sm font-semibold text-plum whitespace-nowrap`}
-                  >
-                    <Icon size={18} className="text-violet" aria-hidden="true" /> {label}
-                  </motion.li>
-                ))}
-              </ul>
             </div>
           </motion.div>
 

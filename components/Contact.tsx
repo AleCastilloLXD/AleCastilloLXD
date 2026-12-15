@@ -3,6 +3,7 @@ import { Section } from './Section';
 import { CONTACT } from '../constants';
 import { Mail, Linkedin, Send, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { PopIcon } from './PopIcon';
 
 export const Contact: React.FC = () => {
   const [name, setName] = useState('');
@@ -39,23 +40,23 @@ export const Contact: React.FC = () => {
 
           <div className="space-y-6">
             <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 text-plum hover:text-violet transition-colors group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
-              <div className="w-12 h-12 bg-white text-violet rounded-full flex items-center justify-center border border-violet-200 shadow-sm group-hover:bg-violet group-hover:text-white transition-colors">
-                <Mail size={20} aria-hidden="true" />
-              </div>
+              <PopIcon className="w-12 h-12 bg-vviolet-50 text-vviolet rounded-full group-hover:bg-vviolet group-hover:text-white transition-colors">
+                <Mail size={20} />
+              </PopIcon>
               <span className="text-lg">{CONTACT.email}</span>
             </a>
 
             <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-4 text-plum hover:text-violet transition-colors group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
-              <div className="w-12 h-12 bg-white text-violet rounded-full flex items-center justify-center border border-violet-200 shadow-sm group-hover:bg-violet group-hover:text-white transition-colors">
-                <Linkedin size={20} aria-hidden="true" />
-              </div>
+              <PopIcon className="w-12 h-12 bg-vviolet-50 text-vviolet rounded-full group-hover:bg-vviolet group-hover:text-white transition-colors">
+                <Linkedin size={20} />
+              </PopIcon>
               <span className="text-lg">LinkedIn profile</span>
             </a>
 
             <a href={CONTACT.cv} download className="flex items-center gap-4 text-plum hover:text-violet transition-colors group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
-              <div className="w-12 h-12 bg-white text-violet rounded-full flex items-center justify-center border border-violet-200 shadow-sm group-hover:bg-violet group-hover:text-white transition-colors">
-                <Download size={20} aria-hidden="true" />
-              </div>
+              <PopIcon className="w-12 h-12 bg-vviolet-50 text-vviolet rounded-full group-hover:bg-vviolet group-hover:text-white transition-colors">
+                <Download size={20} />
+              </PopIcon>
               <span className="text-lg">Download CV (PDF)</span>
             </a>
           </div>

@@ -23,12 +23,12 @@ export const ParallaxBackground: React.FC = () => {
   const pick = (v: MotionValue<number>) => (reduce ? 0 : v);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-b from-[#FBF8FE] via-[#F7F2FD] to-[#F1F8F9]">
-      <Blob y={pick(slow)} className="w-[46rem] h-[46rem] -top-64 -right-48 bg-violet-200/60" />
-      <Blob y={pick(mid)} className="w-[34rem] h-[34rem] top-[38%] -left-56 bg-aqua-light/45" />
-      <Blob y={pick(fast)} className="w-[30rem] h-[30rem] top-[70%] right-[8%] bg-lavender/25" />
-      <Blob y={pick(down)} className="w-[26rem] h-[26rem] top-[12%] left-[30%] bg-vteal-50/60" />
-      <div className="absolute inset-0 opacity-[0.22] mix-blend-multiply" style={{ backgroundImage: GRAIN }} />
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-b from-white via-[#FCFAFF] to-[#F7FCFC]">
+      <Blob y={pick(slow)} className="w-[46rem] h-[46rem] -top-64 -right-48 bg-[#E6D9FF]/55" />
+      <Blob y={pick(mid)} className="w-[34rem] h-[34rem] top-[38%] -left-56 bg-[#C9F2EF]/50" />
+      <Blob y={pick(fast)} className="w-[30rem] h-[30rem] top-[70%] right-[8%] bg-[#EBDDFF]/55" />
+      <Blob y={pick(down)} className="w-[26rem] h-[26rem] top-[12%] left-[30%] bg-white/80" />
+      <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: GRAIN }} />
     </div>
   );
 };

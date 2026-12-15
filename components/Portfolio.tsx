@@ -27,6 +27,15 @@ const pillTone = (category: string) => {
   return 'bg-brandteal-50 text-brandteal-ink ring-1 ring-brandteal-100';
 };
 
+/** Full-width category band for the cards: same color families as the pills, without the outline. */
+const bandTone = (category: string) => {
+  const c = category.toLowerCase();
+  if (c.includes('sales') || c.includes('scenario')) return 'bg-violet-100 text-violet-dark';
+  if (c.includes('governance')) return 'bg-brandteal-100 text-brandteal-ink';
+  if (c.includes('microlearning')) return 'bg-vviolet-50 text-violet-dark';
+  return 'bg-vteal-50 text-brandteal-ink';
+};
+
 const BackButton = React.forwardRef<HTMLButtonElement, { onClick: () => void; className?: string }>(
   ({ onClick, className = '' }, ref) => (
     <button
@@ -145,10 +154,10 @@ export const Portfolio: React.FC = () => {
               />
             </div>
 
+            <span className={`block w-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider ${bandTone(project.category)}`}>
+              {project.category}
+            </span>
             <div className="flex-1 flex flex-col p-6">
-              <span className={`self-start px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 ${pillTone(project.category)}`}>
-                {project.category}
-              </span>
               <h3 className="font-display text-xl font-bold text-plum leading-snug mb-3 group-hover:text-violet transition-colors">
                 {project.title}
               </h3>

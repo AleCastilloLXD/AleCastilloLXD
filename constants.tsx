@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
     imageAlt: "Diagram of the program: diagnose with Gong call simulations, find the gap, build onboarding and job aids, practice in MindTickle, close deals.",
     role: "Global Enablement Learning Experience Designer",
     timeline: "4 months, diagnostic to rollout",
-    tools: ["Gong call recordings", "MindTickle", "Call simulations", "Job aids", "Microlearning"],
+    tools: ["Gong call recordings", "MindTickle", "Call simulations", "Job aids", "Microlearning", "Canva"],
     overview: "At a global tax compliance SaaS company, sellers were reaching prospects and booking calls, but they weren't closing deals. Instead of guessing, we built a diagnostic first: a short course that put sellers through a simulated sales call, modeled on real Gong recordings.",
     challenges: [
       {
@@ -43,9 +43,16 @@ export const PROJECTS: Project[] = [
         description: "Sellers didn't know the product catalog in depth and had no job aids for quick lookups during live calls."
       }
     ],
-    solution: "We designed a more robust onboarding program for new hires and a refresher for AEs, BDRs, SDRs, SEs and CSMs, combining product catalog training, in-call job aids and recurring sales simulations in MindTickle. Alongside it, I designed a customer-centricity soft-skills refresher and trained reps on how partner platforms work, and we redesigned the BANT microlearning.",
+    solution: "We designed a more robust onboarding program for new hires and a refresher for AEs, BDRs, SDRs, SEs and CSMs, combining product catalog training, in-call job aids and recurring sales simulations in MindTickle. Part of the program was a five-week, self-paced SAP enablement journey for sellers and consultants, from SAP basics to competing with SAP's native compliance tool and handling objections. Alongside it, I designed a customer-centricity soft-skills refresher and trained reps on how partner platforms work, and we redesigned the BANT microlearning.",
     outcome: "The job aids became a regular resource in most enablement trainings. Within a few months, sellers felt more confident in customer conversations, and that confidence translated into closed deals.",
-    detailImages: [],
+    detailImages: [
+      "/sales-readiness-sap-journey.webp",
+      "/sales-readiness-takeaways.webp"
+    ],
+    detailCaptions: [
+      "Program map: a five-week, self-paced SAP enablement journey that opens with a baseline knowledge check and builds to competitive positioning and objection handling, with the time each week takes.",
+      "Key takeaways job aid: one page sellers keep after the course, organized around the three phases of the deal, from building SAP foundations to winning against the competition."
+    ],
   },
   {
     id: 22,

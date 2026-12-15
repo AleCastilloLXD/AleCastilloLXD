@@ -61,7 +61,7 @@ export const Experience: React.FC = () => {
       <div className="flex items-start gap-3 max-w-3xl mb-10">
         <Spark className="w-8 h-8 text-vviolet shrink-0 -mt-1" />
         <p className="text-lg text-plum font-bold italic leading-relaxed">
-          "I'm a Learning Experience Designer with 15+ years in e-learning and 7+ years leading enterprise instructional design and GTM enablement for SaaS companies."
+          "I'm a Learning Experience Designer with 10 years turning complex SaaS products into learning that sellers and customers actually use, from enterprise instructional design to GTM enablement."
         </p>
       </div>
 

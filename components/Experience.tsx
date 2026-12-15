@@ -60,7 +60,7 @@ export const Experience: React.FC = () => {
       {/* Intro quote */}
       <div className="flex items-start gap-3 max-w-3xl mb-10">
         <Spark className="w-8 h-8 text-vviolet shrink-0 -mt-1" />
-        <p className="text-lg text-ink leading-relaxed">
+        <p className="text-lg text-plum font-bold italic leading-relaxed">
           "I'm a Learning Experience Designer with 15+ years in e-learning and 7+ years leading enterprise instructional design and GTM enablement for SaaS companies."
         </p>
       </div>

@@ -8,31 +8,32 @@
 <rect x="95" y="380" width="250" height="300" rx="24" fill="#FFFFFF" stroke="#DCCDEB" stroke-width="2"/>
 <text x="125" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#126F74">01</text>
 <text x="125" y="515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="700" fill="#2D1754">Diagnose</text>
-<text x="125" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">Call simulation built</text>
-<text x="125" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">from real Gong calls</text>
+<text x="125" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">Call simulation built</text>
+<text x="125" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">from real Gong calls</text>
 <path d="M351 530 l26 0 m-10 -10 l10 10 l-10 10" stroke="#126F74" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="385" y="380" width="250" height="300" rx="24" fill="#FFFFFF" stroke="#DCCDEB" stroke-width="2"/>
 <text x="415" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#126F74">02</text>
 <text x="415" y="515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="700" fill="#2D1754">Find the gap</text>
-<text x="415" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">Right need read,</text>
-<text x="415" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">wrong fix offered</text>
+<text x="415" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">Right need read,</text>
+<text x="415" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">wrong fix offered</text>
 <path d="M641 530 l26 0 m-10 -10 l10 10 l-10 10" stroke="#126F74" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="675" y="380" width="250" height="300" rx="24" fill="#FFFFFF" stroke="#DCCDEB" stroke-width="2"/>
 <text x="705" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#126F74">03</text>
 <text x="705" y="515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="700" fill="#2D1754">Build</text>
-<text x="705" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">Onboarding, refresher,</text>
-<text x="705" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">in-call job aids</text>
+<text x="705" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">Onboarding and</text>
+<text x="705" y="610" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">refreshers, plus</text>
+<text x="705" y="640" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">in-call job aids</text>
 <path d="M931 530 l26 0 m-10 -10 l10 10 l-10 10" stroke="#126F74" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="965" y="380" width="250" height="300" rx="24" fill="#FFFFFF" stroke="#DCCDEB" stroke-width="2"/>
 <text x="995" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#126F74">04</text>
 <text x="995" y="515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="700" fill="#2D1754">Practice</text>
-<text x="995" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">Sales simulations</text>
-<text x="995" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">in MindTickle</text>
+<text x="995" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">Sales simulations</text>
+<text x="995" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">in MindTickle</text>
 <path d="M1221 530 l26 0 m-10 -10 l10 10 l-10 10" stroke="#126F74" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="1255" y="380" width="250" height="300" rx="24" fill="#EAF6F7" stroke="#1A9197" stroke-width="2"/>
 <text x="1285" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#126F74">05</text>
 <text x="1285" y="515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="33" font-weight="700" fill="#2D1754">Close</text>
-<text x="1285" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">Confident sellers,</text>
-<text x="1285" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" fill="#4A3F5C">more closed deals</text>
+<text x="1285" y="580" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">Confident sellers,</text>
+<text x="1285" y="612" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#4A3F5C">more closed deals</text>
 <text x="800" y="780" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" fill="#5E5470">For AEs, BDRs, SDRs, SEs and CSMs · Global SaaS company</text>
 </svg>

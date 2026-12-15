@@ -18,41 +18,43 @@ export const Contact: React.FC = () => {
   };
 
   const inputClass =
-    'w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all';
+    'w-full bg-white border border-violet-200 rounded-xl px-4 py-3 text-plum placeholder-ink-soft/70 focus:outline-none focus:border-violet focus:ring-2 focus:ring-violet/30 transition-all';
 
   return (
     <Section
+      className="bg-gradient-to-b from-canvas via-violet-50 to-brandteal-50/60"
       id="contact"
-      title="Let's Connect"
-      subtitle="Hiring for sales enablement, GTM enablement or senior instructional design? I'd love to hear about the role."
+      eyebrow="Let's connect"
+      title="Hiring for enablement or instructional design?"
+      subtitle="Sales enablement, GTM enablement or senior instructional design: I'd love to hear about the role."
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
 
         {/* Info Column */}
         <div className="space-y-8">
-          <p className="text-lg text-slate-300 leading-relaxed">
-            Based in Querétaro, Mexico, on <span className="text-teal-400 font-medium">US Central Time</span>,
+          <p className="text-lg text-ink leading-relaxed">
+            Based in Querétaro, Mexico, on <span className="text-plum font-semibold">US Central Time</span>,
             with years of experience working remotely with teams across the US and Europe.
           </p>
 
           <div className="space-y-6">
-            <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 text-slate-300 hover:text-white transition-colors group">
-              <div className="w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center border border-slate-800 group-hover:border-teal-500 transition-colors">
-                <Mail size={20} className="group-hover:text-teal-400 transition-colors" aria-hidden="true" />
+            <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 text-plum hover:text-violet transition-colors group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
+              <div className="w-12 h-12 bg-white text-violet rounded-full flex items-center justify-center border border-violet-200 shadow-sm group-hover:bg-violet group-hover:text-white transition-colors">
+                <Mail size={20} aria-hidden="true" />
               </div>
               <span className="text-lg">{CONTACT.email}</span>
             </a>
 
-            <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-4 text-slate-300 hover:text-white transition-colors group">
-              <div className="w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center border border-slate-800 group-hover:border-teal-500 transition-colors">
-                <Linkedin size={20} className="group-hover:text-teal-400 transition-colors" aria-hidden="true" />
+            <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-4 text-plum hover:text-violet transition-colors group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
+              <div className="w-12 h-12 bg-white text-violet rounded-full flex items-center justify-center border border-violet-200 shadow-sm group-hover:bg-violet group-hover:text-white transition-colors">
+                <Linkedin size={20} aria-hidden="true" />
               </div>
               <span className="text-lg">LinkedIn profile</span>
             </a>
 
-            <a href={CONTACT.cv} download className="flex items-center gap-4 text-slate-300 hover:text-white transition-colors group">
-              <div className="w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center border border-slate-800 group-hover:border-teal-500 transition-colors">
-                <Download size={20} className="group-hover:text-teal-400 transition-colors" aria-hidden="true" />
+            <a href={CONTACT.cv} download className="flex items-center gap-4 text-plum hover:text-violet transition-colors group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
+              <div className="w-12 h-12 bg-white text-violet rounded-full flex items-center justify-center border border-violet-200 shadow-sm group-hover:bg-violet group-hover:text-white transition-colors">
+                <Download size={20} aria-hidden="true" />
               </div>
               <span className="text-lg">Download CV (PDF)</span>
             </a>
@@ -64,13 +66,13 @@ export const Contact: React.FC = () => {
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="bg-slate-900 p-8 rounded-2xl border border-slate-800"
+          className="bg-white p-8 rounded-3xl border border-violet-100 shadow-lift"
           onSubmit={handleSubmit}
           aria-label="Contact form"
         >
           <div className="space-y-6">
             <div>
-              <label htmlFor="contact-name" className="block text-sm font-medium text-slate-300 mb-2">Name</label>
+              <label htmlFor="contact-name" className="block text-sm font-semibold text-plum mb-2">Name</label>
               <input
                 id="contact-name"
                 type="text"
@@ -83,7 +85,7 @@ export const Contact: React.FC = () => {
               />
             </div>
             <div>
-              <label htmlFor="contact-email" className="block text-sm font-medium text-slate-300 mb-2">Email</label>
+              <label htmlFor="contact-email" className="block text-sm font-semibold text-plum mb-2">Email</label>
               <input
                 id="contact-email"
                 type="email"
@@ -96,7 +98,7 @@ export const Contact: React.FC = () => {
               />
             </div>
             <div>
-              <label htmlFor="contact-message" className="block text-sm font-medium text-slate-300 mb-2">Message</label>
+              <label htmlFor="contact-message" className="block text-sm font-semibold text-plum mb-2">Message</label>
               <textarea
                 id="contact-message"
                 rows={4}
@@ -109,11 +111,11 @@ export const Contact: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-4 rounded-lg flex items-center justify-center gap-2 transition-all transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="w-full bg-violet hover:bg-violet-dark text-white font-semibold py-4 rounded-xl flex items-center justify-center gap-2 transition-all transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2"
             >
               Send Message <Send size={18} aria-hidden="true" />
             </button>
-            <p className="text-xs text-slate-400 text-center">Opens your email app with the message ready to send.</p>
+            <p className="text-xs text-ink-soft text-center">Opens your email app with the message ready to send.</p>
           </div>
         </motion.form>
 

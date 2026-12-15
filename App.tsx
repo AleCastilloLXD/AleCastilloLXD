@@ -10,12 +10,12 @@ import { Footer } from './components/Footer';
 const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-slate-950 text-slate-200 selection:bg-teal-500 selection:text-slate-950">
+    <div className="min-h-screen bg-canvas text-ink font-sans selection:bg-violet-200 selection:text-plum">
       <Navbar />
       <main>
         <Hero />
-        <Experience />
         <Portfolio />
+        <Experience />
         <Contact />
       </main>
       <Footer />

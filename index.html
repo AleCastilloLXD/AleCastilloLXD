@@ -7,7 +7,7 @@
     <title>Alejandra Castillo | Senior Learning Experience Designer</title>
     <meta name="description" content="Portfolio of Alejandra Castillo, Senior Learning Experience Designer: Sales Enablement, Customer Education and AI-Powered Learning. Based in Mexico (US Central Time), open to remote roles." />
     <meta name="author" content="Alejandra Castillo" />
-    <meta name="theme-color" content="#020617" />
+    <meta name="theme-color" content="#FBF8FE" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ale-castillo-lxd-6lma.vercel.app/" />
     <meta property="og:title" content="Alejandra Castillo | Senior Learning Experience Designer" />
@@ -15,28 +15,54 @@
     <meta property="og:image" content="https://ale-castillo-lxd-6lma.vercel.app/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              plum: { DEFAULT: '#2D1754', 700: '#3D2766' },
+              ink: { DEFAULT: '#4A3F5C', soft: '#5E5470' },
+              violet: { DEFAULT: '#674486', dark: '#523568', 50: '#F5F0FA', 100: '#ECE3F6', 200: '#DCCDEB' },
+              lavender: '#957BB8',
+              mist: '#C4B8D0',
+              brandteal: { DEFAULT: '#1A9197', ink: '#126F74', 50: '#EAF6F7', 100: '#D3EEEF' },
+              aqua: '#8AC7CC',
+              canvas: '#FBF8FE',
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+              sans: ['Inter', 'sans-serif'],
+            },
+            boxShadow: {
+              card: '0 1px 2px rgba(45,23,84,.04), 0 12px 32px -12px rgba(45,23,84,.16)',
+              lift: '0 2px 4px rgba(45,23,84,.06), 0 24px 48px -16px rgba(45,23,84,.24)',
+            },
+          },
+        },
+      };
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
       body {
         font-family: 'Inter', sans-serif;
-        background-color: #020617; /* Slate 950 */
-        color: #f8fafc; /* Slate 50 */
+        background-color: #FBF8FE; /* canvas */
+        color: #4A3F5C; /* ink */
       }
       /* Custom scrollbar for webkit */
       ::-webkit-scrollbar {
         width: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: #0f172a;
+        background: #F5F0FA;
       }
       ::-webkit-scrollbar-thumb {
-        background: #334155;
+        background: #C4B8D0;
         border-radius: 4px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #2dd4bf; /* Teal 400 */
+        background: #957BB8;
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -60,12 +86,12 @@
   <body>
     <div id="root">
       <!-- Visible to search engines, link previews and visitors without JavaScript -->
-      <main style="max-width:720px;margin:4rem auto;padding:0 1.5rem;line-height:1.6">
+      <main style="max-width:720px;margin:4rem auto;padding:0 1.5rem;line-height:1.6;color:#2D1754">
         <h1>Alejandra Castillo</h1>
         <p><strong>Senior Learning Experience Designer</strong><br />Sales Enablement · Customer Education · AI-Powered Learning</p>
         <p>I turn complex knowledge into practical learning experiences that help people make better decisions, build confidence, and perform at their best.</p>
         <p>Querétaro, Mexico (US Central Time) · Open to full-time remote roles</p>
-        <p><a href="mailto:castillo.alita@gmail.com" style="color:#2dd4bf">castillo.alita@gmail.com</a> · <a href="https://www.linkedin.com/in/ale-castillo-ld" style="color:#2dd4bf">LinkedIn</a> · <a href="/Alejandra-Castillo-Instructional-Designer.pdf" style="color:#2dd4bf">Download CV</a></p>
+        <p><a href="mailto:castillo.alita@gmail.com" style="color:#674486">castillo.alita@gmail.com</a> · <a href="https://www.linkedin.com/in/ale-castillo-ld" style="color:#674486">LinkedIn</a> · <a href="/Alejandra-Castillo-Instructional-Designer.pdf" style="color:#674486">Download CV</a></p>
       </main>
     </div>
     <script type="module" src="/index.tsx"></script>

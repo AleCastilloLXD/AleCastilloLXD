@@ -1,99 +1,176 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Section } from './Section';
 import { PROJECTS } from '../constants';
+import { Project } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Calendar, Wrench, User } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Wrench, User, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 
 const imgFit = (src: string) => (src.endsWith('.svg') ? 'object-contain' : 'object-cover');
 
-export const Portfolio: React.FC = () => {
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const lastTrigger = useRef<HTMLElement | null>(null);
+/** URL-friendly id for each case: the part of the title before the colon. */
+export const caseSlug = (p: Project) =>
+  p.title.split(':')[0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-  // Lock body scroll, focus the close button, close on Escape
+const CASE_PREFIX = '#case/';
+const idFromHash = (hash: string): number | null => {
+  if (!hash.startsWith(CASE_PREFIX)) return null;
+  const slug = decodeURIComponent(hash.slice(CASE_PREFIX.length));
+  return PROJECTS.find(p => caseSlug(p) === slug)?.id ?? null;
+};
+
+/** Category pill colors: alternate the two brand families so the grid is easy to scan. */
+const pillTone = (category: string) => {
+  const c = category.toLowerCase();
+  if (c.includes('sales') || c.includes('scenario')) return 'bg-violet-100 text-violet-dark';
+  if (c.includes('governance')) return 'bg-brandteal-100 text-brandteal-ink';
+  if (c.includes('microlearning')) return 'bg-violet-50 text-violet-dark ring-1 ring-violet-200';
+  return 'bg-brandteal-50 text-brandteal-ink ring-1 ring-brandteal-100';
+};
+
+const BackButton = React.forwardRef<HTMLButtonElement, { onClick: () => void; className?: string }>(
+  ({ onClick, className = '' }, ref) => (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onClick}
+      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-violet-200 text-plum font-semibold text-sm hover:border-violet hover:text-violet transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 ${className}`}
+    >
+      <ArrowLeft size={18} aria-hidden="true" /> Back to portfolio
+    </button>
+  )
+);
+
+export const Portfolio: React.FC = () => {
+  const [selectedId, setSelectedId] = useState<number | null>(() => idFromHash(window.location.hash));
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const lastTrigger = useRef<HTMLElement | null>(null);
+  const openedInApp = useRef(false);
+
+  // Keep the open case in sync with the URL (#case/slug), so the browser Back button,
+  // shared links and the "Back to portfolio" links in the simulations all work.
+  useEffect(() => {
+    const onHash = () => setSelectedId(idFromHash(window.location.hash));
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const close = useCallback(() => {
+    if (openedInApp.current) {
+      openedInApp.current = false;
+      window.history.back(); // hashchange closes the view and restores scroll
+      return;
+    }
+    // Arrived from a shared link or a simulation: go to the Work section instead of leaving the site.
+    window.history.replaceState(null, '', '#work');
+    setSelectedId(null);
+    window.setTimeout(() => document.getElementById('work')?.scrollIntoView(), 0);
+  }, []);
+
+  // Lock body scroll, focus the back button, close on Escape
   useEffect(() => {
     if (selectedId === null) {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
       lastTrigger.current?.focus();
       return;
     }
     document.body.style.overflow = 'hidden';
     const t = window.setTimeout(() => closeRef.current?.focus(), 50);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedId(null);
+      if (e.key === 'Escape') close();
     };
     window.addEventListener('keydown', onKey);
     return () => {
       window.clearTimeout(t);
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
-  }, [selectedId]);
+  }, [selectedId, close]);
 
-  const selectedProject = PROJECTS.find(p => p.id === selectedId);
+  const index = PROJECTS.findIndex(p => p.id === selectedId);
+  const selectedProject = index >= 0 ? PROJECTS[index] : undefined;
+  const prev = index >= 0 ? PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length] : undefined;
+  const next = index >= 0 ? PROJECTS[(index + 1) % PROJECTS.length] : undefined;
 
-  const open = (id: number, el: HTMLElement) => {
+  const open = (p: Project, el: HTMLElement) => {
     lastTrigger.current = el;
-    setSelectedId(id);
+    openedInApp.current = true;
+    window.location.hash = CASE_PREFIX.slice(1) + caseSlug(p);
   };
+
+  // Moving between cases replaces the entry, so one Back always returns to the portfolio.
+  const goTo = (p: Project) => {
+    window.history.replaceState(null, '', CASE_PREFIX + caseSlug(p));
+    lastTrigger.current = document.querySelector<HTMLElement>(`[data-case="${caseSlug(p)}"]`);
+    setSelectedId(p.id);
+    scrollerRef.current?.scrollTo({ top: 0 });
+    window.setTimeout(() => closeRef.current?.focus(), 50);
+  };
+
+  // When the page loads straight into a case, return focus to its card on close.
+  useEffect(() => {
+    if (selectedProject && !lastTrigger.current) {
+      lastTrigger.current = document.querySelector<HTMLElement>(`[data-case="${caseSlug(selectedProject)}"]`);
+    }
+  }, [selectedProject]);
 
   return (
     <Section
       id="work"
-      title="Selected Work"
+      eyebrow="Selected work"
+      title="Real problems. Designed solutions."
       subtitle="Case studies in sales enablement, content governance and compliance training: the problem, what I designed, and what changed."
     >
-      {/* 1. Main Grid View */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-        {PROJECTS.map((project, index) => (
+      {/* 1. Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {PROJECTS.map((project, i) => (
           <motion.button
             type="button"
             key={project.id}
-            layoutId={`card-container-${project.id}`}
-            onClick={(e) => open(project.id, e.currentTarget)}
+            data-case={caseSlug(project)}
+            onClick={(e) => open(project, e.currentTarget)}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
-            className="group text-left cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950"
+            transition={{ delay: (i % 3) * 0.08 }}
+            className="group text-left flex flex-col bg-white rounded-2xl border border-violet-100 shadow-card hover:shadow-lift hover:-translate-y-1 transition-all duration-300 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
             aria-label={`Open case study: ${project.title}`}
           >
-            {/* Image Card */}
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-6 border border-slate-800 bg-slate-900">
-              <motion.img
-                layoutId={`card-image-${project.id}`}
+            <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-violet-50 to-brandteal-50">
+              <img
                 src={project.image}
-                alt={project.imageAlt}
-                className={`w-full h-full ${imgFit(project.image)} transition-transform duration-700 group-hover:scale-105`}
+                alt=""
+                loading="lazy"
+                className={`w-full h-full ${imgFit(project.image)} transition-transform duration-700 group-hover:scale-[1.04]`}
               />
-              <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-transparent transition-colors duration-300"></div>
             </div>
 
-            {/* Text Info */}
-            <div>
-              <motion.h3
-                layoutId={`card-title-${project.id}`}
-                className="text-2xl font-bold text-white mb-2 group-hover:text-teal-400 transition-colors"
-              >
+            <div className="flex-1 flex flex-col p-6">
+              <span className={`self-start px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 ${pillTone(project.category)}`}>
+                {project.category}
+              </span>
+              <h3 className="font-display text-xl font-bold text-plum leading-snug mb-3 group-hover:text-violet transition-colors">
                 {project.title}
-              </motion.h3>
-              <div className="flex items-center gap-3 text-sm font-medium text-slate-400 uppercase tracking-wider mb-3">
-                <span>{project.category}</span>
-                <span className="w-1 h-1 bg-slate-500 rounded-full" aria-hidden="true"></span>
-                <span>{project.year}</span>
+              </h3>
+              <p className="text-ink text-[0.95rem] leading-relaxed mb-6">{project.description}</p>
+              <div className="mt-auto flex items-center justify-between gap-4">
+                <span className="text-sm text-ink-soft">{project.year}</span>
+                <span aria-hidden="true" className="shrink-0 w-10 h-10 rounded-full bg-violet-50 text-violet flex items-center justify-center group-hover:bg-violet group-hover:text-white transition-colors">
+                  <ArrowRight size={18} />
+                </span>
               </div>
-              <p className="text-slate-300 leading-relaxed">{project.description}</p>
             </div>
           </motion.button>
         ))}
       </div>
 
-      {/* 2. Full Screen Case Study View */}
+      {/* 2. Case study view */}
       <AnimatePresence>
-        {selectedId !== null && selectedProject && (
+        {selectedProject && (
           <motion.div
-            className="fixed inset-0 z-[100] bg-slate-950 overflow-y-auto"
+            ref={scrollerRef}
+            key="case"
+            className="fixed inset-0 z-[100] bg-canvas overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-labelledby="case-title"
@@ -101,124 +178,128 @@ export const Portfolio: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            {/* Top Navigation Bar */}
-            <div className="sticky top-0 left-0 right-0 z-10 bg-slate-950/80 backdrop-blur-md border-b border-slate-800 px-6 py-4">
-              <div className="max-w-7xl mx-auto flex items-center justify-between">
-                <button
-                  ref={closeRef}
-                  type="button"
-                  onClick={() => setSelectedId(null)}
-                  className="flex items-center gap-2 text-slate-300 hover:text-teal-400 transition-colors font-medium rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
-                >
-                  <ArrowLeft size={20} aria-hidden="true" /> Back to Work
-                </button>
-                <div className="text-sm font-bold text-slate-400 uppercase tracking-wider">
-                  {selectedProject.category} — {selectedProject.year}
-                </div>
+            {/* Top bar */}
+            <div className="sticky top-0 z-10 bg-canvas/90 backdrop-blur-md border-b border-violet-100 px-6 py-3">
+              <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+                <BackButton ref={closeRef} onClick={close} />
+                <nav aria-label="Case studies" className="flex items-center gap-2">
+                  <span className="hidden sm:inline text-sm text-ink-soft mr-2">
+                    Case {index + 1} of {PROJECTS.length}
+                  </span>
+                  {prev && (
+                    <button
+                      type="button"
+                      onClick={() => goTo(prev)}
+                      aria-label={`Previous case: ${prev.title}`}
+                      className="w-10 h-10 rounded-full bg-white border border-violet-200 text-plum hover:text-violet hover:border-violet flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet"
+                    >
+                      <ChevronLeft size={20} aria-hidden="true" />
+                    </button>
+                  )}
+                  {next && (
+                    <button
+                      type="button"
+                      onClick={() => goTo(next)}
+                      aria-label={`Next case: ${next.title}`}
+                      className="w-10 h-10 rounded-full bg-white border border-violet-200 text-plum hover:text-violet hover:border-violet flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet"
+                    >
+                      <ChevronRight size={20} aria-hidden="true" />
+                    </button>
+                  )}
+                </nav>
               </div>
             </div>
 
-            {/* Content Container */}
-            <div className="max-w-7xl mx-auto px-6 py-12 md:py-20">
-
+            <article className="max-w-7xl mx-auto px-6 py-12 md:py-16">
               {/* Header */}
-              <motion.h1
-                id="case-title"
-                layoutId={`card-title-${selectedProject.id}`}
-                className="text-4xl md:text-6xl font-bold text-white mb-12 max-w-4xl"
-              >
+              <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-5 ${pillTone(selectedProject.category)}`}>
+                {selectedProject.category}
+              </span>
+              <h1 id="case-title" className="font-display text-4xl md:text-[3.5rem] md:leading-[1.08] font-extrabold tracking-tight text-plum mb-4 max-w-4xl">
                 {selectedProject.title}
-              </motion.h1>
+              </h1>
+              <p className="text-ink-soft mb-10">{selectedProject.year}</p>
 
               {selectedProject.link && (
                 <a
                   href={selectedProject.link.href}
-                  className="inline-flex items-center gap-2 px-8 py-4 -mt-4 mb-12 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex items-center gap-2 px-7 py-4 mb-12 bg-violet hover:bg-violet-dark text-white font-semibold rounded-xl shadow-card transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2"
                 >
-                  {selectedProject.link.label} <ArrowRight size={20} aria-hidden="true" />
+                  {selectedProject.link.label} <ArrowUpRight size={20} aria-hidden="true" />
                 </a>
               )}
 
-              {/* Hero Image */}
-              <motion.div
-                layoutId={`card-container-${selectedProject.id}`}
-                className="w-full aspect-video md:aspect-[21/9] rounded-3xl overflow-hidden mb-16 border border-slate-800 bg-slate-900"
-              >
-                <motion.img
-                  layoutId={`card-image-${selectedProject.id}`}
+              {/* Hero image */}
+              <div className="w-full aspect-video md:aspect-[21/9] rounded-3xl overflow-hidden mb-16 border border-violet-100 bg-gradient-to-br from-violet-50 to-brandteal-50 shadow-card">
+                <img
                   src={selectedProject.image}
                   alt={selectedProject.imageAlt}
                   className={`w-full h-full ${imgFit(selectedProject.image)}`}
                 />
-              </motion.div>
+              </div>
 
-              {/* Case Study Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
-
-                {/* Sidebar (Meta Data) */}
-                <div className="lg:col-span-4 space-y-12">
-                  <div>
-                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <User size={14} aria-hidden="true" /> Role
-                    </h2>
-                    <p className="text-lg text-white font-medium">{selectedProject.role}</p>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+                {/* Sidebar */}
+                <aside className="lg:col-span-4">
+                  <div className="lg:sticky lg:top-24 space-y-10 bg-white rounded-2xl border border-violet-100 p-7 shadow-card">
+                    <div>
+                      <h2 className="text-xs font-bold text-violet uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <User size={14} aria-hidden="true" /> Role
+                      </h2>
+                      <p className="text-plum font-medium leading-relaxed">{selectedProject.role}</p>
+                    </div>
+                    <div>
+                      <h2 className="text-xs font-bold text-violet uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <Calendar size={14} aria-hidden="true" /> Timeline
+                      </h2>
+                      <p className="text-plum font-medium">{selectedProject.timeline}</p>
+                    </div>
+                    <div>
+                      <h2 className="text-xs font-bold text-violet uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <Wrench size={14} aria-hidden="true" /> Tools
+                      </h2>
+                      <ul className="flex flex-wrap gap-2">
+                        {selectedProject.tools.map(tool => (
+                          <li key={tool} className="px-3 py-1 bg-violet-50 border border-violet-100 rounded-full text-sm text-plum">
+                            {tool}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
+                </aside>
 
-                  <div>
-                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <Calendar size={14} aria-hidden="true" /> Timeline
-                    </h2>
-                    <p className="text-lg text-white font-medium">{selectedProject.timeline}</p>
-                  </div>
-
-                  <div>
-                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <Wrench size={14} aria-hidden="true" /> Tools
-                    </h2>
-                    <ul className="flex flex-wrap gap-2">
-                      {selectedProject.tools.map(tool => (
-                        <li key={tool} className="px-3 py-1 bg-slate-900 border border-slate-800 rounded-full text-sm text-slate-300">
-                          {tool}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Main Content */}
+                {/* Main content */}
                 <div className="lg:col-span-8 space-y-16">
-
                   <section>
-                    <h2 className="text-2xl font-bold text-white mb-6">Overview</h2>
-                    <p className="text-lg text-slate-300 leading-relaxed">
-                      {selectedProject.overview}
-                    </p>
+                    <h2 className="font-display text-2xl font-bold text-plum mb-5">Overview</h2>
+                    <p className="text-lg text-ink leading-relaxed">{selectedProject.overview}</p>
                   </section>
 
                   {selectedProject.link && (
-                    <section className="rounded-2xl border border-teal-400/40 bg-teal-400/5 p-6 md:p-8">
+                    <section className="rounded-2xl border border-violet-200 bg-violet-50 p-6 md:p-8">
                       <a
                         href={selectedProject.link.href}
-                        className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        className="inline-flex items-center gap-2 px-7 py-4 bg-violet hover:bg-violet-dark text-white font-semibold rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2"
                       >
-                        {selectedProject.link.label} <ArrowRight size={20} aria-hidden="true" />
+                        {selectedProject.link.label} <ArrowUpRight size={20} aria-hidden="true" />
                       </a>
                       {selectedProject.link.note && (
-                        <p className="mt-4 text-base text-slate-300 leading-relaxed">{selectedProject.link.note}</p>
+                        <p className="mt-4 text-base text-ink leading-relaxed">{selectedProject.link.note}</p>
                       )}
                     </section>
                   )}
 
                   {selectedProject.decisions && (
                     <section>
-                      <p className="text-xs font-bold text-teal-400 uppercase tracking-wider mb-3">{selectedProject.decisions.eyebrow}</p>
-                      <h2 className="text-2xl font-bold text-white mb-8">{selectedProject.decisions.heading}</h2>
-                      <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <p className="text-xs font-bold text-violet uppercase tracking-wider mb-3">{selectedProject.decisions.eyebrow}</p>
+                      <h2 className="font-display text-2xl font-bold text-plum mb-8">{selectedProject.decisions.heading}</h2>
+                      <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         {selectedProject.decisions.items.map((d, idx) => (
-                          <li key={idx} className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800">
-                            <span className="block font-mono text-sm text-teal-400 mb-3" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
-                            <h3 className="text-white font-bold mb-3">{d.title}</h3>
-                            <p className="text-slate-300 text-base leading-relaxed">{d.description}</p>
+                          <li key={idx} className="bg-white p-6 rounded-2xl border border-violet-100 shadow-card">
+                            <span className="block font-display font-extrabold text-2xl text-lavender mb-3" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+                            <h3 className="font-display text-plum font-bold mb-3">{d.title}</h3>
+                            <p className="text-ink text-base leading-relaxed">{d.description}</p>
                           </li>
                         ))}
                       </ol>
@@ -226,14 +307,12 @@ export const Portfolio: React.FC = () => {
                   )}
 
                   <section>
-                    <h2 className="text-2xl font-bold text-white mb-8">The Challenge</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <h2 className="font-display text-2xl font-bold text-plum mb-8">The Challenge</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       {selectedProject.challenges.map((challenge, idx) => (
-                        <div key={idx} className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800">
-                          <h3 className="text-white font-bold mb-3">{challenge.title}</h3>
-                          <p className="text-slate-300 text-base leading-relaxed">
-                            {challenge.description}
-                          </p>
+                        <div key={idx} className="bg-white p-6 rounded-2xl border border-violet-100 shadow-card">
+                          <h3 className="font-display text-plum font-bold mb-3">{challenge.title}</h3>
+                          <p className="text-ink text-base leading-relaxed">{challenge.description}</p>
                         </div>
                       ))}
                     </div>
@@ -241,35 +320,31 @@ export const Portfolio: React.FC = () => {
 
                   {selectedProject.solution && (
                     <section>
-                      <h2 className="text-2xl font-bold text-white mb-6">The Solution</h2>
-                      <p className="text-lg text-slate-300 leading-relaxed">
-                        {selectedProject.solution}
-                      </p>
+                      <h2 className="font-display text-2xl font-bold text-plum mb-5">The Solution</h2>
+                      <p className="text-lg text-ink leading-relaxed">{selectedProject.solution}</p>
                     </section>
                   )}
 
                   {selectedProject.outcome && (
-                    <section className="border-l-4 border-teal-400 pl-6">
-                      <h2 className="text-2xl font-bold text-white mb-4">The Outcome</h2>
-                      <p className="text-lg text-white leading-relaxed">
-                        {selectedProject.outcome}
-                      </p>
+                    <section className="rounded-2xl bg-brandteal-50 border-l-4 border-brandteal p-6 md:p-8">
+                      <h2 className="font-display text-2xl font-bold text-plum mb-4">The Outcome</h2>
+                      <p className="text-lg text-plum leading-relaxed">{selectedProject.outcome}</p>
                     </section>
                   )}
 
                   {selectedProject.accessibility && (
                     <section>
-                      <h2 className="text-2xl font-bold text-white mb-8">Accessibility testing</h2>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800">
-                          <h3 className="text-white font-bold mb-4">Completed</h3>
-                          <ul className="space-y-3 list-disc pl-5 text-slate-300 text-base leading-relaxed">
+                      <h2 className="font-display text-2xl font-bold text-plum mb-8">Accessibility testing</h2>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="bg-white p-6 rounded-2xl border border-violet-100 shadow-card">
+                          <h3 className="font-display text-plum font-bold mb-4">Completed</h3>
+                          <ul className="space-y-3 list-disc pl-5 text-ink text-base leading-relaxed marker:text-brandteal">
                             {selectedProject.accessibility.done.map(item => <li key={item}>{item}</li>)}
                           </ul>
                         </div>
-                        <div className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800">
-                          <h3 className="text-white font-bold mb-4">Next</h3>
-                          <ul className="space-y-3 list-disc pl-5 text-slate-300 text-base leading-relaxed">
+                        <div className="bg-white p-6 rounded-2xl border border-violet-100 shadow-card">
+                          <h3 className="font-display text-plum font-bold mb-4">Next</h3>
+                          <ul className="space-y-3 list-disc pl-5 text-ink text-base leading-relaxed marker:text-lavender">
                             {selectedProject.accessibility.next.map(item => <li key={item}>{item}</li>)}
                           </ul>
                         </div>
@@ -279,11 +354,11 @@ export const Portfolio: React.FC = () => {
 
                   {selectedProject.detailImages.length > 0 && (
                     <section>
-                      <h2 className="text-2xl font-bold text-white mb-8">Visual Design</h2>
+                      <h2 className="font-display text-2xl font-bold text-plum mb-8">Visual Design</h2>
                       <div className="grid grid-cols-1 gap-8">
                         {selectedProject.detailImages.map((img, idx) => (
-                          <figure key={idx} className="bg-slate-900 p-2 md:p-4 rounded-2xl border border-slate-800">
-                            <a href={img} target="_blank" rel="noopener noreferrer" className="block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+                          <figure key={img} className="bg-white p-2 md:p-4 rounded-2xl border border-violet-100 shadow-card">
+                            <a href={img} target="_blank" rel="noopener noreferrer" className="block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
                               <img
                                 src={img}
                                 alt={selectedProject.detailCaptions?.[idx] ?? `${selectedProject.title}: design detail ${idx + 1}`}
@@ -293,18 +368,36 @@ export const Portfolio: React.FC = () => {
                               <span className="sr-only"> (opens full size in a new tab)</span>
                             </a>
                             {selectedProject.detailCaptions?.[idx] && (
-                              <figcaption className="mt-3 px-1 text-base text-slate-300 leading-relaxed">{selectedProject.detailCaptions[idx]}</figcaption>
+                              <figcaption className="mt-3 px-1 text-base text-ink leading-relaxed">{selectedProject.detailCaptions[idx]}</figcaption>
                             )}
                           </figure>
                         ))}
                       </div>
                     </section>
                   )}
-
                 </div>
               </div>
 
-            </div>
+              {/* End-of-case navigation */}
+              {next && (
+                <nav aria-label="Continue" className="mt-20 pt-10 border-t border-violet-100 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                  <BackButton onClick={close} />
+                  <button
+                    type="button"
+                    onClick={() => goTo(next)}
+                    className="group text-left md:text-right flex items-center md:flex-row-reverse gap-4 rounded-2xl bg-white border border-violet-100 shadow-card hover:shadow-lift p-5 pr-6 transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-violet"
+                  >
+                    <span aria-hidden="true" className="shrink-0 w-11 h-11 rounded-full bg-violet text-white flex items-center justify-center">
+                      <ArrowRight size={20} />
+                    </span>
+                    <span>
+                      <span className="block text-xs font-bold text-violet uppercase tracking-wider mb-1">Next case</span>
+                      <span className="block font-display font-bold text-plum group-hover:text-violet transition-colors">{next.title}</span>
+                    </span>
+                  </button>
+                </nav>
+              )}
+            </article>
           </motion.div>
         )}
       </AnimatePresence>

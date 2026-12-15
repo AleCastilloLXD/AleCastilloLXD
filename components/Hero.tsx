@@ -25,8 +25,8 @@ export const Hero: React.FC = () => {
   return (
     <section id="home" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
       {/* Background decor */}
-      <div aria-hidden="true" className="absolute -top-40 right-[-10%] w-[720px] h-[720px] rounded-full bg-violet-100 blur-3xl opacity-70 pointer-events-none" />
-      <div aria-hidden="true" className="absolute bottom-[-20%] left-[-10%] w-[480px] h-[480px] rounded-full bg-brandteal-50 blur-3xl opacity-80 pointer-events-none" />
+      <div aria-hidden="true" className="absolute -top-40 right-[-10%] w-[720px] h-[720px] rounded-full bg-violet-100 blur-3xl opacity-40 pointer-events-none" />
+      <div aria-hidden="true" className="absolute bottom-[-20%] left-[-10%] w-[480px] h-[480px] rounded-full bg-brandteal-50 blur-3xl opacity-50 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid lg:grid-cols-12 items-center gap-12 lg:gap-8">

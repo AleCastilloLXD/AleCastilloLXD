@@ -23,7 +23,7 @@ export const Contact: React.FC = () => {
 
   return (
     <Section
-      className="bg-gradient-to-b from-canvas via-violet-50 to-brandteal-50/60"
+      className="bg-gradient-to-b from-transparent via-violet-50/50 to-brandteal-50/50"
       id="contact"
       eyebrow="Let's connect"
       title="Hiring for enablement or instructional design?"

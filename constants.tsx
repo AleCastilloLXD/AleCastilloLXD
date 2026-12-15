@@ -174,14 +174,14 @@ export const PROJECTS: Project[] = [
     id: 25,
     title: "The Front Desk: Privacy Under Pressure",
     category: "Compliance Microlearning",
-    year: "2026 · Fictional case",
+    year: "Fictional case · Reimagined from MedTrainer",
     description: "A Rise-style microlearning course where front desk staff calm an upset family member while protecting a patient's privacy. Bilingual, keyboard friendly, with a two-meter trade-off and a rubric debrief.",
     image: "/front-desk-cover.webp",
     imageAlt: "Cover of The Front Desk course: an illustrated woman in a glowing circle beside the title Privacy Under Pressure and a Start course button.",
     role: "Learning strategy, script (EN/ES), scenario and rubric design, visual direction, UX and AI-assisted build",
     timeline: "Portfolio proof of concept",
     tools: ["Scenario design", "HHS HIPAA guidance (45 CFR 164.510(b))", "HTML/CSS/JS", "AI-assisted coding", "WCAG 2.2 AA targets"],
-    overview: "A fictional, browser-native microlearning course for front desk and patient access staff at outpatient clinics. Lena arrives scared and angry, demanding to know why her brother Marco is having more tests. Across seven short lessons, in person and later on the phone, the learner has to lower her tension without disclosing anything Marco hasn't agreed to share.",
+    overview: "A reimagining of a de-escalation module I designed at MedTrainer for a healthcare training client, which taught healthcare staff to calm tense situations in clinical settings. Here I focused it on the clinic front desk and added a second skill: protecting patient privacy under pressure. The result is a fictional, browser-native microlearning course for front desk and patient access staff at outpatient clinics. Lena arrives scared and angry, demanding to know why her brother Marco is having more tests. Across seven short lessons, in person and later on the phone, the learner has to lower her tension without disclosing anything Marco hasn't agreed to share.",
     challenges: [
       {
         title: "The designed performance problem",

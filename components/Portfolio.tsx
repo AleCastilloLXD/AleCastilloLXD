@@ -223,9 +223,9 @@ export const Portfolio: React.FC = () => {
               {selectedProject.link && (
                 <a
                   href={selectedProject.link.href}
-                  className="inline-flex items-center gap-2 px-7 py-4 mb-12 bg-violet hover:bg-violet-dark text-white font-semibold rounded-xl shadow-card transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2"
+                  className="group/cta inline-flex items-center gap-2 px-7 py-4 bg-brandteal-ink text-white font-semibold rounded-xl shadow-card transition-all duration-200 hover:bg-[#0B5357] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgba(18,111,116,.65)] hover:ring-4 hover:ring-vteal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-vteal focus-visible:ring-offset-2 mb-12"
                 >
-                  {selectedProject.link.label} <ArrowUpRight size={20} aria-hidden="true" />
+                  {selectedProject.link.label} <ArrowUpRight size={20} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
                 </a>
               )}
 
@@ -277,12 +277,12 @@ export const Portfolio: React.FC = () => {
                   </section>
 
                   {selectedProject.link && (
-                    <section className="rounded-2xl border border-violet-200 bg-violet-50 p-6 md:p-8">
+                    <section className="rounded-2xl border border-vteal/30 bg-vteal-50/60 p-6 md:p-8">
                       <a
                         href={selectedProject.link.href}
-                        className="inline-flex items-center gap-2 px-7 py-4 bg-violet hover:bg-violet-dark text-white font-semibold rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2"
+                        className="group/cta inline-flex items-center gap-2 px-7 py-4 bg-brandteal-ink text-white font-semibold rounded-xl shadow-card transition-all duration-200 hover:bg-[#0B5357] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgba(18,111,116,.65)] hover:ring-4 hover:ring-vteal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-vteal focus-visible:ring-offset-2"
                       >
-                        {selectedProject.link.label} <ArrowUpRight size={20} aria-hidden="true" />
+                        {selectedProject.link.label} <ArrowUpRight size={20} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
                       </a>
                       {selectedProject.link.note && (
                         <p className="mt-4 text-base text-ink leading-relaxed">{selectedProject.link.note}</p>

@@ -309,7 +309,31 @@ export const Portfolio: React.FC = () => {
               <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink mb-3">{project.category}</p>
               <h2 id="case-title" className="font-display text-[2.1rem] leading-[1.1] md:text-5xl md:leading-[1.12] font-bold tracking-tight text-plum mb-3 [text-wrap:balance]">{project.title}</h2>
               <p className="text-lg text-ink leading-relaxed max-w-[70ch] mb-1">{project.summary ?? project.description}</p>
-              <p className="text-sm text-ink mb-8">{project.year}</p>
+              <p className="text-sm text-ink mb-6">{project.year}</p>
+
+              {/* Demo first: a thumbnail card that reads clearly as clickable */}
+              {project.link && (
+                <a
+                  href={project.link.href}
+                  className="group mb-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-3 sm:pr-6 border-2 border-plum bg-white hover:bg-lilac transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mint-ink focus-visible:ring-offset-2"
+                >
+                  <span className="relative block shrink-0 w-full sm:w-56 aspect-[16/10] overflow-hidden bg-mist2 border border-lilac-strong">
+                    <img src={project.image} alt="" width={448} height={280} className={`w-full h-full ${imgFit(project.image)} transition-transform duration-300 group-hover:scale-105`} />
+                    <span aria-hidden="true" className="keep-round absolute inset-0 m-auto w-12 h-12 bg-plum/90 text-white flex items-center justify-center">
+                      <Play size={20} className="ml-0.5" />
+                    </span>
+                  </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink mb-1">
+                      Interactive demo{project.demoDuration ? ` · ${project.demoDuration}` : ''}
+                    </span>
+                    <span className="flex items-center gap-2 font-display text-xl md:text-2xl font-bold text-plum">
+                      {project.link.label} <ArrowRight size={22} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                    {project.link.note && <span className="block mt-1 text-base text-ink leading-relaxed">{project.link.note}</span>}
+                  </span>
+                </a>
+              )}
 
               {/* 02 Executive summary */}
               <dl className="grid sm:grid-cols-2 border-t border-l border-lilac-strong bg-mist2 mb-6">
@@ -334,14 +358,6 @@ export const Portfolio: React.FC = () => {
                 </aside>
               )}
 
-              {project.link && (
-                <div className="mb-12 flex flex-wrap items-center gap-4">
-                  <a href={project.link.href} className="inline-flex items-center gap-2 px-6 py-3.5 bg-plum text-white font-semibold hover:bg-plum-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2">
-                    <Play size={16} aria-hidden="true" /> {project.link.label}
-                  </a>
-                  {project.link.note && <p className="text-ink text-[0.95rem] max-w-xl">{project.link.note}</p>}
-                </div>
-              )}
 
               <div className="space-y-12">
                 <section>

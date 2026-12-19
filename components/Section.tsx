@@ -26,11 +26,11 @@ export const Section: React.FC<SectionProps> = ({ id, children, className = "", 
             <div>
               {eyebrow && (
                 <p className="mb-4">
-                  <span className="inline-block bg-aqua-light text-plum text-sm font-bold uppercase tracking-[0.14em] px-3 py-1 rounded-md -rotate-1">{eyebrow}</span>
+                  <span className="inline-block bg-aqua-light text-plum text-sm font-bold uppercase tracking-[0.14em] px-3 py-1">{eyebrow}</span>
                 </p>
               )}
               {title && (
-                <h2 className="font-display text-3xl md:text-[2.75rem] md:leading-[1.1] font-extrabold tracking-tight text-plum">
+                <h2 className="font-display text-3xl md:text-[2.75rem] md:leading-[1.1] font-bold tracking-tight text-plum">
                   {title.split(/([.?!])/).map((part, i) =>
                     /^[.?!]$/.test(part) ? <span key={i} className="text-vteal">{part}</span> : part
                   )}

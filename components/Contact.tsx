@@ -1,126 +1,29 @@
-import React, { useState } from 'react';
-import { Section } from './Section';
+import React from 'react';
+import { ArrowUpRight, Download, Mail } from 'lucide-react';
 import { CONTACT } from '../constants';
-import { Mail, Linkedin, Send, Download } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { PopIcon } from './PopIcon';
 
-export const Contact: React.FC = () => {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-
-  // No backend: opens the visitor's email app with the message ready to send.
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = `Portfolio inquiry from ${name}`;
-    const body = `${message}\n\n${name}\n${email}`;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  const inputClass =
-    'w-full bg-white border border-violet-200 rounded-xl px-4 py-3 text-plum placeholder-ink-soft/70 focus:outline-none focus:border-violet focus:ring-2 focus:ring-violet/30 transition-all';
-
-  return (
-    <Section
-      className="bg-gradient-to-b from-transparent via-violet-50/50 to-brandteal-50/50"
-      id="contact"
-      eyebrow="Let's connect"
-      title="Hiring for enablement or instructional design?"
-      subtitle="Sales enablement, GTM enablement or senior instructional design: I'd love to hear about the role."
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
-
-        {/* Info Column */}
-        <div className="space-y-8">
-          <p className="text-lg text-ink leading-relaxed">
-            Based in Querétaro, Mexico, on <span className="text-plum font-semibold">US Central Time</span>,
-            with years of experience working remotely with teams across the US and Europe.
-          </p>
-
-          <div className="space-y-6">
-            <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 text-plum hover:text-violet transition-colors group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
-              <PopIcon className="w-12 h-12 bg-vviolet-50 text-vviolet rounded-full group-hover:bg-vviolet group-hover:text-white transition-colors">
-                <Mail size={20} />
-              </PopIcon>
-              <span className="text-lg">{CONTACT.email}</span>
-            </a>
-
-            <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-4 text-plum hover:text-violet transition-colors group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
-              <PopIcon className="w-12 h-12 bg-vviolet-50 text-vviolet rounded-full group-hover:bg-vviolet group-hover:text-white transition-colors">
-                <Linkedin size={20} />
-              </PopIcon>
-              <span className="text-lg">LinkedIn profile</span>
-            </a>
-
-            <a href={CONTACT.cv} download className="flex items-center gap-4 text-plum hover:text-violet transition-colors group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
-              <PopIcon className="w-12 h-12 bg-vviolet-50 text-vviolet rounded-full group-hover:bg-vviolet group-hover:text-white transition-colors">
-                <Download size={20} />
-              </PopIcon>
-              <span className="text-lg">Download CV (PDF)</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Form Column */}
-        <motion.form
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="bg-white p-8 rounded-3xl border border-violet-100 shadow-lift"
-          onSubmit={handleSubmit}
-          aria-label="Contact form"
+/** One clear action (email), with LinkedIn and the CV as secondary links. No form: nothing that can fail silently. */
+export const Contact: React.FC = () => (
+  <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 bg-plum text-white">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <h2 id="contact-title" className="font-display text-[2rem] md:text-[2.75rem] font-bold tracking-tight mb-3">
+        Let's build learning that matters<span className="text-mint">.</span>
+      </h2>
+      <p className="text-lg text-white/90 mb-8">Open to full-time remote roles: Senior LXD, Senior Instructional Designer, Learning Design Lead and Sales Enablement.</p>
+      <div className="flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-4">
+        <a
+          href={`mailto:${CONTACT.email}`}
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-mint text-plum font-semibold hover:bg-[#C2F0E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum"
         >
-          <div className="space-y-6">
-            <div>
-              <label htmlFor="contact-name" className="block text-sm font-semibold text-plum mb-2">Name</label>
-              <input
-                id="contact-name"
-                type="text"
-                required
-                autoComplete="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className={inputClass}
-                placeholder="Your name"
-              />
-            </div>
-            <div>
-              <label htmlFor="contact-email" className="block text-sm font-semibold text-plum mb-2">Email</label>
-              <input
-                id="contact-email"
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={inputClass}
-                placeholder="you@company.com"
-              />
-            </div>
-            <div>
-              <label htmlFor="contact-message" className="block text-sm font-semibold text-plum mb-2">Message</label>
-              <textarea
-                id="contact-message"
-                rows={4}
-                required
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                className={`${inputClass} resize-none`}
-                placeholder="Tell me about the role or project"
-              ></textarea>
-            </div>
-            <button
-              type="submit"
-              className="w-full bg-violet hover:bg-violet-dark text-white font-semibold py-4 rounded-xl flex items-center justify-center gap-2 transition-all transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2"
-            >
-              Send Message <Send size={18} aria-hidden="true" />
-            </button>
-            <p className="text-xs text-ink-soft text-center">Opens your email app with the message ready to send.</p>
-          </div>
-        </motion.form>
-
+          <Mail size={18} aria-hidden="true" /> Email me: {CONTACT.email}
+        </a>
+        <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 hover:text-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          LinkedIn <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a href={CONTACT.cv} download className="inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 hover:text-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          <Download size={16} aria-hidden="true" /> Download Resume (PDF)
+        </a>
       </div>
-    </Section>
-  );
-};
+    </div>
+  </section>
+);

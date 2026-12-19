@@ -1,15 +1,15 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Section } from './Section';
-import { PROJECTS } from '../constants';
-import { Project } from '../types';
+import { PROJECTS, GALLERY } from '../constants';
+import { Project, Discipline } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Calendar, Wrench, User, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 
 const imgFit = (src: string) => (src.endsWith('.svg') ? 'object-contain' : 'object-cover');
+const shortTitle = (p: Project) => p.title.split(':')[0];
 
 /** URL-friendly id for each case: the part of the title before the colon. */
 export const caseSlug = (p: Project) =>
-  p.title.split(':')[0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  shortTitle(p).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 const CASE_PREFIX = '#case/';
 const idFromHash = (hash: string): number | null => {
@@ -18,46 +18,38 @@ const idFromHash = (hash: string): number | null => {
   return PROJECTS.find(p => caseSlug(p) === slug)?.id ?? null;
 };
 
-/** Category pill colors: alternate the two brand families so the grid is easy to scan. */
-const pillTone = (category: string) => {
-  const c = category.toLowerCase();
-  if (c.includes('sales') || c.includes('scenario')) return 'bg-violet-100 text-violet-dark';
-  if (c.includes('governance')) return 'bg-brandteal-100 text-brandteal-ink';
-  if (c.includes('microlearning')) return 'bg-violet-50 text-violet-dark ring-1 ring-violet-200';
-  return 'bg-brandteal-50 text-brandteal-ink ring-1 ring-brandteal-100';
+type Filter = 'featured' | Discipline | 'all';
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'featured', label: 'Featured' },
+  { id: 'gtm', label: 'GTM Enablement' },
+  { id: 'learning', label: 'Learning Design' },
+  { id: 'all', label: 'All Work' },
+];
+
+const listFor = (f: Filter): Project[] => {
+  if (f === 'featured') {
+    return [...PROJECTS.filter(p => p.featured === 'flagship'), ...PROJECTS.filter(p => p.featured === 'secondary')];
+  }
+  if (f === 'all') return PROJECTS;
+  // Cases that belong only to this filter come first; shared ones (e.g. The Discovery Lab) go last.
+  return PROJECTS.filter(p => p.disciplines.includes(f)).sort((a, b) => a.disciplines.length - b.disciplines.length);
 };
 
-/** Full-width category band for the cards: same color families as the pills, without the outline. */
-const bandTone = (category: string) => {
-  const c = category.toLowerCase();
-  if (c.includes('sales') || c.includes('scenario')) return 'bg-violet-100 text-violet-dark';
-  if (c.includes('governance')) return 'bg-brandteal-100 text-brandteal-ink';
-  if (c.includes('microlearning')) return 'bg-vviolet-50 text-violet-dark';
-  return 'bg-vteal-50 text-brandteal-ink';
-};
+/** Mint or lilac surface by discipline, so the grid is easy to scan without relying on color alone (the label says it too). */
+const tone = (p: Project) => (p.disciplines.includes('gtm') && !p.disciplines.includes('learning') ? 'bg-lilac text-plum' : 'bg-[#E3F7F3] text-mint-ink');
 
-const BackButton = React.forwardRef<HTMLButtonElement, { onClick: () => void; className?: string }>(
-  ({ onClick, className = '' }, ref) => (
-    <button
-      ref={ref}
-      type="button"
-      onClick={onClick}
-      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brandteal-ink hover:bg-[#0E5C60] text-white font-semibold text-sm transition-colors shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brandteal-ink focus-visible:ring-offset-2 ${className}`}
-    >
-      <ArrowLeft size={18} aria-hidden="true" /> Back to portfolio
-    </button>
-  )
-);
+const btnPrimary =
+  'inline-flex items-center gap-2 font-semibold text-mint-ink hover:text-plum underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2';
 
 export const Portfolio: React.FC = () => {
+  const [filter, setFilter] = useState<Filter>('featured');
   const [selectedId, setSelectedId] = useState<number | null>(() => idFromHash(window.location.hash));
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const openedInApp = useRef(false);
 
-  // Keep the open case in sync with the URL (#case/slug), so the browser Back button,
-  // shared links and the "Back to portfolio" links in the simulations all work.
+  // Keep the open case in sync with the URL (#case/slug): Back button, shared links and the simulations' return links all work.
   useEffect(() => {
     const onHash = () => setSelectedId(idFromHash(window.location.hash));
     window.addEventListener('hashchange', onHash);
@@ -67,27 +59,25 @@ export const Portfolio: React.FC = () => {
   const close = useCallback(() => {
     if (openedInApp.current) {
       openedInApp.current = false;
-      window.history.back(); // hashchange closes the view and restores scroll
+      window.history.back();
       return;
     }
-    // Arrived from a shared link or a simulation: go to the Work section instead of leaving the site.
     window.history.replaceState(null, '', '#work');
     setSelectedId(null);
     window.setTimeout(() => document.getElementById('work')?.scrollIntoView(), 0);
   }, []);
 
-  // Lock body scroll, focus the back button, close on Escape
+  // Lock body scroll, focus the back button, close on Escape; return focus to the card on close.
   useEffect(() => {
     if (selectedId === null) {
       document.body.style.overflow = '';
-      lastTrigger.current?.focus();
+      const t = lastTrigger.current;
+      (t?.isConnected ? t : t?.dataset.case ? document.querySelector<HTMLElement>(`[data-case="${t.dataset.case}"]`) : null)?.focus();
       return;
     }
     document.body.style.overflow = 'hidden';
     const t = window.setTimeout(() => closeRef.current?.focus(), 50);
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     window.addEventListener('keydown', onKey);
     return () => {
       window.clearTimeout(t);
@@ -96,10 +86,13 @@ export const Portfolio: React.FC = () => {
     };
   }, [selectedId, close]);
 
-  const index = PROJECTS.findIndex(p => p.id === selectedId);
-  const selectedProject = index >= 0 ? PROJECTS[index] : undefined;
-  const prev = index >= 0 ? PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length] : undefined;
-  const next = index >= 0 ? PROJECTS[(index + 1) % PROJECTS.length] : undefined;
+  // Previous/next follow the active filter, so returning keeps the same context.
+  const current = listFor(filter);
+  const list = current.some(p => p.id === selectedId) ? current : PROJECTS;
+  const index = list.findIndex(p => p.id === selectedId);
+  const project = index >= 0 ? list[index] : undefined;
+  const prev = index >= 0 && list.length > 1 ? list[(index - 1 + list.length) % list.length] : undefined;
+  const next = index >= 0 && list.length > 1 ? list[(index + 1) % list.length] : undefined;
 
   const open = (p: Project, el: HTMLElement) => {
     lastTrigger.current = el;
@@ -107,7 +100,6 @@ export const Portfolio: React.FC = () => {
     window.location.hash = CASE_PREFIX.slice(1) + caseSlug(p);
   };
 
-  // Moving between cases replaces the entry, so one Back always returns to the portfolio.
   const goTo = (p: Project) => {
     window.history.replaceState(null, '', CASE_PREFIX + caseSlug(p));
     lastTrigger.current = document.querySelector<HTMLElement>(`[data-case="${caseSlug(p)}"]`);
@@ -116,70 +108,168 @@ export const Portfolio: React.FC = () => {
     window.setTimeout(() => closeRef.current?.focus(), 50);
   };
 
-  // When the page loads straight into a case, return focus to its card on close.
   useEffect(() => {
-    if (selectedProject && !lastTrigger.current) {
-      lastTrigger.current = document.querySelector<HTMLElement>(`[data-case="${caseSlug(selectedProject)}"]`);
+    if (project && !lastTrigger.current) {
+      lastTrigger.current = document.querySelector<HTMLElement>(`[data-case="${caseSlug(project)}"]`);
     }
-  }, [selectedProject]);
+  }, [project]);
+
+  // A render helper, not a component, so the button keeps its DOM node and focus can return to it.
+  const readCase = (p: Project, className = '', light = false) => (
+    <button
+      type="button"
+      data-case={caseSlug(p)}
+      onClick={(e) => open(p, e.currentTarget)}
+      className={`${light ? 'inline-flex items-center gap-2 font-semibold text-white hover:text-mint underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum' : btnPrimary} ${className}`}
+      aria-label={`Read case study: ${shortTitle(p)}`}
+    >
+      Read case study <ArrowRight size={18} aria-hidden="true" />
+    </button>
+  );
+
+  const flagship = PROJECTS.find(p => p.featured === 'flagship');
+  const secondary = PROJECTS.filter(p => p.featured === 'secondary');
 
   return (
-    <Section
-      id="work"
-      eyebrow="Selected work"
-      title="Real problems. Designed solutions."
-      subtitle="Case studies in sales enablement, content governance and compliance training: the problem, what I designed, and what changed."
-    >
-      {/* 1. Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-        {PROJECTS.map((project, i) => (
-          <motion.button
-            type="button"
-            key={project.id}
-            data-case={caseSlug(project)}
-            onClick={(e) => open(project, e.currentTarget)}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: (i % 3) * 0.08 }}
-            className="group text-left flex flex-col bg-white rounded-2xl border border-violet-100 shadow-card hover:shadow-lift hover:-translate-y-1 transition-all duration-300 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
-            aria-label={`Open case study: ${project.title}`}
-          >
-            <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-violet-50 to-brandteal-50">
-              <img
-                src={project.image}
-                alt=""
-                loading="lazy"
-                className={`w-full h-full ${imgFit(project.image)} transition-transform duration-700 group-hover:scale-[1.04]`}
-              />
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-16 px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div className="max-w-[1240px] mx-auto">
+        <h2 id="work-title" className="font-display text-[2rem] md:text-[2.75rem] font-bold tracking-tight text-plum mb-6">
+          Selected work<span className="text-mint-ink">.</span>
+        </h2>
+
+        {/* Filters: the list updates in place; the active filter is shown by fill and by aria-pressed */}
+        <div role="group" aria-label="Filter case studies" className="flex flex-wrap gap-2 mb-8">
+          {FILTERS.map(f => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+              className={`min-h-[44px] px-5 text-sm font-semibold border-2 border-plum transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mint-ink focus-visible:ring-offset-2 ${
+                filter === f.id ? 'bg-plum text-white' : 'bg-white text-plum hover:bg-lilac'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {`${FILTERS.find(f => f.id === filter)?.label}: ${current.length} case studies`}
+        </p>
+
+        {filter === 'featured' && flagship ? (
+          <div className="flex flex-col gap-5">
+            {/* Flagship */}
+            <article className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] bg-lilac border border-lilac-strong">
+              <div className="bg-white aspect-[16/10] md:aspect-auto md:min-h-[320px] border-b md:border-b-0 md:border-r border-lilac-strong">
+                <img src={flagship.image} alt={flagship.imageAlt} width={1200} height={750} className={`w-full h-full object-left-top ${imgFit(flagship.image)}`} />
+              </div>
+              <div className="p-6 md:p-10 flex flex-col gap-3">
+                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink">Featured case study · {flagship.category}</p>
+                <h3 className="font-display text-2xl md:text-[2rem] md:leading-tight font-bold text-plum">{shortTitle(flagship)}</h3>
+                <p className="text-lg font-semibold text-plum">{flagship.tagline}</p>
+                {flagship.keyInsight && <p className="text-ink leading-relaxed">{flagship.keyInsight}</p>}
+                <p className="text-sm text-ink">{flagship.year}</p>
+                {readCase(flagship, 'mt-auto pt-2 text-lg')}
+              </div>
+            </article>
+
+            {/* Two secondary cases with different treatments */}
+            <div className="grid md:grid-cols-2 gap-5">
+              {secondary.map(p => {
+                const dark = !!p.link;
+                return (
+                  <article key={p.id} className={`flex flex-col ${dark ? 'bg-plum text-white' : 'bg-[#E3F7F3] border border-mint'}`}>
+                    <div className={`aspect-[16/9] overflow-hidden ${dark ? 'bg-plum-700' : 'bg-white border-b border-mint'}`}>
+                      <img src={p.detailImages[0] && dark ? p.detailImages[0] : p.image} alt={p.imageAlt} loading="lazy" width={1200} height={675} className={`w-full h-full object-top ${imgFit(p.detailImages[0] && dark ? p.detailImages[0] : p.image)}`} />
+                    </div>
+                    <div className="p-6 md:p-8 flex flex-col gap-2 flex-1">
+                      <p className={`text-sm font-semibold uppercase tracking-[0.12em] ${dark ? 'text-mint' : 'text-mint-ink'}`}>
+                        {p.tagline}{dark && p.demoDuration ? ` · Fictional case · ${p.demoDuration} demo` : ''}
+                      </p>
+                      <h3 className={`font-display text-2xl font-bold ${dark ? 'text-white' : 'text-plum'}`}>{shortTitle(p)}</h3>
+                      <p className={`leading-relaxed ${dark ? 'text-white/85' : 'text-ink'}`}>{p.description}</p>
+                      <div className="mt-auto pt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        {dark && p.link && (
+                          <a
+                            href={p.link.href}
+                            className="inline-flex items-center gap-2 px-5 py-3 bg-mint text-plum font-semibold hover:bg-[#C2F0E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum"
+                          >
+                            <Play size={16} aria-hidden="true" /> Try the demo
+                          </a>
+                        )}
+                        {readCase(p, '', dark)}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <p className="text-ink">
+              More in{' '}
+              <button type="button" onClick={() => setFilter('learning')} className="font-semibold text-mint-ink underline underline-offset-4 hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">Learning Design</button>
+              {' '}and{' '}
+              <button type="button" onClick={() => setFilter('all')} className="font-semibold text-mint-ink underline underline-offset-4 hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">All Work</button>.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {current.map(p => (
+                <article key={p.id} className="flex flex-col bg-white border border-lilac-strong">
+                  <div className="aspect-[16/10] overflow-hidden bg-mist2">
+                    <img src={p.image} alt="" loading="lazy" width={1200} height={750} className={`w-full h-full ${imgFit(p.image)}`} />
+                  </div>
+                  <p className={`px-5 py-2 text-xs font-semibold uppercase tracking-wider ${tone(p)}`}>{p.category}</p>
+                  <div className="p-5 flex flex-col gap-2 flex-1">
+                    <h3 className="font-display text-xl font-bold text-plum leading-snug">{shortTitle(p)}</h3>
+                    <p className="text-ink text-[0.95rem] leading-relaxed">{p.description}</p>
+                    <p className="text-sm text-ink">{p.year}</p>
+                    <div className="mt-auto pt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                      {readCase(p)}
+                      {p.link && (
+                        <a href={p.link.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-plum underline underline-offset-4 hover:text-mint-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                          {p.link.label} <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
 
-            <span className={`block w-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider ${bandTone(project.category)}`}>
-              {project.category}
-            </span>
-            <div className="flex-1 flex flex-col p-6">
-              <h3 className="font-display text-xl font-bold text-plum leading-snug mb-3 group-hover:text-violet transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-ink text-[0.95rem] leading-relaxed mb-6">{project.description}</p>
-              <div className="mt-auto flex items-center justify-between gap-4">
-                <span className="text-sm text-ink-soft">{project.year}</span>
-                <span aria-hidden="true" className="shrink-0 w-10 h-10 rounded-full bg-violet-50 text-violet flex items-center justify-center group-hover:bg-violet group-hover:text-white transition-colors">
-                  <ArrowRight size={18} />
-                </span>
+            {(filter === 'learning' || filter === 'all') && GALLERY.length > 0 && (
+              <div className="mt-12 border-t border-lilac pt-10">
+                <h3 className="font-display text-2xl font-bold text-plum mb-2">Selected Articulate work</h3>
+                <p className="text-ink mb-6 max-w-2xl">Client and catalog projects built in Storyline and Rise. Source files remain with each organization, so these are recordings and screens.</p>
+                <div className="grid md:grid-cols-2 gap-6">
+                  {GALLERY.map(item => (
+                    <figure key={item.title} className="border border-lilac-strong bg-white">
+                      {item.video ? (
+                        <video src={item.video} poster={item.image} controls muted loop playsInline preload="none" aria-label={`${item.title}: 20-second silent screen recording`} className="w-full aspect-[4/3] object-cover bg-mist2" />
+                      ) : (
+                        <img src={item.image} alt={item.imageAlt} loading="lazy" className="w-full aspect-[4/3] object-cover" />
+                      )}
+                      <figcaption className="p-5">
+                        <span className="block font-display text-lg font-bold text-plum mb-1">{item.title}</span>
+                        <span className="block text-ink text-[0.95rem] leading-relaxed">{item.caption}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
               </div>
-            </div>
-          </motion.button>
-        ))}
+            )}
+          </>
+        )}
       </div>
 
-      {/* 2. Case study view */}
+      {/* Case study view */}
       <AnimatePresence>
-        {selectedProject && (
+        {project && (
           <motion.div
             ref={scrollerRef}
             key="case"
-            className="fixed inset-0 z-[100] bg-canvas overflow-y-auto"
+            className="fixed inset-0 z-[100] bg-white overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-labelledby="case-title"
@@ -187,229 +277,169 @@ export const Portfolio: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            {/* Top bar */}
-            <div className="sticky top-0 z-10 bg-canvas/90 backdrop-blur-md border-b border-violet-100 px-6 py-3">
-              <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <BackButton ref={closeRef} onClick={close} />
-                <nav aria-label="Case studies" className="flex items-center gap-2">
-                  <span className="hidden sm:inline text-sm text-ink-soft mr-2">
-                    Case {index + 1} of {PROJECTS.length}
-                  </span>
+            <div className="sticky top-0 z-10 bg-white border-b border-lilac">
+              <nav aria-label="Case navigation" className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={close}
+                  className="inline-flex items-center gap-2 min-h-[44px] font-semibold text-mint-ink hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum"
+                >
+                  <ArrowLeft size={18} aria-hidden="true" /> Back to work
+                </button>
+                <div className="flex items-center gap-1 sm:gap-4 text-sm">
+                  <span className="hidden sm:inline text-ink">Case {index + 1} of {list.length}</span>
                   {prev && (
-                    <button
-                      type="button"
-                      onClick={() => goTo(prev)}
-                      aria-label={`Previous case: ${prev.title}`}
-                      className="w-10 h-10 rounded-full bg-white border border-violet-200 text-plum hover:text-violet hover:border-violet flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet"
-                    >
-                      <ChevronLeft size={20} aria-hidden="true" />
+                    <button type="button" onClick={() => goTo(prev)} aria-label={`Previous case: ${shortTitle(prev)}`} className="min-h-[44px] px-2 font-semibold text-plum hover:text-mint-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                      ← Previous
                     </button>
                   )}
                   {next && (
-                    <button
-                      type="button"
-                      onClick={() => goTo(next)}
-                      aria-label={`Next case: ${next.title}`}
-                      className="w-10 h-10 rounded-full bg-white border border-violet-200 text-plum hover:text-violet hover:border-violet flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet"
-                    >
-                      <ChevronRight size={20} aria-hidden="true" />
+                    <button type="button" onClick={() => goTo(next)} aria-label={`Next case: ${shortTitle(next)}`} className="min-h-[44px] px-2 font-semibold text-plum hover:text-mint-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                      Next →
                     </button>
                   )}
-                </nav>
-              </div>
+                </div>
+              </nav>
             </div>
 
-            <article className="max-w-7xl mx-auto px-6 py-12 md:py-16">
-              {/* Header */}
-              <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-5 ${pillTone(selectedProject.category)}`}>
-                {selectedProject.category}
-              </span>
-              <h1 id="case-title" className="font-display text-4xl md:text-[3.5rem] md:leading-[1.08] font-extrabold tracking-tight text-plum mb-4 max-w-4xl">
-                {selectedProject.title}
-              </h1>
-              <p className="text-ink-soft mb-10">{selectedProject.year}</p>
+            <article className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+              {/* 01 Identification */}
+              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink mb-3">{project.category}</p>
+              <h2 id="case-title" className="font-display text-[2.1rem] leading-[1.1] md:text-5xl font-bold tracking-tight text-plum mb-3">{project.title}</h2>
+              <p className="text-lg text-ink leading-relaxed mb-1">{project.description}</p>
+              <p className="text-sm text-ink mb-8">{project.year}</p>
 
-              {selectedProject.link && (
-                <a
-                  href={selectedProject.link.href}
-                  className="group/cta inline-flex items-center gap-2 px-7 py-4 bg-brandteal-ink text-white font-semibold rounded-xl shadow-card transition-all duration-200 hover:bg-[#0B5357] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgba(18,111,116,.65)] hover:ring-4 hover:ring-vteal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-vteal focus-visible:ring-offset-2 mb-12"
-                >
-                  {selectedProject.link.label} <ArrowUpRight size={20} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
-                </a>
-              )}
-
-              {/* Hero image */}
-              <div className="w-full aspect-video md:aspect-[21/9] rounded-3xl overflow-hidden mb-16 border border-violet-100 bg-gradient-to-br from-violet-50 to-brandteal-50 shadow-card">
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.imageAlt}
-                  className={`w-full h-full ${imgFit(selectedProject.image)}`}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
-                {/* Sidebar */}
-                <aside className="lg:col-span-4">
-                  <div className="lg:sticky lg:top-24 space-y-10 bg-white rounded-2xl border border-violet-100 p-7 shadow-card">
-                    <div>
-                      <h2 className="text-xs font-bold text-violet uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <User size={14} aria-hidden="true" /> Role
-                      </h2>
-                      <p className="text-plum font-medium leading-relaxed">{selectedProject.role}</p>
-                    </div>
-                    <div>
-                      <h2 className="text-xs font-bold text-violet uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <Calendar size={14} aria-hidden="true" /> Timeline
-                      </h2>
-                      <p className="text-plum font-medium">{selectedProject.timeline}</p>
-                    </div>
-                    <div>
-                      <h2 className="text-xs font-bold text-violet uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <Wrench size={14} aria-hidden="true" /> Tools
-                      </h2>
-                      <ul className="flex flex-wrap gap-2">
-                        {selectedProject.tools.map(tool => (
-                          <li key={tool} className="px-3 py-1 bg-violet-50 border border-violet-100 rounded-full text-sm text-plum">
-                            {tool}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+              {/* 02 Executive summary */}
+              <dl className="grid sm:grid-cols-2 lg:grid-cols-3 border border-lilac-strong bg-mist2 mb-6">
+                {[
+                  ['Role', project.role],
+                  ['Timeline', project.timeline],
+                  ['Scope', project.scope],
+                  ['Audience', project.audience],
+                ].filter(([, v]) => v).map(([k, v]) => (
+                  <div key={k} className="p-5 border-b sm:border-r border-lilac last:border-b-0">
+                    <dt className="font-semibold text-mint-ink mb-1">{k}</dt>
+                    <dd className="text-plum leading-relaxed">{v}</dd>
                   </div>
+                ))}
+              </dl>
+
+              {/* 03 Key insight */}
+              {project.keyInsight && (
+                <aside aria-label="Key insight" className="bg-[#E3F7F3] border-l-4 border-mint-ink p-5 md:p-6 mb-8">
+                  <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink mb-2">Key insight</p>
+                  <p className="font-display text-xl md:text-2xl font-bold leading-snug text-plum">{project.keyInsight}</p>
                 </aside>
+              )}
 
-                {/* Main content */}
-                <div className="lg:col-span-8 space-y-16">
-                  <section>
-                    <h2 className="font-display text-2xl font-bold text-plum mb-5">Overview</h2>
-                    <p className="text-lg text-ink leading-relaxed">{selectedProject.overview}</p>
-                  </section>
+              {project.link && (
+                <div className="mb-12 flex flex-wrap items-center gap-4">
+                  <a href={project.link.href} className="inline-flex items-center gap-2 px-6 py-3.5 bg-plum text-white font-semibold hover:bg-plum-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2">
+                    <Play size={16} aria-hidden="true" /> {project.link.label}
+                  </a>
+                  {project.link.note && <p className="text-ink text-[0.95rem] max-w-xl">{project.link.note}</p>}
+                </div>
+              )}
 
-                  {selectedProject.link && (
-                    <section className="rounded-2xl border border-vteal/30 bg-vteal-50/60 p-6 md:p-8">
-                      <a
-                        href={selectedProject.link.href}
-                        className="group/cta inline-flex items-center gap-2 px-7 py-4 bg-brandteal-ink text-white font-semibold rounded-xl shadow-card transition-all duration-200 hover:bg-[#0B5357] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgba(18,111,116,.65)] hover:ring-4 hover:ring-vteal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-vteal focus-visible:ring-offset-2"
-                      >
-                        {selectedProject.link.label} <ArrowUpRight size={20} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
-                      </a>
-                      {selectedProject.link.note && (
-                        <p className="mt-4 text-base text-ink leading-relaxed">{selectedProject.link.note}</p>
-                      )}
-                    </section>
-                  )}
-
-                  {selectedProject.decisions && (
-                    <section>
-                      <p className="text-xs font-bold text-violet uppercase tracking-wider mb-3">{selectedProject.decisions.eyebrow}</p>
-                      <h2 className="font-display text-2xl font-bold text-plum mb-8">{selectedProject.decisions.heading}</h2>
-                      <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        {selectedProject.decisions.items.map((d, idx) => (
-                          <li key={idx} className="bg-white p-6 rounded-2xl border border-violet-100 shadow-card">
-                            <span className="block font-display font-extrabold text-2xl text-lavender mb-3" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
-                            <h3 className="font-display text-plum font-bold mb-3">{d.title}</h3>
-                            <p className="text-ink text-base leading-relaxed">{d.description}</p>
-                          </li>
-                        ))}
-                      </ol>
-                    </section>
-                  )}
-
-                  <section>
-                    <h2 className="font-display text-2xl font-bold text-plum mb-8">The Challenge</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      {selectedProject.challenges.map((challenge, idx) => (
-                        <div key={idx} className="bg-white p-6 rounded-2xl border border-violet-100 shadow-card">
-                          <h3 className="font-display text-plum font-bold mb-3">{challenge.title}</h3>
-                          <p className="text-ink text-base leading-relaxed">{challenge.description}</p>
-                        </div>
+              <div className="space-y-12">
+                <section>
+                  <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Challenge</h3>
+                  <p className="text-lg text-ink leading-relaxed">{project.overview}</p>
+                  {project.challenges.length > 0 && (
+                    <ul className="mt-6 grid md:grid-cols-2 gap-4">
+                      {project.challenges.map(c => (
+                        <li key={c.title} className="border border-lilac-strong p-5">
+                          <p className="font-bold text-plum mb-2">{c.title}</p>
+                          <p className="text-ink leading-relaxed">{c.description}</p>
+                        </li>
                       ))}
+                    </ul>
+                  )}
+                </section>
+
+                {project.decisions && (
+                  <section>
+                    <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Design decisions</h3>
+                    <ol className="grid md:grid-cols-3 gap-4">
+                      {project.decisions.items.map((d, i) => (
+                        <li key={d.title} className="border-t-4 border-lilac-strong bg-mist2 p-5">
+                          <span className="block text-sm font-bold text-mint-ink mb-2">{String(i + 1).padStart(2, '0')}</span>
+                          <p className="font-bold text-plum mb-2">{d.title}</p>
+                          <p className="text-ink leading-relaxed">{d.description}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
+
+                {project.solution && (
+                  <section>
+                    <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Delivery</h3>
+                    <p className="text-lg text-ink leading-relaxed">{project.solution}</p>
+                    <p className="mt-5 text-sm text-ink"><span className="font-semibold text-plum">Tools: </span>{project.tools.join(' · ')}</p>
+                  </section>
+                )}
+
+                <section>
+                  <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Evidence</h3>
+                  <div className="grid gap-6">
+                    {[project.image, ...project.detailImages.filter(i => i !== project.image)].map((img, i) => {
+                      const caption = i === 0 ? project.imageAlt : project.detailCaptions?.[project.detailImages.indexOf(img)];
+                      return (
+                        <figure key={img} className="border border-lilac-strong bg-white">
+                          <a href={img} target="_blank" rel="noopener noreferrer" className="block bg-mist2 focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                            <img src={img} alt="" loading="lazy" className="w-full h-auto" />
+                            <span className="sr-only">Open full-size image in a new tab</span>
+                          </a>
+                          {caption && <figcaption className="p-4 text-ink leading-relaxed">{caption}</figcaption>}
+                        </figure>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                {project.accessibility && (
+                  <section>
+                    <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Accessibility testing</h3>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="border border-lilac-strong p-5">
+                        <p className="font-bold text-plum mb-3">Completed</p>
+                        <ul className="space-y-2 list-disc pl-5 text-ink leading-relaxed marker:text-mint-ink">{project.accessibility.done.map(x => <li key={x}>{x}</li>)}</ul>
+                      </div>
+                      <div className="border border-lilac-strong p-5">
+                        <p className="font-bold text-plum mb-3">Next</p>
+                        <ul className="space-y-2 list-disc pl-5 text-ink leading-relaxed marker:text-plum">{project.accessibility.next.map(x => <li key={x}>{x}</li>)}</ul>
+                      </div>
                     </div>
                   </section>
+                )}
 
-                  {selectedProject.solution && (
-                    <section>
-                      <h2 className="font-display text-2xl font-bold text-plum mb-5">The Solution</h2>
-                      <p className="text-lg text-ink leading-relaxed">{selectedProject.solution}</p>
-                    </section>
-                  )}
-
-                  {selectedProject.outcome && (
-                    <section className="rounded-2xl bg-brandteal-50 border-l-4 border-brandteal p-6 md:p-8">
-                      <h2 className="font-display text-2xl font-bold text-plum mb-4">The Outcome</h2>
-                      <p className="text-lg text-plum leading-relaxed">{selectedProject.outcome}</p>
-                    </section>
-                  )}
-
-                  {selectedProject.accessibility && (
-                    <section>
-                      <h2 className="font-display text-2xl font-bold text-plum mb-8">Accessibility testing</h2>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div className="bg-white p-6 rounded-2xl border border-violet-100 shadow-card">
-                          <h3 className="font-display text-plum font-bold mb-4">Completed</h3>
-                          <ul className="space-y-3 list-disc pl-5 text-ink text-base leading-relaxed marker:text-brandteal">
-                            {selectedProject.accessibility.done.map(item => <li key={item}>{item}</li>)}
-                          </ul>
-                        </div>
-                        <div className="bg-white p-6 rounded-2xl border border-violet-100 shadow-card">
-                          <h3 className="font-display text-plum font-bold mb-4">Next</h3>
-                          <ul className="space-y-3 list-disc pl-5 text-ink text-base leading-relaxed marker:text-lavender">
-                            {selectedProject.accessibility.next.map(item => <li key={item}>{item}</li>)}
-                          </ul>
-                        </div>
-                      </div>
-                    </section>
-                  )}
-
-                  {selectedProject.detailImages.length > 0 && (
-                    <section>
-                      <h2 className="font-display text-2xl font-bold text-plum mb-8">Visual Design</h2>
-                      <div className="grid grid-cols-1 gap-8">
-                        {selectedProject.detailImages.map((img, idx) => (
-                          <figure key={img} className="bg-white p-2 md:p-4 rounded-2xl border border-violet-100 shadow-card">
-                            <a href={img} target="_blank" rel="noopener noreferrer" className="block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
-                              <img
-                                src={img}
-                                alt={selectedProject.detailCaptions?.[idx] ?? `${selectedProject.title}: design detail ${idx + 1}`}
-                                className="w-full h-auto rounded-lg"
-                                loading="lazy"
-                              />
-                              <span className="sr-only"> (opens full size in a new tab)</span>
-                            </a>
-                            {selectedProject.detailCaptions?.[idx] && (
-                              <figcaption className="mt-3 px-1 text-base text-ink leading-relaxed">{selectedProject.detailCaptions[idx]}</figcaption>
-                            )}
-                          </figure>
-                        ))}
-                      </div>
-                    </section>
-                  )}
-                </div>
+                {project.outcome && (
+                  <section className="bg-plum text-white p-6 md:p-8">
+                    <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-mint mb-3">Outcome</h3>
+                    <p className="text-lg leading-relaxed">{project.outcome}</p>
+                  </section>
+                )}
               </div>
 
-              {/* End-of-case navigation */}
-              {next && (
-                <nav aria-label="Continue" className="mt-20 pt-10 border-t border-violet-100 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                  <BackButton onClick={close} />
-                  <button
-                    type="button"
-                    onClick={() => goTo(next)}
-                    className="group text-left md:text-right flex items-center md:flex-row-reverse gap-4 rounded-2xl bg-white border border-violet-100 shadow-card hover:shadow-lift p-5 pr-6 transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-violet"
-                  >
-                    <span aria-hidden="true" className="shrink-0 w-11 h-11 rounded-full bg-violet text-white flex items-center justify-center">
-                      <ArrowRight size={20} />
-                    </span>
-                    <span>
-                      <span className="block text-xs font-bold text-violet uppercase tracking-wider mb-1">Next case</span>
-                      <span className="block font-display font-bold text-plum group-hover:text-violet transition-colors">{next.title}</span>
-                    </span>
+              <nav aria-label="Continue" className="mt-14 pt-8 border-t border-lilac flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+                <button type="button" onClick={close} className="inline-flex items-center gap-2 min-h-[44px] font-semibold text-mint-ink hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                  <ArrowLeft size={18} aria-hidden="true" /> Back to work
+                </button>
+                <a href="#contact" onClick={() => { openedInApp.current = false; setSelectedId(null); }} className="font-semibold text-plum underline underline-offset-4 hover:text-mint-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                  Get in touch
+                </a>
+                {next && (
+                  <button type="button" onClick={() => goTo(next)} className="inline-flex items-center gap-2 min-h-[44px] text-left font-semibold text-mint-ink hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                    Next case: {shortTitle(next)} <ArrowRight size={18} aria-hidden="true" />
                   </button>
-                </nav>
-              )}
+                )}
+              </nav>
             </article>
           </motion.div>
         )}
       </AnimatePresence>
-    </Section>
+    </section>
   );
 };

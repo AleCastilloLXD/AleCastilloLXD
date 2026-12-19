@@ -1,10 +1,10 @@
 import { Sparkles, Target, Accessibility } from 'lucide-react';
-import { NavItem, Service, Project, ExperienceCard, ContactInfo } from './types';
+import { NavItem, Service, Project, ExperienceCard, ContactInfo, GalleryItem } from './types';
 
 // NAVIGATION
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Work', href: '#work' },
-  { label: 'Approach', href: '#experience' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -23,12 +23,18 @@ export const SERVICES: Service[] = [];
 export const PROJECTS: Project[] = [
   {
     id: 21,
-    title: "Sales Readiness Program: From Calls to Closed Deals",
+    disciplines: ['gtm'],
+    featured: 'flagship',
+    tagline: "Call-based insights to targeted learning.",
+    scope: "Onboarding, a team-wide refresher and a 5-week self-paced SAP enablement journey",
+    audience: "New hires, AEs, BDRs, SDRs, SEs and CSMs across NORAM and EMEA",
+    keyInsight: "The gap wasn't discovery. Sellers understood customer needs but struggled to recommend the right solution.",
+    title: "Sales Readiness Program: From Call Data to Targeted Learning",
     category: "Sales Enablement",
     year: "Global SaaS company · NORAM & EMEA",
-    description: "A diagnostic built from real Gong calls revealed why sellers weren't closing, and led to a new onboarding program and team-wide refresher.",
-    image: "/case-sales-readiness.svg",
-    imageAlt: "Diagram of the program: diagnose with Gong call simulations, find the gap, build onboarding and job aids, practice in MindTickle, close deals.",
+    description: "A diagnostic built from real Gong calls showed where sellers' product knowledge fell short, and led to a new onboarding program and team-wide refresher.",
+    image: "/sales-readiness-sap-journey.webp",
+    imageAlt: "Program map of the five-week, self-paced SAP enablement journey, week by week, with the time each week takes.",
     role: "Global Enablement Learning Experience Designer",
     timeline: "4 months, diagnostic to rollout",
     tools: ["Gong call recordings", "MindTickle", "Call simulations", "Job aids", "Microlearning", "Canva"],
@@ -44,7 +50,7 @@ export const PROJECTS: Project[] = [
       }
     ],
     solution: "We designed a more robust onboarding program for new hires and a refresher for AEs, BDRs, SDRs, SEs and CSMs, combining product catalog training, in-call job aids and recurring sales simulations in MindTickle. Part of the program was a five-week, self-paced SAP enablement journey for sellers and consultants, from SAP basics to competing with SAP's native compliance tool and handling objections. Alongside it, I designed a customer-centricity soft-skills refresher and trained reps on how partner platforms work, and we redesigned the BANT microlearning.",
-    outcome: "The job aids became a regular resource in most enablement trainings. Within a few months, sellers felt more confident in customer conversations, and that confidence translated into closed deals.",
+    outcome: "The job aids became a regular resource in most enablement trainings, and within a few months sellers felt more confident in customer conversations.",
     detailImages: [
       "/sales-readiness-sap-journey.webp",
       "/sales-readiness-takeaways.webp"
@@ -56,6 +62,13 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 22,
+    disciplines: ['gtm', 'learning'],
+    featured: 'secondary',
+    tagline: "Interactive discovery scenario",
+    scope: "Six scenes, 8 to 10 minutes, English with full Spanish localization",
+    audience: "Account Executives and SDRs learning consultative discovery",
+    keyInsight: "Sellers can treat a feature request as the whole need and jump to a demo, so the scenario only rewards the questions that uncover the real problem.",
+    demoDuration: "8–10 min",
     title: "The Discovery Lab: From Feature Requests to Business Needs",
     category: "Scenario-Based Learning",
     year: "2026 · Fictional case",
@@ -128,6 +141,12 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 23,
+    disciplines: ['gtm'],
+    featured: 'secondary',
+    tagline: "Content governance",
+    scope: "Partner content: audit, keep/retire decisions, naming standards and SCORM testing",
+    audience: "AEs, SEs, Customer Success and partners",
+    keyInsight: "The problem wasn't the platform: duplicate versions with no owner made content impossible to trust, so governance had to come before the move.",
     title: "Enablement Content Migration: From Chaos to One Source of Truth",
     category: "Content Governance",
     year: "Identity security SaaS",
@@ -172,6 +191,10 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 25,
+    disciplines: ['learning'],
+    scope: "Seven short lessons, in person and on the phone, EN/ES",
+    audience: "Front desk and patient access staff at outpatient clinics",
+    demoDuration: "Seven lessons",
     title: "The Front Desk: Privacy Under Pressure",
     category: "Compliance Microlearning",
     year: "Fictional case · Reimagined from MedTrainer",
@@ -243,7 +266,57 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: 26,
+    disciplines: ['learning'],
+    audience: "Healthcare staff",
+    title: "The Influenza Vaccine: A Storyline Course, Rebuilt",
+    category: "Healthcare E-Learning",
+    year: "MedTrainer project · Recreated 2026",
+    description: "A clinical e-learning course I designed and built in Articulate Storyline: a player tutorial, learning objectives, a topic menu with pop-ups and a knowledge check.",
+    image: "/influenza-cover.webp",
+    imageAlt: "Title screen of The Influenza Vaccine course: teal type on a dark purple background with a start button.",
+    role: "Learning Experience Designer: instructional design and Storyline development",
+    timeline: "Original built at MedTrainer · HTML recreation 2026",
+    tools: ["Articulate Storyline 360 (original)", "Storyline player navigation", "Knowledge check", "HTML/CSS/JS (recreation)"],
+    overview: "A course on the influenza vaccine for healthcare staff that I designed and built in Articulate Storyline for MedTrainer. The source files stayed with the company and only a screen recording survived, so I rebuilt it as a navigable HTML sample that keeps the original's Storyline player, structure and interactions.",
+    challenges: [],
+    solution: "The learner starts with a guided tour of the course player, then meets the flu's impact and four learning objectives. A topic menu lets them explore epidemiology, pathophysiology, symptoms and diagnosis, and prevention in any order, with a check mark on each topic visited, before a three-question knowledge check with feedback.",
+    detailImages: [],
+    link: {
+      href: "/influenza/",
+      label: "Open the Course",
+      note: "A partial recreation built from a screen recording of the original Storyline course."
+    },
+  },
+  {
+    id: 27,
+    disciplines: ['learning'],
+    scope: "Three stages, nine onboarding steps",
+    audience: "New hires",
+    title: "Kyla's Journey: An Onboarding Learning Path",
+    category: "Learning Path Design",
+    year: "Corporate client · Recreated 2026",
+    description: "A gamified onboarding road map: new hires unlock HR compliance, on-the-job training and growth stages one at a time.",
+    image: "/kyla-cover.webp",
+    imageAlt: "Illustrated onboarding road map: Kyla on the left and a road through three numbered stages: HR Compliance, On-the-Job Training and Grow.",
+    role: "Learning Experience Designer",
+    timeline: "Original: static journey map · Interactive recreation 2026",
+    tools: ["Learning path design", "Illustrated journey map", "Gamification", "HTML/CSS/JS (recreation)"],
+    overview: "An onboarding learning path I designed for a corporate client as an illustrated journey map, following a new hire, Kyla, through three stages. The original was a static image; for this portfolio I rebuilt it as an interactive map where completing one stage unlocks the next.",
+    challenges: [],
+    solution: "Nine steps across three stages: HR Compliance (policies, compliance training, code of ethics), On-the-Job Training (meet the team, shadowing and mentoring, buddy check-ins) and Grow (development plan, team rituals, feedback campaigns). A progress bar and a van driving along the road show how far the learner has come.",
+    detailImages: ["/kyla-cover.webp"],
+    detailCaptions: ["The journey map: three stages laid out as a road, each stop opening the steps for that part of onboarding."],
+    link: {
+      href: "/kyla/",
+      label: "Explore the Journey",
+      note: "Step descriptions are sample content written for this recreation."
+    },
+  },
+  {
     id: 24,
+    disciplines: ['learning'],
+    audience: "Hospital staff working under Biosafety Level (BSL) standards",
     title: "Biosafety Training: Making Dense Compliance Content Stick",
     category: "Compliance Training",
     year: "Hospital client",
@@ -270,6 +343,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 9,
+    disciplines: ['learning'],
+    audience: "Medical staff",
     title: "Hand Hygiene Microlearning",
     category: "Compliance Training",
     year: "MedTrainer project · Recreated 2026",
@@ -321,4 +396,15 @@ export const EXPERIENCE_CARDS: ExperienceCard[] = [
     solution: "Design to WCAG from the first storyboard: captions, contrast, keyboard navigation and plain language.",
     benefit: "Inclusive learning that works for every learner and every market."
   }
+];
+
+// ARTICULATE GALLERY (Learning design page): client and catalog work whose source files stayed with each company
+export const GALLERY: GalleryItem[] = [
+  {
+    title: "Giving Employees Feedback",
+    caption: "Off-the-shelf Articulate Rise course for MedTrainer's content catalog, distributed to healthcare organizations through LMS partners. A navigation primer, three short lessons and a scored final quiz (85% to pass); flip cards and process interactions turn review criteria into a checklist managers can use in their next conversation.",
+    image: "/rise-giving-feedback-poster.jpg",
+    imageAlt: "Title screen of the Giving Employees Feedback course in Articulate Rise.",
+    video: "/rise-giving-feedback-clip.mp4",
+  },
 ];

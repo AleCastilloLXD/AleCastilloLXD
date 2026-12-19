@@ -25,6 +25,8 @@ export interface Project {
   disciplines: Discipline[];
   /** Featured view: one flagship case and two secondary ones. */
   featured?: 'flagship' | 'secondary';
+  /** Executive summary at the top of the case (falls back to the card description). */
+  summary?: string;
   /** One-line hook for the featured cards. */
   tagline?: string;
   /** Executive summary fields shown at the top of the case. */

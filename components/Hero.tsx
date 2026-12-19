@@ -14,17 +14,17 @@ export const Hero: React.FC = () => (
         className="md:col-span-3"
       >
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-mint mb-4">Senior Learning Experience Designer</p>
-        <h1 id="hero-title" className="font-display font-bold tracking-tight text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[4.25rem] lg:leading-[1.05] mb-5">
+        <h1 id="hero-title" className="font-display font-bold tracking-tight text-[2.5rem] leading-[1.1] sm:text-5xl lg:text-[4.25rem] lg:leading-[1.08] mb-5 [text-wrap:balance]">
           Learning that changes what people do<span className="text-mint">.</span>
         </h1>
-        <p className="text-lg md:text-xl leading-relaxed text-white/90 max-w-2xl mb-8">
-          Specializing in sales enablement, SaaS learning and regulated industries. I turn complex knowledge into practical,
-          performance-focused learning solutions.
+        <p className="text-lg md:text-xl leading-normal text-white/90 max-w-[60ch] mb-8">
+          I design performance-focused learning for global teams, with experience in B2B SaaS sales enablement and regulated
+          industries. I turn complex knowledge into practical tools, scenarios and learning programs.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 mb-5">
           <a
             href="#work"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-mint hover:bg-[#C2F0E8] text-plum font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-mint hover:bg-[#C2F0E8] text-plum text-[1.0625rem] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum"
           >
             Explore my work <ArrowDown size={18} aria-hidden="true" />
           </a>
@@ -32,13 +32,13 @@ export const Hero: React.FC = () => (
             href={CONTACT.cv}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border-2 border-lilac-strong text-white hover:bg-white/10 font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border-2 border-lilac-strong text-white hover:bg-white/10 text-[1.0625rem] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum"
           >
             View Resume <ArrowUpRight size={18} aria-hidden="true" />
             <span className="sr-only"> (PDF, opens in a new tab)</span>
           </a>
         </div>
-        <p className="text-sm text-white/80">Based in Mexico. Open to full-time remote roles.</p>
+        <p className="text-[0.9375rem] text-white/80">Based in Mexico. Open to full-time remote roles.</p>
       </motion.div>
 
       <div className="md:col-span-2">

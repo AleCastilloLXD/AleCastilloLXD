@@ -10,9 +10,9 @@ export const Footer: React.FC = () => {
         </p>
         <p>© {new Date().getFullYear()} Alejandra Castillo · Senior Learning Experience Designer</p>
         <p className="flex gap-6">
-          <a className="underline-offset-4 hover:underline hover:text-white" href={`mailto:${CONTACT.email}`}>Email</a>
-          <a className="underline-offset-4 hover:underline hover:text-white" href={CONTACT.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className="underline-offset-4 hover:underline hover:text-white" href="#home">Back to top</a>
+          <a className="inline-flex items-center min-h-[44px] underline-offset-4 hover:underline hover:text-white" href={`mailto:${CONTACT.email}`}>Email</a>
+          <a className="inline-flex items-center min-h-[44px] underline-offset-4 hover:underline hover:text-white" href={CONTACT.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="inline-flex items-center min-h-[44px] underline-offset-4 hover:underline hover:text-white" href="#home">Back to top</a>
         </p>
       </div>
     </footer>

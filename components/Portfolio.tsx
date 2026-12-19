@@ -39,7 +39,7 @@ const listFor = (f: Filter): Project[] => {
 const tone = (p: Project) => (p.disciplines.includes('gtm') && !p.disciplines.includes('learning') ? 'bg-lilac text-plum' : 'bg-[#E3F7F3] text-mint-ink');
 
 const btnPrimary =
-  'inline-flex items-center gap-2 font-semibold text-mint-ink hover:text-plum underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2';
+  'inline-flex items-center gap-2 min-h-[44px] text-[1.0625rem] font-semibold text-mint-ink hover:text-plum underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2';
 
 export const Portfolio: React.FC = () => {
   const [filter, setFilter] = useState<Filter>('featured');
@@ -120,7 +120,7 @@ export const Portfolio: React.FC = () => {
       type="button"
       data-case={caseSlug(p)}
       onClick={(e) => open(p, e.currentTarget)}
-      className={`${light ? 'inline-flex items-center gap-2 font-semibold text-white hover:text-mint underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum' : btnPrimary} ${className}`}
+      className={`${light ? 'inline-flex items-center gap-2 min-h-[44px] text-[1.0625rem] font-semibold text-white hover:text-mint underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum' : btnPrimary} ${className}`}
       aria-label={`Read case study: ${shortTitle(p)}`}
     >
       Read case study <ArrowRight size={18} aria-hidden="true" />
@@ -133,7 +133,7 @@ export const Portfolio: React.FC = () => {
   return (
     <section id="work" aria-labelledby="work-title" className="scroll-mt-16 px-4 sm:px-6 lg:px-8 py-14 md:py-20">
       <div className="max-w-[1240px] mx-auto">
-        <h2 id="work-title" className="font-display text-[2rem] md:text-[2.75rem] font-bold tracking-tight text-plum mb-6">
+        <h2 id="work-title" className="font-display text-[2rem] md:text-5xl md:leading-[1.15] font-bold tracking-tight text-plum mb-6">
           Selected work<span className="text-mint-ink">.</span>
         </h2>
 
@@ -145,7 +145,7 @@ export const Portfolio: React.FC = () => {
               type="button"
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className={`min-h-[44px] px-5 text-sm font-semibold border-2 border-plum transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mint-ink focus-visible:ring-offset-2 ${
+              className={`min-h-[44px] px-5 text-base font-semibold border-2 border-plum transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mint-ink focus-visible:ring-offset-2 ${
                 filter === f.id ? 'bg-plum text-white' : 'bg-white text-plum hover:bg-lilac'
               }`}
             >
@@ -166,10 +166,10 @@ export const Portfolio: React.FC = () => {
               </div>
               <div className="p-6 md:p-10 flex flex-col gap-3">
                 <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink">Featured case study · {flagship.category}</p>
-                <h3 className="font-display text-2xl md:text-[2rem] md:leading-tight font-bold text-plum">{shortTitle(flagship)}</h3>
+                <h3 className="font-display text-[1.75rem] md:text-[2.25rem] leading-tight font-bold text-plum">{shortTitle(flagship)}</h3>
                 <p className="text-lg font-semibold text-plum">{flagship.tagline}</p>
-                {flagship.keyInsight && <p className="text-ink leading-relaxed">{flagship.keyInsight}</p>}
-                <p className="text-sm text-ink">{flagship.year}</p>
+                <p className="text-base md:text-lg text-ink leading-relaxed max-w-[62ch]">{flagship.description}</p>
+                <p className="text-[0.9375rem] text-ink">{flagship.year}</p>
                 {readCase(flagship, 'mt-auto pt-2 text-lg')}
               </div>
             </article>
@@ -185,15 +185,16 @@ export const Portfolio: React.FC = () => {
                     </div>
                     <div className="p-6 md:p-8 flex flex-col gap-2 flex-1">
                       <p className={`text-sm font-semibold uppercase tracking-[0.12em] ${dark ? 'text-mint' : 'text-mint-ink'}`}>
-                        {p.tagline}{dark && p.demoDuration ? ` · Fictional case · ${p.demoDuration} demo` : ''}
+                        {p.tagline}{dark && p.demoDuration ? ` · ${p.demoDuration} demo` : ''}
                       </p>
-                      <h3 className={`font-display text-2xl font-bold ${dark ? 'text-white' : 'text-plum'}`}>{shortTitle(p)}</h3>
-                      <p className={`leading-relaxed ${dark ? 'text-white/85' : 'text-ink'}`}>{p.description}</p>
+                      <h3 className={`font-display text-[1.375rem] md:text-[1.625rem] leading-snug font-bold ${dark ? 'text-white' : 'text-plum'}`}>{shortTitle(p)}</h3>
+                      <p className={`text-base md:text-lg leading-relaxed ${dark ? 'text-white/85' : 'text-ink'}`}>{p.description}</p>
+                      <p className={`text-[0.9375rem] ${dark ? 'text-white/80' : 'text-ink'}`}>{p.year}</p>
                       <div className="mt-auto pt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
                         {dark && p.link && (
                           <a
                             href={p.link.href}
-                            className="inline-flex items-center gap-2 px-5 py-3 bg-mint text-plum font-semibold hover:bg-[#C2F0E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum"
+                            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 bg-mint text-plum text-[1.0625rem] font-semibold hover:bg-[#C2F0E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum"
                           >
                             <Play size={16} aria-hidden="true" /> Try the demo
                           </a>
@@ -205,11 +206,11 @@ export const Portfolio: React.FC = () => {
                 );
               })}
             </div>
-            <p className="text-ink">
+            <p className="text-base md:text-lg text-ink">
               More in{' '}
-              <button type="button" onClick={() => setFilter('learning')} className="font-semibold text-mint-ink underline underline-offset-4 hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">Learning Design</button>
+              <button type="button" onClick={() => setFilter('learning')} className="inline-flex items-center min-h-[44px] font-semibold text-mint-ink underline underline-offset-4 hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">Learning Design</button>
               {' '}and{' '}
-              <button type="button" onClick={() => setFilter('all')} className="font-semibold text-mint-ink underline underline-offset-4 hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">All Work</button>.
+              <button type="button" onClick={() => setFilter('all')} className="inline-flex items-center min-h-[44px] font-semibold text-mint-ink underline underline-offset-4 hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">All Work</button>.
             </p>
           </div>
         ) : (
@@ -220,15 +221,15 @@ export const Portfolio: React.FC = () => {
                   <div className="aspect-[16/10] overflow-hidden bg-mist2">
                     <img src={p.image} alt="" loading="lazy" width={1200} height={750} className={`w-full h-full ${imgFit(p.image)}`} />
                   </div>
-                  <p className={`px-5 py-2 text-xs font-semibold uppercase tracking-wider ${tone(p)}`}>{p.category}</p>
+                  <p className={`px-5 py-2 text-sm font-semibold uppercase tracking-wider ${tone(p)}`}>{p.category}</p>
                   <div className="p-5 flex flex-col gap-2 flex-1">
-                    <h3 className="font-display text-xl font-bold text-plum leading-snug">{shortTitle(p)}</h3>
-                    <p className="text-ink text-[0.95rem] leading-relaxed">{p.description}</p>
-                    <p className="text-sm text-ink">{p.year}</p>
+                    <h3 className="font-display text-[1.375rem] md:text-[1.625rem] font-bold text-plum leading-snug">{shortTitle(p)}</h3>
+                    <p className="text-ink text-base md:text-lg leading-relaxed">{p.description}</p>
+                    <p className="text-[0.9375rem] text-ink">{p.year}</p>
                     <div className="mt-auto pt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
                       {readCase(p)}
                       {p.link && (
-                        <a href={p.link.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-plum underline underline-offset-4 hover:text-mint-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                        <a href={p.link.href} className="inline-flex items-center gap-1.5 min-h-[44px] text-base font-semibold text-plum underline underline-offset-4 hover:text-mint-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
                           {p.link.label} <ArrowUpRight size={15} aria-hidden="true" />
                         </a>
                       )}
@@ -241,7 +242,7 @@ export const Portfolio: React.FC = () => {
             {(filter === 'learning' || filter === 'all') && GALLERY.length > 0 && (
               <div className="mt-12 border-t border-lilac pt-10">
                 <h3 className="font-display text-2xl font-bold text-plum mb-2">Selected Articulate work</h3>
-                <p className="text-ink mb-6 max-w-2xl">Client and catalog projects built in Storyline and Rise. Source files remain with each organization, so these are recordings and screens.</p>
+                <p className="text-base md:text-lg text-ink mb-6 max-w-[68ch]">Client and catalog projects built in Storyline and Rise. Source files remain with each organization, so these are recordings and screens.</p>
                 <div className="grid md:grid-cols-2 gap-6">
                   {GALLERY.map(item => (
                     <figure key={item.title} className="border border-lilac-strong bg-white">
@@ -252,7 +253,7 @@ export const Portfolio: React.FC = () => {
                       )}
                       <figcaption className="p-5">
                         <span className="block font-display text-lg font-bold text-plum mb-1">{item.title}</span>
-                        <span className="block text-ink text-[0.95rem] leading-relaxed">{item.caption}</span>
+                        <span className="block text-ink text-base md:text-lg leading-relaxed">{item.caption}</span>
                       </figcaption>
                     </figure>
                   ))}
@@ -306,21 +307,45 @@ export const Portfolio: React.FC = () => {
             <article className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
               {/* 01 Identification */}
               <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink mb-3">{project.category}</p>
-              <h2 id="case-title" className="font-display text-[2.1rem] leading-[1.1] md:text-5xl font-bold tracking-tight text-plum mb-3">{project.title}</h2>
-              <p className="text-lg text-ink leading-relaxed mb-1">{project.description}</p>
-              <p className="text-sm text-ink mb-8">{project.year}</p>
+              <h2 id="case-title" className="font-display text-[2.1rem] leading-[1.1] md:text-5xl md:leading-[1.12] font-bold tracking-tight text-plum mb-3 [text-wrap:balance]">{project.title}</h2>
+              <p className="text-lg text-ink leading-relaxed max-w-[70ch] mb-1">{project.summary ?? project.description}</p>
+              <p className="text-sm text-ink mb-6">{project.year}</p>
+
+              {/* Demo first: a thumbnail card that reads clearly as clickable */}
+              {project.link && (
+                <a
+                  href={project.link.href}
+                  className="group mb-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-3 sm:pr-6 border-2 border-plum bg-white hover:bg-lilac transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mint-ink focus-visible:ring-offset-2"
+                >
+                  <span className="relative block shrink-0 w-full sm:w-56 aspect-[16/10] overflow-hidden bg-mist2 border border-lilac-strong">
+                    <img src={project.image} alt="" width={448} height={280} className={`w-full h-full ${imgFit(project.image)} transition-transform duration-300 group-hover:scale-105`} />
+                    <span aria-hidden="true" className="keep-round absolute inset-0 m-auto w-12 h-12 bg-plum/90 text-white flex items-center justify-center">
+                      <Play size={20} className="ml-0.5" />
+                    </span>
+                  </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink mb-1">
+                      Interactive demo{project.demoDuration ? ` · ${project.demoDuration}` : ''}
+                    </span>
+                    <span className="flex items-center gap-2 font-display text-xl md:text-2xl font-bold text-plum">
+                      {project.link.label} <ArrowRight size={22} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                    {project.link.note && <span className="block mt-1 text-base text-ink leading-relaxed">{project.link.note}</span>}
+                  </span>
+                </a>
+              )}
 
               {/* 02 Executive summary */}
-              <dl className="grid sm:grid-cols-2 lg:grid-cols-3 border border-lilac-strong bg-mist2 mb-6">
+              <dl className="grid sm:grid-cols-2 border-t border-l border-lilac-strong bg-mist2 mb-6">
                 {[
                   ['Role', project.role],
                   ['Timeline', project.timeline],
                   ['Scope', project.scope],
                   ['Audience', project.audience],
                 ].filter(([, v]) => v).map(([k, v]) => (
-                  <div key={k} className="p-5 border-b sm:border-r border-lilac last:border-b-0">
+                  <div key={k} className="p-5 border-b border-r border-lilac-strong">
                     <dt className="font-semibold text-mint-ink mb-1">{k}</dt>
-                    <dd className="text-plum leading-relaxed">{v}</dd>
+                    <dd className="text-plum text-base md:text-lg leading-relaxed">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -333,25 +358,17 @@ export const Portfolio: React.FC = () => {
                 </aside>
               )}
 
-              {project.link && (
-                <div className="mb-12 flex flex-wrap items-center gap-4">
-                  <a href={project.link.href} className="inline-flex items-center gap-2 px-6 py-3.5 bg-plum text-white font-semibold hover:bg-plum-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2">
-                    <Play size={16} aria-hidden="true" /> {project.link.label}
-                  </a>
-                  {project.link.note && <p className="text-ink text-[0.95rem] max-w-xl">{project.link.note}</p>}
-                </div>
-              )}
 
               <div className="space-y-12">
                 <section>
                   <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Challenge</h3>
-                  <p className="text-lg text-ink leading-relaxed">{project.overview}</p>
+                  <p className="text-lg text-ink leading-relaxed max-w-[70ch]">{project.overview}</p>
                   {project.challenges.length > 0 && (
                     <ul className="mt-6 grid md:grid-cols-2 gap-4">
                       {project.challenges.map(c => (
                         <li key={c.title} className="border border-lilac-strong p-5">
                           <p className="font-bold text-plum mb-2">{c.title}</p>
-                          <p className="text-ink leading-relaxed">{c.description}</p>
+                          <p className="text-ink text-base md:text-lg leading-relaxed">{c.description}</p>
                         </li>
                       ))}
                     </ul>
@@ -366,7 +383,7 @@ export const Portfolio: React.FC = () => {
                         <li key={d.title} className="border-t-4 border-lilac-strong bg-mist2 p-5">
                           <span className="block text-sm font-bold text-mint-ink mb-2">{String(i + 1).padStart(2, '0')}</span>
                           <p className="font-bold text-plum mb-2">{d.title}</p>
-                          <p className="text-ink leading-relaxed">{d.description}</p>
+                          <p className="text-ink text-base md:text-lg leading-relaxed">{d.description}</p>
                         </li>
                       ))}
                     </ol>
@@ -376,8 +393,8 @@ export const Portfolio: React.FC = () => {
                 {project.solution && (
                   <section>
                     <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Delivery</h3>
-                    <p className="text-lg text-ink leading-relaxed">{project.solution}</p>
-                    <p className="mt-5 text-sm text-ink"><span className="font-semibold text-plum">Tools: </span>{project.tools.join(' · ')}</p>
+                    <p className="text-lg text-ink leading-relaxed max-w-[70ch]">{project.solution}</p>
+                    <p className="mt-5 text-[0.9375rem] text-ink"><span className="font-semibold text-plum">Tools: </span>{project.tools.join(' · ')}</p>
                   </section>
                 )}
 
@@ -385,14 +402,15 @@ export const Portfolio: React.FC = () => {
                   <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Evidence</h3>
                   <div className="grid gap-6">
                     {[project.image, ...project.detailImages.filter(i => i !== project.image)].map((img, i) => {
-                      const caption = i === 0 ? project.imageAlt : project.detailCaptions?.[project.detailImages.indexOf(img)];
+                      const di = project.detailImages.indexOf(img);
+                      const caption = di >= 0 && project.detailCaptions?.[di] ? project.detailCaptions[di] : project.imageAlt;
                       return (
                         <figure key={img} className="border border-lilac-strong bg-white">
                           <a href={img} target="_blank" rel="noopener noreferrer" className="block bg-mist2 focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
                             <img src={img} alt="" loading="lazy" className="w-full h-auto" />
                             <span className="sr-only">Open full-size image in a new tab</span>
                           </a>
-                          {caption && <figcaption className="p-4 text-ink leading-relaxed">{caption}</figcaption>}
+                          {caption && <figcaption className="p-4 text-[0.9375rem] md:text-base text-ink leading-relaxed">{caption}</figcaption>}
                         </figure>
                       );
                     })}
@@ -417,8 +435,8 @@ export const Portfolio: React.FC = () => {
 
                 {project.outcome && (
                   <section className="bg-plum text-white p-6 md:p-8">
-                    <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-mint mb-3">Outcome</h3>
-                    <p className="text-lg leading-relaxed">{project.outcome}</p>
+                    <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-white mb-3">Outcome<span className="text-mint">.</span></h3>
+                    <p className="text-lg md:text-xl leading-relaxed max-w-[68ch]">{project.outcome}</p>
                   </section>
                 )}
               </div>
@@ -427,7 +445,7 @@ export const Portfolio: React.FC = () => {
                 <button type="button" onClick={close} className="inline-flex items-center gap-2 min-h-[44px] font-semibold text-mint-ink hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
                   <ArrowLeft size={18} aria-hidden="true" /> Back to work
                 </button>
-                <a href="#contact" onClick={() => { openedInApp.current = false; setSelectedId(null); }} className="font-semibold text-plum underline underline-offset-4 hover:text-mint-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                <a href="#contact" onClick={() => { openedInApp.current = false; setSelectedId(null); }} className="inline-flex items-center min-h-[44px] font-semibold text-plum underline underline-offset-4 hover:text-mint-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
                   Get in touch
                 </a>
                 {next && (

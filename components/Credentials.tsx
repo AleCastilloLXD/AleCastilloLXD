@@ -1,5 +1,4 @@
 import React from 'react';
-import { CONTACT } from '../constants';
 
 /** Verified figures only: keep these in step with the CV and LinkedIn. */
 const FACTS = [
@@ -14,12 +13,11 @@ export const Credentials: React.FC = () => (
       <dl className="grid grid-cols-1 sm:grid-cols-3 sm:divide-x divide-lilac">
         {FACTS.map(f => (
           <div key={f.label} className="flex sm:flex-col sm:items-center gap-x-4 py-1.5 sm:py-0 sm:px-4 sm:text-center">
-            <dt className="order-2 sm:order-none text-ink text-[0.95rem]">{f.label}</dt>
-            <dd className="order-1 sm:order-none w-24 sm:w-auto shrink-0 whitespace-nowrap font-display text-2xl md:text-3xl font-bold text-plum">{f.value}</dd>
+            <dt className="order-2 sm:order-none text-ink text-base">{f.label}</dt>
+            <dd className="order-1 sm:order-none w-24 sm:w-auto shrink-0 whitespace-nowrap font-display text-[1.9rem] md:text-[2.25rem] leading-tight font-bold text-plum">{f.value}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-4 text-center text-sm text-ink">{CONTACT.location} · Open to full-time remote roles</p>
     </div>
   </section>
 );

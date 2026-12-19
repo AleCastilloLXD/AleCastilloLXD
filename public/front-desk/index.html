@@ -646,5 +646,18 @@ function go(n){
 render(false);
 }
 </script>
+
+<!-- Portfolio return: one fixed button below the demo, always visible (EN/ES follows the page language) -->
+<style>
+.ptf-back{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;background:#281A45;color:#fff;font:600 16px/1 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;border:2px solid #fff;border-radius:0;box-shadow:0 6px 20px rgba(40,26,69,.35);white-space:nowrap}
+.ptf-back:hover{background:#3A2A5E;color:#fff}
+.ptf-back:focus-visible{outline:3px solid #A4E8DC;outline-offset:3px}
+body{padding-bottom:96px!important}
+#backLink{display:none!important}
+</style>
+<a class="ptf-back" id="ptfBack" href="/#work"><span aria-hidden="true">&larr;</span> <span id="ptfBackLabel">Back to the portfolio</span></a>
+<script>
+(function(){var l=document.getElementById('ptfBackLabel');function set(){l.textContent=(document.documentElement.lang||'en').slice(0,2)==='es'?'Volver al portafolio':'Back to the portfolio'}set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();
+</script>
 </body>
 </html>

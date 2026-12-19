@@ -26,19 +26,20 @@ export const PROJECTS: Project[] = [
     disciplines: ['gtm'],
     featured: 'flagship',
     tagline: "Call-based insights to targeted learning.",
-    scope: "Onboarding, a team-wide refresher and a 5-week self-paced SAP enablement journey",
+    summary: "A sales-call diagnostic based on real Gong recordings revealed a product-knowledge gap. I used that insight with the enablement team to shape onboarding, refresher training and practical job aids for sellers across NORAM and EMEA.",
+    scope: "Onboarding, team-wide refresher and a 5-week self-paced SAP enablement journey",
     audience: "New hires, AEs, BDRs, SDRs, SEs and CSMs across NORAM and EMEA",
     keyInsight: "The gap wasn't discovery. Sellers understood customer needs but struggled to recommend the right solution.",
     title: "Sales Readiness Program: From Call Data to Targeted Learning",
     category: "Sales Enablement",
     year: "Global SaaS company · NORAM & EMEA",
-    description: "A diagnostic built from real Gong calls showed where sellers' product knowledge fell short, and led to a new onboarding program and team-wide refresher.",
+    description: "The gap wasn't discovery. A diagnostic based on real sales calls revealed a product-knowledge gap. I helped translate that insight into targeted onboarding, refresher training and in-call job aids.",
     image: "/sales-readiness-sap-journey.webp",
     imageAlt: "Program map of the five-week, self-paced SAP enablement journey, week by week, with the time each week takes.",
     role: "Global Enablement Learning Experience Designer",
     timeline: "4 months, diagnostic to rollout",
     tools: ["Gong call recordings", "MindTickle", "Call simulations", "Job aids", "Microlearning", "Canva"],
-    overview: "At a global tax compliance SaaS company, sellers were reaching prospects and booking calls, but they weren't closing deals. Instead of guessing, we built a diagnostic first: a short course that put sellers through a simulated sales call, modeled on real Gong recordings.",
+    overview: "Sellers were reaching prospects and booking calls, but struggled to close deals. Instead of assuming they needed discovery training, we designed a simulated sales call, modeled on real Gong recordings, to identify the underlying performance gap.",
     challenges: [
       {
         title: "The gap was consultative, not discovery",
@@ -49,15 +50,15 @@ export const PROJECTS: Project[] = [
         description: "Sellers didn't know the product catalog in depth and had no job aids for quick lookups during live calls."
       }
     ],
-    solution: "We designed a more robust onboarding program for new hires and a refresher for AEs, BDRs, SDRs, SEs and CSMs, combining product catalog training, in-call job aids and recurring sales simulations in MindTickle. Part of the program was a five-week, self-paced SAP enablement journey for sellers and consultants, from SAP basics to competing with SAP's native compliance tool and handling objections. Alongside it, I designed a customer-centricity soft-skills refresher and trained reps on how partner platforms work, and we redesigned the BANT microlearning.",
-    outcome: "The job aids became a regular resource in most enablement trainings, and within a few months sellers felt more confident in customer conversations.",
+    solution: "I contributed to a targeted learning program combining product training, recurring sales simulations in MindTickle and in-call job aids. The SAP enablement journey moved from foundational knowledge to competitive positioning and objection handling. I also designed a customer-centricity soft-skills refresher and trained reps on how partner platforms work, and the team redesigned the BANT microlearning.",
+    outcome: "Job aids became a recurring resource in enablement training. The program was designed around the product-knowledge gap identified through the diagnostic.",
     detailImages: [
       "/sales-readiness-sap-journey.webp",
       "/sales-readiness-takeaways.webp"
     ],
     detailCaptions: [
-      "Program map: a five-week, self-paced SAP enablement journey that opens with a baseline knowledge check and builds to competitive positioning and objection handling, with the time each week takes.",
-      "Key takeaways job aid: one page sellers keep after the course, organized around the three phases of the deal, from building SAP foundations to winning against the competition."
+      "SAP journey map: five weeks of self-paced enablement, showing the sequence of topics and the time each week takes.",
+      "Key takeaways job aid: a resource designed around the phases of a sales conversation, from building SAP foundations to competitive positioning."
     ],
   },
   {
@@ -65,6 +66,7 @@ export const PROJECTS: Project[] = [
     disciplines: ['gtm', 'learning'],
     featured: 'secondary',
     tagline: "Interactive discovery scenario",
+    summary: "An interactive, bilingual branching scenario that lets SaaS sellers practice discovery questions before recommending a solution.",
     scope: "Six scenes, 8 to 10 minutes, English with full Spanish localization",
     audience: "Account Executives and SDRs learning consultative discovery",
     keyInsight: "Sellers can treat a feature request as the whole need and jump to a demo, so the scenario only rewards the questions that uncover the real problem.",
@@ -72,7 +74,7 @@ export const PROJECTS: Project[] = [
     title: "The Discovery Lab: From Feature Requests to Business Needs",
     category: "Scenario-Based Learning",
     year: "2026 · Fictional case",
-    description: "A branching discovery call where SaaS sellers practice asking better questions before recommending a solution. Bilingual, keyboard and screen-reader friendly.",
+    description: "Practice a SaaS discovery call in a branching simulation where the questions you choose shape the conversation. Explore bilingual, scenario-based learning in an interactive demo.",
     image: "/case-discovery-lab.svg",
     imageAlt: "Cover of The Discovery Lab: an illustrated learning designer at a laptop surrounded by discovery icons, a question bubble and notes.",
     role: "Learning strategy, scenario architecture, script (EN/ES), assessment rubric, UX direction and testing",
@@ -90,14 +92,14 @@ export const PROJECTS: Project[] = [
       }
     ],
     solution: "Six scenes, 8 to 10 minutes: a briefing, a branching conversation with recovery paths, an evidence board that reflects only what the prospect said, an evidence-aware next step and a debrief that quotes the learner's own choices. A Designer's notes toggle shows the reasoning behind each screen. English is the source language with a full Spanish localization.",
-    outcome: "Built as a working prototype with AI-assisted coding. Performance impact has not been measured; the accessibility section below lists exactly what has and hasn't been verified.",
+    outcome: "A self-contained portfolio demonstration of scenario design, bilingual adaptation and AI-assisted development. It is not a commissioned client project or a measured business result; the accessibility section above lists what has and hasn't been tested.",
     decisions: {
       eyebrow: "Behind the learning",
       heading: "Three design decisions that shaped the experience",
       items: [
         {
           title: "Practice before explanation",
-          description: "Learners make discovery decisions before receiving any instruction, so they can observe the consequences of each choice in the conversation itself."
+          description: "I designed branching choices so each question has a consequence in the conversation. Learners decide before receiving any instruction, practicing decision-making rather than recalling information."
         },
         {
           title: "Evidence-aware learning",
@@ -115,7 +117,7 @@ export const PROJECTS: Project[] = [
         "Reflow at 320 px wide with no horizontal scrolling",
         "Text and key UI states checked against WCAG 2.2 AA contrast",
         "Respects reduced-motion and reduced-transparency settings; no timers or auto-advance",
-        "Built-in screen reader support (live announcements, labeled groups, text alternative for Morgan's mood), not yet verified with a screen reader"
+        "Screen reader announcements are built in (live regions, labeled groups, a text alternative for Morgan's mood) but have not been tested with a screen reader yet"
       ],
       next: [
         "Screen reader testing with NVDA + Chrome and VoiceOver + Safari (macOS and iOS)",
@@ -144,13 +146,14 @@ export const PROJECTS: Project[] = [
     disciplines: ['gtm'],
     featured: 'secondary',
     tagline: "Content governance",
+    summary: "I audited partner content and developed practical governance guidance to support the transition from Highspot to Sana Labs.",
     scope: "Partner content: audit, keep/retire decisions, naming standards and SCORM testing",
     audience: "AEs, SEs, Customer Success and partners",
     keyInsight: "The problem wasn't the platform: duplicate versions with no owner made content impossible to trust, so governance had to come before the move.",
     title: "Enablement Content Migration: From Chaos to One Source of Truth",
     category: "Content Governance",
-    year: "Identity security SaaS",
-    description: "Duplicate decks and unowned versions made enablement content impossible to trust. I audited partner content and set governance rules for the move from Highspot to Sana Labs.",
+    year: "Identity security SaaS · Migration still in progress when I left",
+    description: "From duplicate decks and unowned versions to a more structured content migration. I audited partner materials and created governance guidance for the move from Highspot to Sana Labs.",
     image: "/case-content-migration.svg",
     imageAlt: "Diagram of the migration: audit partner content, decide what stays, set naming and governance rules, test the SCORM migration.",
     role: "GTM Enablement Instructional Designer (partner content scope)",
@@ -168,7 +171,7 @@ export const PROJECTS: Project[] = [
       }
     ],
     solution: "I audited all partner content in Highspot and decided what stayed and what was retired together with partners, my manager and the Enablement team. I wrote governance documents, including naming conventions for files and folders, so the new platform wouldn't repeat the old problem. With the team, we tested whether our SCORM packages worked in Sana Labs and sorted every asset into move as-is, update or rebuild.",
-    outcome: "I left the company before the migration was completed, but the partner content inventory, keep/retire decisions, naming standards and migration plan were in place.",
+    outcome: "The work produced a partner content inventory, keep/retire decisions, naming standards and a migration plan, plus governance guidance for future enablement materials. I left the company before the migration was completed, so completion and adoption results were not observed.",
     decisions: {
       eyebrow: "Behind the migration",
       heading: "Three decisions that shaped the work",
@@ -179,7 +182,7 @@ export const PROJECTS: Project[] = [
         },
         {
           title: "Governance before migration",
-          description: "Naming rules came first, so every contributor would follow the same structure from day one."
+          description: "The migration needed more than moving files. Naming and structure rules came first, so every contributor, and future AI-assisted materials, would follow the same structure from day one."
         },
         {
           title: "Test before moving",
@@ -198,7 +201,7 @@ export const PROJECTS: Project[] = [
     title: "The Front Desk: Privacy Under Pressure",
     category: "Compliance Microlearning",
     year: "Fictional case · Reimagined from MedTrainer",
-    description: "A Rise-style microlearning course where front desk staff calm an upset family member while protecting a patient's privacy. Bilingual, keyboard friendly, with a two-meter trade-off and a rubric debrief.",
+    description: "A bilingual healthcare microlearning scenario where front desk staff practice de-escalating a difficult interaction while protecting patient privacy.",
     image: "/front-desk-cover.webp",
     imageAlt: "Cover of The Front Desk course: an illustrated woman in a glowing circle beside the title Privacy Under Pressure and a Start course button.",
     role: "Learning strategy, script (EN/ES), scenario and rubric design, visual direction, UX and AI-assisted build",
@@ -272,7 +275,7 @@ export const PROJECTS: Project[] = [
     title: "The Influenza Vaccine: A Storyline Course, Rebuilt",
     category: "Healthcare E-Learning",
     year: "MedTrainer project · Recreated 2026",
-    description: "A clinical e-learning course I designed and built in Articulate Storyline: a player tutorial, learning objectives, a topic menu with pop-ups and a knowledge check.",
+    description: "A Storyline course that organizes clinical content into a guided learning experience with a navigation tutorial, topic interactions and a knowledge check.",
     image: "/influenza-cover.webp",
     imageAlt: "Title screen of The Influenza Vaccine course: teal type on a dark purple background with a start button.",
     role: "Learning Experience Designer: instructional design and Storyline development",
@@ -296,7 +299,7 @@ export const PROJECTS: Project[] = [
     title: "Kyla's Journey: An Onboarding Learning Path",
     category: "Learning Path Design",
     year: "Corporate client · Recreated 2026",
-    description: "A gamified onboarding road map: new hires unlock HR compliance, on-the-job training and growth stages one at a time.",
+    description: "A gamified onboarding path that guides new hires through HR compliance, on-the-job learning and professional growth.",
     image: "/kyla-cover.webp",
     imageAlt: "Illustrated onboarding road map: Kyla on the left and a road through three numbered stages: HR Compliance, On-the-Job Training and Grow.",
     role: "Learning Experience Designer",
@@ -320,7 +323,7 @@ export const PROJECTS: Project[] = [
     title: "Biosafety Training: Making Dense Compliance Content Stick",
     category: "Compliance Training",
     year: "Hospital client",
-    description: "Custom, regulation-aligned Biosafety Level (BSL) e-learning for a hospital, with a design solution matched to each type of content and downloadable job aids.",
+    description: "Hospital biosafety learning designed around regulatory content, topic-specific formats and practical downloadable job aids.",
     image: "/case-biosafety.svg",
     imageAlt: "Diagram of the project: map content by type, match each need to a design solution, negotiate functional visuals, deliver on deadline with job aids.",
     role: "Learning Experience Designer: QC across all modules, consistency across designers, downloadable job aids",
@@ -348,7 +351,7 @@ export const PROJECTS: Project[] = [
     title: "Hand Hygiene Microlearning",
     category: "Compliance Training",
     year: "MedTrainer project · Recreated 2026",
-    description: "A visual tutorial and job aids that replaced a dry, click-next compliance module for medical staff.",
+    description: "A visual tutorial and practical job aids designed as an alternative to a linear, click-next compliance module.",
     image: "/hand-hygiene-cover.webp",
     imageAlt: "Illustrated tutorial pairing each handwashing step with its instruction.",
     role: "Learning Experience Designer",
@@ -402,7 +405,7 @@ export const EXPERIENCE_CARDS: ExperienceCard[] = [
 export const GALLERY: GalleryItem[] = [
   {
     title: "Giving Employees Feedback",
-    caption: "Off-the-shelf Articulate Rise course for MedTrainer's content catalog, distributed to healthcare organizations through LMS partners. A navigation primer, three short lessons and a scored final quiz (85% to pass); flip cards and process interactions turn review criteria into a checklist managers can use in their next conversation.",
+    caption: "An Articulate Rise catalog course that guides managers through feedback criteria, interactive practice and a scored knowledge check. Designed and built by me for MedTrainer's off-the-shelf catalog, distributed to healthcare organizations through LMS partners.",
     image: "/rise-giving-feedback-poster.jpg",
     imageAlt: "Title screen of the Giving Employees Feedback course in Articulate Rise.",
     video: "/rise-giving-feedback-clip.mp4",

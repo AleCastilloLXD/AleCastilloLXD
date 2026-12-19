@@ -25,7 +25,7 @@ export const Navbar: React.FC = () => {
         <a
           href="#home"
           aria-label="Alejandra Castillo, home"
-          className="font-display text-2xl font-bold tracking-tight text-plum lowercase focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-4"
+          className="inline-flex items-center min-h-[44px] font-display text-2xl font-bold tracking-tight text-plum lowercase focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-4"
         >
           ale castillo<span className="text-mint-ink" aria-hidden="true">.</span>
         </a>
@@ -35,7 +35,7 @@ export const Navbar: React.FC = () => {
             <a
               key={item.label}
               href={item.href}
-              className="text-[0.95rem] font-semibold text-plum hover:text-mint-ink underline-offset-8 hover:underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-4"
+              className="inline-flex items-center min-h-[44px] text-base font-semibold text-plum hover:text-mint-ink underline-offset-8 hover:underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-4"
             >
               {item.label}
             </a>
@@ -44,7 +44,7 @@ export const Navbar: React.FC = () => {
             href={CONTACT.cv}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-white bg-plum hover:bg-plum-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 text-base font-semibold text-white bg-plum hover:bg-plum-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2"
           >
             Resume <ArrowUpRight size={16} aria-hidden="true" />
             <span className="sr-only"> (PDF, opens in a new tab)</span>

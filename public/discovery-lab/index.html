@@ -324,7 +324,7 @@ en:{
   coverSub:"Discover what really matters.",
   coverBody:"Before you recommend a solution, find out what the customer is trying to accomplish.",
   start:"Start the simulation",
-  meta:["8–10 min","6 scenes","Works with keyboard and screen readers"],
+  meta:["8–10 min","6 scenes","Keyboard friendly"],
   coverFoot:"Fictional scenario created for a learning design portfolio. Learning strategy, script and UX by Alejandra Castillo; prototype built with AI-assisted coding.",
   backPortfolio:"Back to the portfolio",
   skip:"Skip to the activity",
@@ -393,7 +393,7 @@ es:{
   coverSub:"Descubre lo que realmente importa.",
   coverBody:"Antes de recomendar una solución, descubre qué está intentando lograr el cliente.",
   start:"Comenzar la simulación",
-  meta:["8–10 min","6 escenas","Compatible con teclado y lectores de pantalla"],
+  meta:["8–10 min","6 escenas","Compatible con teclado"],
   coverFoot:"Escenario ficticio creado para un portafolio de diseño de aprendizaje. Estrategia de aprendizaje, guion y UX de Alejandra Castillo; prototipo desarrollado con programación asistida por IA.",
   backPortfolio:"Volver al portafolio",
   skip:"Saltar a la actividad",
@@ -559,7 +559,7 @@ en:[
   "The briefing gives just enough context to act, like a CRM record before a call. The objective is stated as a behavior, not a topic, so learners know what “good” looks like before they start.",
   "All three options are things real sellers say. Weak choices create believable friction and then a chance to recover, so the rubric can separate “asked well” from “recovered well.” There are no in-scene verdicts: Morgan's reaction is the feedback.",
   "Two sequential questions mirror a real call, where each answer shapes the next question. The options change with what Morgan has revealed. The feature question is a plausible detour, not a trap: Morgan models how a prospect pulls a seller back to the problem.",
-  "This scene makes thinking visible. A learner who skipped discovery ends up with more cards in “Assumed,” so the board shows the cost of earlier choices without a lecture. Radio buttons replace drag-and-drop, so it works with keyboard, touch and screen readers.",
+  "This scene makes thinking visible. A learner who skipped discovery ends up with more cards in “Assumed,” so the board shows the cost of earlier choices without a lecture. Radio buttons replace drag-and-drop, so it works with keyboard and touch (screen reader testing is still pending).",
   "There is no universally right answer. The same choice is strong or weak depending on what the learner uncovered, which is how discovery works in the field. The justification step makes the learner say why, not just what.",
   "The debrief quotes the learner's own choices instead of generic praise, and it's labeled a practice rubric, not a score. Replay invites experimentation: trying the “wrong” path on purpose deepens the contrast."
 ],
@@ -567,7 +567,7 @@ es:[
   "El briefing da el contexto justo para actuar, como un registro de CRM antes de una llamada. El objetivo se plantea como una conducta, no como un tema, para que quien aprende sepa cómo se ve “hacerlo bien” antes de empezar.",
   "Las tres opciones son cosas que los vendedores dicen de verdad. Las decisiones débiles generan una fricción creíble y luego una oportunidad de recuperarse, así la rúbrica distingue entre “preguntó bien” y “se recuperó bien”. No hay veredictos en la escena: la reacción de Morgan es la retroalimentación.",
   "Dos preguntas en secuencia reflejan una llamada real, donde cada respuesta define la siguiente pregunta. Las opciones cambian según lo que Morgan ha revelado. La pregunta sobre funciones es un desvío creíble, no una trampa: Morgan muestra cómo un prospecto regresa al vendedor al problema.",
-  "Esta escena hace visible el razonamiento. Quien se saltó el descubrimiento termina con más tarjetas en “Supuesto”, así el tablero muestra el costo de las decisiones anteriores sin sermones. Los botones de opción reemplazan el arrastrar y soltar, así funciona con teclado, pantalla táctil y lectores de pantalla.",
+  "Esta escena hace visible el razonamiento. Quien se saltó el descubrimiento termina con más tarjetas en “Supuesto”, así el tablero muestra el costo de las decisiones anteriores sin sermones. Los botones de opción reemplazan el arrastrar y soltar, así funciona con teclado y pantalla táctil (la prueba con lector de pantalla sigue pendiente).",
   "No hay una respuesta universalmente correcta. La misma decisión es fuerte o débil según lo que se descubrió, como pasa en el campo. El paso de justificación hace que quien aprende diga por qué, no solo qué.",
   "El debrief cita las decisiones de quien aprende en lugar de elogios genéricos, y se presenta como rúbrica de práctica, no como calificación. Repetir invita a experimentar: probar a propósito el camino “equivocado” profundiza el contraste."
 ]};
@@ -1083,6 +1083,20 @@ document.getElementById("restart-no").addEventListener("click", ()=>document.get
 const qp = new URLSearchParams(location.search);
 if(qp.get("lang") === "es") S.lang = "es";
 render();
+</script>
+
+<!-- Portfolio return: one fixed button below the demo, always visible (EN/ES follows the page language) -->
+<style>
+.ptf-back{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;background:#281A45;color:#fff;font:600 16px/1 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;border:2px solid #fff;border-radius:0;box-shadow:0 6px 20px rgba(40,26,69,.35);white-space:nowrap}
+.ptf-back:hover{background:#3A2A5E;color:#fff}
+.ptf-back:focus-visible{outline:3px solid #A4E8DC;outline-offset:3px}
+body{padding-bottom:96px!important}
+.app-header .back-link{display:none!important}
+.cover-top .cover-brand{visibility:hidden!important}
+</style>
+<a class="ptf-back" id="ptfBack" href="/#work"><span aria-hidden="true">&larr;</span> <span id="ptfBackLabel">Back to the portfolio</span></a>
+<script>
+(function(){var l=document.getElementById('ptfBackLabel');function set(){l.textContent=(document.documentElement.lang||'en').slice(0,2)==='es'?'Volver al portafolio':'Back to the portfolio'}set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();
 </script>
 </body>
 </html>

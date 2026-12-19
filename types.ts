@@ -16,8 +16,23 @@ export interface ProjectChallenge {
   description: string;
 }
 
+/** Work filters on the home page. */
+export type Discipline = 'gtm' | 'learning';
+
 export interface Project {
   id: number;
+  /** Filters this case appears under (GTM Enablement, Learning Design). */
+  disciplines: Discipline[];
+  /** Featured view: one flagship case and two secondary ones. */
+  featured?: 'flagship' | 'secondary';
+  /** One-line hook for the featured cards. */
+  tagline?: string;
+  /** Executive summary fields shown at the top of the case. */
+  scope?: string;
+  audience?: string;
+  keyInsight?: string;
+  /** Length of the interactive demo, when there is one. */
+  demoDuration?: string;
   title: string;
   category: string;
   year: string;
@@ -52,4 +67,13 @@ export interface ContactInfo {
   linkedin: string;
   location: string;
   cv: string;
+}
+
+export interface GalleryItem {
+  title: string;
+  caption: string;
+  /** Poster image; also the full image when there is no video. */
+  image: string;
+  imageAlt: string;
+  video?: string;
 }

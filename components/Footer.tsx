@@ -3,10 +3,10 @@ import { CONTACT } from '../constants';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="py-10 px-6 bg-plum text-violet-100">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-        <p className="font-display font-extrabold text-lg text-white lowercase">
-          ale castillo<span className="text-aqua" aria-hidden="true">.</span>
+    <footer className="py-10 px-6 bg-plum text-white/85">
+      <div className="max-w-[1240px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+        <p className="font-display font-bold text-lg text-white lowercase">
+          ale castillo<span className="text-mint" aria-hidden="true">.</span>
         </p>
         <p>© {new Date().getFullYear()} Alejandra Castillo · Senior Learning Experience Designer</p>
         <p className="flex gap-6">

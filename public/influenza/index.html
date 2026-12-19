@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Influenza Vaccine</title>
+<meta name="claude:search" content="A navigable e-learning course sample on the influenza vaccine, rebuilt in HTML from an Articulate Storyline course. The learner clicks through a title screen, a player navigation tutorial, an intro on the flu, learning objectives, a topic menu and a prevention slide. It looks like a Storyline player with a sidebar menu, seekbar, replay and prev/next buttons, in teal and navy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:wght@300;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--teal:#3cc6ac;--teal2:#7fdccd;--mint:#d4f5ef;--navy:#1f2f4d;--ink:#4b5563;--line:#dfe5ee;--page:#e8ecf1}
+:root[data-theme=dark]{--page:#14181f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);font:16px/1.5 Raleway,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f5b700;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1360px;margin:0 auto;padding:16px}
+.player{background:#fff;border-radius:6px;box-shadow:0 10px 40px rgba(20,30,50,.18);display:grid;grid-template-columns:minmax(0,1fr) 270px;overflow:hidden;position:relative}
+.player.collapsed{grid-template-columns:minmax(0,1fr) 0}
+.main{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #eef1f5}
+.top h1{margin:0;font:400 19px/1.2 Raleway,sans-serif;color:#6b7280;flex:1}
+.icon{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;color:#5b6474;border-radius:6px}
+.icon:hover{background:#f1f4f8}
+.icon:disabled{opacity:.3;cursor:default;background:none}
+.icon svg{width:20px;height:20px}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.ctrl{display:flex;align-items:center;gap:4px;padding:6px 10px;border-top:1px solid #eef1f5}
+.seek{flex:1;margin:0 10px;accent-color:#4e5d78;height:44px}
+.nav{border:0;background:none;color:#4e5d78;font:600 13px Raleway;letter-spacing:.04em;height:44px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:4px}
+.nav:hover{background:#f1f4f8}
+.nav:disabled{opacity:.3;cursor:default;background:none}
+.nav[hidden]{display:none}
+.side{background:#f7f8fa;border-left:1px solid #eef1f5;overflow:auto;max-height:100%}
+.player.collapsed .side{display:none}
+.tabs{display:flex;gap:4px;padding:14px 12px 0;border-bottom:1px solid var(--line)}
+.tab{border:0;background:none;font:600 12px Raleway;letter-spacing:.06em;color:#8a93a3;padding:10px 10px;border-bottom:2px solid transparent}
+.tab[aria-selected=true]{color:var(--navy);border-color:var(--teal)}
+.list{list-style:none;margin:0;padding:8px 0}
+.list button{width:100%;text-align:left;border:0;background:none;padding:10px 18px;font-size:14px;color:#5b6474;display:flex;gap:8px;align-items:center;min-height:44px}
+.list button:hover{background:#eef2f6}
+.list button.cur{background:#e3f6f2;color:var(--navy);font-weight:600}
+.list .sub button{padding-left:34px}
+.list .chk{margin-left:auto;color:var(--teal);font-weight:700}
+.res{padding:18px;font-size:14px}
+.note{font-size:13px;color:#6b7280;margin:12px 4px 0}
+:root[data-theme=dark] .note{color:#9aa3b2}
+@media(max-width:820px){.player,.player.collapsed{grid-template-columns:minmax(0,1fr)}.side{position:absolute;right:0;top:69px;bottom:0;width:270px;z-index:20;box-shadow:-8px 0 24px rgba(0,0,0,.15)}.ctrl .lbl{display:none}}
+</style>
+<div class="wrap">
+<div class="player" id="player">
+  <div class="main">
+    <div class="top">
+      <h1>The Influenza Vaccine</h1>
+      <button class="icon" id="tgl" aria-label="Show or hide the sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+    <div class="stage" id="stage"><div class="slides" id="slides"></div></div>
+    <div class="ctrl">
+      <button class="icon" id="vol" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="volw" d="M16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button class="icon" id="play" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path id="pp" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Slide progress">
+      <button class="icon" id="replay" aria-label="Replay slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7L4 9"/><path d="M4 4v5h5"/></svg></button>
+      <button class="nav" id="prev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">PREV</span></button>
+      <button class="nav" id="next"><span class="lbl">NEXT</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <aside class="side" id="side">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" id="tMenu">MENU</button>
+      <button class="tab" role="tab" aria-selected="false" id="tRes">RESOURCES</button>
+    </div>
+    <ul class="list" id="menu"></ul>
+    <div class="res" id="res" hidden>Course resources are not included in this portfolio sample.</div>
+  </aside>
+</div>
+<p class="note"><a href="/#work" style="color:#1f2f4d;font-weight:600;margin-right:12px">← Back to portfolio</a>Portfolio recreation of a course I designed and built in Articulate Storyline for MedTrainer. Rebuilt in HTML/CSS/JS from a screen recording of the original.</p>
+</div>
+
+<style>
+.slides{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.sl{position:absolute;inset:0;display:none;overflow:hidden;font-family:Raleway,sans-serif}
+.sl.act{display:block}
+.sl [data-t]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.sl [data-t].on{opacity:1;transform:none}
+.abs{position:absolute}
+/* 1 title */
+#s1{background:radial-gradient(120% 90% at 70% 40%,#241452 0%,#120c33 45%,#07061a 100%)}
+#s1 canvas{position:absolute;inset:0;width:100%;height:100%}
+.tt{position:absolute;right:218px;text-align:right;color:#4fd8bf;font:300 104px/1 Roboto,sans-serif}
+.tbox{position:absolute;left:507px;top:214px;width:555px;height:130px;background:#3cc6ac;color:#fff;font:900 106px/130px Roboto,sans-serif;text-align:center;letter-spacing:-1px}
+.band{position:absolute;left:0;top:487px;width:1010px;height:76px;background:rgba(60,198,172,.88);color:#fff;font:400 20px/76px Raleway;text-align:right;padding-right:78px}
+.go{position:absolute;left:963px;top:468px;width:114px;height:114px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 30px rgba(255,255,255,.55);display:grid;place-items:center;transition:transform .2s}
+.go:hover{transform:scale(1.06)}
+/* 2 nav */
+#s2{background:linear-gradient(115deg,#1e3a8f 0%,#2a5596 35%,#3b6f8f 65%,#4d8a8f 100%)}
+#s2::before{content:"";position:absolute;left:0;top:485px;width:120px;height:78px;background:#2b9fb0}
+.win{position:absolute;left:83px;top:70px;width:1118px;height:588px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.win .ct{position:absolute;left:20px;top:22px;font:400 20px Raleway;color:#6b7280}
+.win .pane{position:absolute;left:22px;top:63px;width:818px;height:463px;background:linear-gradient(#bdbdbf,#e6e6e8)}
+.win .big{position:absolute;left:0;right:0;top:185px;text-align:center;font:900 84px/1 Arial,sans-serif;color:#8c8c8e}
+.win .sub{position:absolute;left:0;right:0;top:285px;text-align:center;font:700 19px/1.4 Arial,sans-serif;color:#1f2f4d}
+.win .sb{position:absolute;left:848px;top:0;width:270px;height:100%;background:#f6f7f8;border-left:1px solid #eee;font:500 11px Raleway;color:#9aa1ad}
+.win .sb span{position:absolute}
+.win .bar{position:absolute;left:30px;top:557px;width:740px;height:3px;background:#dde1e6}
+.win .bar i{display:block;width:47%;height:100%;background:#6a7895}
+.win .ico{position:absolute;font:600 10px Raleway;color:#9aa1ad}
+.hs{position:absolute;width:30px;height:30px;border-radius:50%;border:0;background:#3cc6ac;color:#fff;font:700 15px Roboto;box-shadow:0 0 0 5px rgba(60,198,172,.3);display:grid;place-items:center;padding:0;animation:pulse 2s infinite}
+.hs.seen{background:#7aa7e0;box-shadow:0 0 0 5px rgba(122,167,224,.3);animation:none}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(60,198,172,.15)}}
+.call{position:absolute;width:285px;background:#fff;border:2px solid #bfeee5;border-radius:4px;padding:12px 16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18);display:none;z-index:5}
+.call.show{display:block}
+.call b{display:block;font:500 22px Roboto;color:#1f2f4d;margin-bottom:4px}
+.call p{margin:0;font:400 15px/1.35 Raleway;color:#374151}
+.xbtn{position:absolute;left:1153px;top:48px;width:48px;height:48px;background:#f5c518;border:0;display:grid;place-items:center;z-index:6}
+/* 3 flu */
+#s3{background:url(img/flu.jpg) center/cover}
+.circ{position:absolute;left:55px;top:72px;width:560px;height:560px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 80px}
+.circ .q{font:700 62px/1 Roboto;margin-bottom:22px}
+.circ p{margin:0;font:500 25px/1.45 Raleway}
+.circ .n{font:700 52px/1.25 Roboto;margin:8px 0 6px}
+.circ .n small{font:500 24px Raleway;margin:0 10px}
+/* 4 objectives */
+#s4{background:linear-gradient(#d4f5ef 0 364px,#fff 364px)}
+#s4 h2{position:absolute;left:0;right:0;top:20px;margin:0;text-align:center;font:700 32px Roboto;color:#1f2f4d}
+.oc{position:absolute;top:92px;width:263px}
+.ph{height:361px;border:8px solid #3cc6ac;border-bottom:0;background:#3cc6ac}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ot{display:flex;align-items:center;gap:10px;margin:22px 0 14px 4px}
+.num{width:64px;height:64px;border-radius:50%;background:#7fdccd;color:#fff;font:900 52px/64px Roboto;text-align:center;flex:none;text-shadow:-6px 0 0 #3cc6ac}
+.ot b{font:700 30px Roboto;color:#1f2f4d}
+.od{margin:0 0 0 4px;font:400 19.5px/1.32 Raleway;color:#4b5563}
+.od em{font-style:normal;color:#3cc6ac;font-weight:700}
+.dv{position:absolute;top:320px;width:1px;height:300px;background:#e3e7ee}
+/* 5 menu */
+#s5{background:#fff}
+#s5 .pa{position:absolute;inset:0;background:#f3f5fc;clip-path:polygon(0 4%,62% 45%,62% 70%,0 88%)}
+#s5 .pb{position:absolute;inset:0;background:#eefaf7;clip-path:polygon(70% 0,100% 0,100% 100%,52% 100%,58% 72%)}
+#s5 .pc{position:absolute;left:0;top:0;width:24px;height:24px;background:#5ad8c2;clip-path:polygon(0 0,100% 0,0 100%)}
+.tile{position:absolute;top:311px;width:180px;height:180px;background:#fff;border:1.5px solid #dfe4f0;border-radius:16px;box-shadow:0 4px 14px rgba(31,47,77,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .25s,box-shadow .25s;padding:10px}
+.tile:hover,.tile:focus-visible{transform:translateY(-42px);box-shadow:0 16px 30px rgba(31,47,77,.14)}
+.tile img{width:118px;height:110px;object-fit:contain;mix-blend-mode:multiply}
+.tile span{font:400 18px/1.2 Raleway;color:#555d6b;text-align:center}
+.tile .ok{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:#3cc6ac;color:#fff;font:700 16px/28px Roboto;display:none}
+.tile.done .ok{display:block}
+.toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);background:#1f2f4d;color:#fff;padding:14px 22px;border-radius:8px;font:500 18px Raleway;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.hint{position:absolute;left:0;right:0;top:600px;text-align:center;font:400 19px Raleway;color:#6b7280}
+/* 6 prevention */
+#s6{background:url(img/prev.jpg) center/cover}
+.corner{position:absolute;left:0;top:0;width:215px;height:215px;background:#5ad8c2;clip-path:polygon(0 0,86% 0,0 100%)}
+.pcard{position:absolute;left:22px;top:22px;width:132px;height:132px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);text-align:center;padding-top:6px}
+.pcard img{width:96px;height:92px;object-fit:contain;mix-blend-mode:multiply}
+.pcard span{display:block;font:400 14px Raleway;color:#4e5d78;margin-top:-4px}
+.ptitle{position:absolute;left:188px;top:84px;margin:0;font:700 30px Roboto;color:#1f2f4d}
+.pline{position:absolute;left:176px;top:138px;width:565px;height:2px;background:rgba(255,255,255,.75)}
+.ptxt{position:absolute;left:137px;width:680px;margin:0;font:400 19.5px/1.35 Raleway;color:#4b5563}
+.ptxt b{font-weight:600;color:#1f2f4d}
+.ptxt.bl{padding-left:30px}
+.ptxt.bl::before{content:"";position:absolute;left:4px;top:.6em;width:6px;height:6px;background:#1f2f4d}
+/* popups */
+.ov{position:absolute;inset:0;background:rgba(31,47,77,.45);display:none;z-index:30}
+.ov.show{display:block;animation:fd .3s ease}
+@keyframes fd{from{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.md{position:absolute;left:100px;top:56px;width:1080px;height:608px;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden;animation:up .35s ease;display:none}
+.md.show{display:block}
+.md .corner{width:180px;height:180px}
+.md .pcard{left:20px;top:20px;width:116px;height:116px}
+.md .pcard img{width:84px;height:80px}
+.md .ptitle{left:166px;top:52px;font-size:32px}
+.md .pline{left:156px;top:104px;width:700px;background:#e3e7ee}
+.mx{position:absolute;right:20px;top:20px;width:48px;height:48px;border-radius:50%;border:0;background:#3cc6ac;display:grid;place-items:center}
+.mx:hover{background:#2fae97}
+.mb{position:absolute;left:60px;right:60px;top:160px;bottom:40px;font:400 19px/1.45 Raleway;color:#4b5563}
+.mb b,.mb strong{color:#1f2f4d;font-weight:600}
+.mb{display:flex;flex-direction:column;justify-content:center}
+.mb p{margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:26px}
+.stat{background:#eefaf7;border-radius:12px;padding:20px 22px;border-left:6px solid #3cc6ac}
+.stat strong{display:block;font:900 44px/1.05 Roboto;color:#3cc6ac;margin-bottom:6px}
+.stat span{font:500 17px/1.35 Raleway;color:#1f2f4d}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.step{text-align:center;padding:0 6px}
+.step .num{display:block;margin:0 auto 12px}
+.step>b{display:block;font:700 24px Roboto;margin-bottom:6px}
+.step p{font-size:17px;line-height:1.35;margin:0}
+.foot{background:#eefaf7;border-radius:10px;padding:14px 20px;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.cols h3{margin:0 0 10px;font:700 24px Roboto;color:#1f2f4d;display:flex;align-items:center;gap:10px}
+.cols h3::before{content:"";width:14px;height:14px;background:#3cc6ac;border-radius:3px}
+.cols ul{margin:0;padding-left:22px}
+.cols li{margin-bottom:7px;font-size:18px;line-height:1.35}
+.cols li::marker{color:#3cc6ac}
+.qn{font:700 15px Roboto;color:#3cc6ac;margin-bottom:4px}
+.qq{font:600 23px/1.3 Raleway;color:#1f2f4d;margin:0 0 18px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:12px;padding:14px 20px;border:2px solid #dfe4f0;border-radius:10px;background:#fff;font:500 19px Raleway;color:#1f2f4d;min-height:56px}
+.opt:hover:not(:disabled){border-color:#3cc6ac;background:#f4fcfa}
+.opt.right{border-color:#3cc6ac;background:#e3f6f2}
+.opt.wrong{border-color:#e0747a;background:#fdeeee}
+.opt:disabled{cursor:default}
+.fb{min-height:52px;font-size:18px;margin:6px 0 0}
+.fb b{font-weight:700}
+.qbtn{position:absolute;right:0;bottom:0;border:0;background:#1f2f4d;color:#fff;font:600 17px Raleway;padding:0 26px;height:48px;border-radius:24px}
+.qbtn[hidden]{display:none}
+.score{text-align:center;padding-top:30px}
+.score strong{display:block;font:900 88px/1 Roboto;color:#3cc6ac}
+.score p{font-size:22px;color:#1f2f4d;margin:14px 0 26px}
+.score .qbtn{position:static}
+</style>
+
+<template id="tpl">
+<section class="sl" id="s1" aria-label="Title">
+  <canvas id="fx" width="1280" height="720"></canvas>
+  <div class="tt" style="top:128px" data-t="0.2">The</div>
+  <div class="tbox" data-t="0.6">INFLUENZA</div>
+  <div class="tt" style="top:352px" data-t="1">Vaccine</div>
+  <div class="band" data-t="1.5">Click the <i>arrow</i> to begin.</div>
+  <button class="go" data-t="1.8" data-go="next" aria-label="Begin the course">
+    <svg width="64" height="74" viewBox="0 0 64 74"><rect x="22" y="2" width="22" height="50" rx="11" fill="#86c8f2" transform="rotate(-38 33 27)"/><path d="M26 40c6 8 12 14 12 21a12 12 0 01-24 0c0-7 6-13 12-21z" fill="#1d2a48"/></svg>
+  </button>
+</section>
+
+<section class="sl" id="s2" aria-label="How to navigate">
+  <div class="win">
+    <div class="ct">Course Title |</div><div class="ico" style="left:812px;top:16px;font-size:18px">≡</div>
+    <div class="pane"><div class="big">SLIDE</div><div class="sub">Click each number to view the<br>course navigation features.</div></div>
+    <div class="sb"><span style="left:10px;top:24px">MENU</span><span style="left:52px;top:24px">RESOURCES</span><span style="left:12px;top:76px">▾ Course Title</span><span style="left:0;top:104px;width:270px;height:28px;background:#ececee;padding:7px 0 0 42px">Current Slide</span></div>
+    <div class="ico" style="left:30px;top:540px">🔈︎</div>
+    <div class="bar"><i></i></div>
+    <div class="ico" style="left:802px;top:548px">⟳ ‹ PREV&nbsp;&nbsp;&nbsp;NEXT ›</div>
+  </div>
+</section>
+
+<section class="sl" id="s3" aria-label="The flu">
+  <div class="circ">
+    <div class="q" data-t="0.4">“The flu”</div>
+    <p data-t="1">is a contagious, respiratory viral illness which affects between</p>
+    <div class="n" data-t="1.6">3%<small>and</small>11%</div>
+    <p data-t="2.1">of Americans every year.</p>
+  </div>
+</section>
+
+<section class="sl" id="s4" aria-label="Learning objectives">
+  <h2>Learning Objectives</h2>
+  <div class="dv" style="left:340px"></div><div class="dv" style="left:648px"></div><div class="dv" style="left:955px"></div>
+</section>
+
+<section class="sl" id="s5" aria-label="Main menu">
+  <div class="pa"></div><div class="pb"></div><div class="pc"></div>
+  <div class="hint">Select a topic to explore.</div>
+</section>
+
+<section class="sl" id="s6" aria-label="Strategies to prevent influenza">
+  <div class="corner"></div>
+  <div class="pcard"><img src="img/ic_prev.png" alt=""><span>Prevention</span></div>
+  <h2 class="ptitle">Strategies to Prevent Influenza</h2>
+  <div class="pline"></div>
+  <p class="ptxt" style="top:200px" data-t="0.5">The best way to prevent Influenza is by getting a flu shot every year.</p>
+  <p class="ptxt" style="top:254px" data-t="1.5">Additional preventive steps include the following:</p>
+  <p class="ptxt bl" style="top:313px" data-t="2.5"><b>Wash your hands often</b> with soap and water</p>
+  <p class="ptxt bl" style="top:353px" data-t="3.5"><b>Alcohol-based hand rubs</b> are acceptable if they’re your only option</p>
+  <p class="ptxt bl" style="top:387px" data-t="4.5">Avoid <b>touching</b></p>
+  <p class="ptxt bl" style="top:432px;width:620px" data-t="5.5">Request patients <b>notify a healthcare provider</b> if they are experiencing symptoms of a respiratory illness before arriving for an appointment</p>
+  <p class="ptxt bl" style="top:528px" data-t="6.8"><b>Separate patients</b></p>
+</section>
+</template>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+$('slides').innerHTML=$('tpl').innerHTML;
+
+// ---- build objectives
+const objs=[['Describe','how influenza infection occurs and discuss epidemiologic <em>trends</em>'],['Identify','the types of influenza vaccines available and differences in their <em>indications</em>'],['Select','the right influenza vaccine for the right <em>person</em>'],['Implement','appropriate administration, handling, storage, and transportation techniques for the various formulations of influenza vaccines']];
+const objAlt=['Woman with the flu wrapped in a blanket','Nurse in a mask holding a syringe','Clinician with a pregnant patient','Boy receiving a vaccine in his arm'];
+$('s4').insertAdjacentHTML('beforeend',objs.map((o,i)=>`<div class="oc" style="left:${57+i*307.5}px"><div class="ph" data-t="${0.2+i*0.15}"><img src="img/obj${i+1}.jpg" alt="${objAlt[i]}"></div><div data-t="${1.2+i*1.4}"><div class="ot"><span class="num">${i+1}</span><b>${o[0]}</b></div><p class="od">${o[1]}</p></div></div>`).join(''));
+
+// ---- build menu tiles
+const tiles=[['epi','Epidemiology'],['patho','Pathophysiology'],['symp','Symptoms &amp; Diagnosis'],['prev','Prevention'],['check','Check']];
+$('s5').insertAdjacentHTML('beforeend',tiles.map((t,i)=>`<button class="tile" id="tile-${t[0]}" style="left:${138+i*220}px" data-t="${0.2+i*0.2}"><img src="img/ic_${t[0]}.png" alt=""><span>${t[1]}</span><i class="ok" aria-hidden="true">✓</i></button>`).join(''));
+
+
+// ---- section pop-ups
+const X='<svg width="20" height="20" viewBox="0 0 24 24" stroke="#fff" stroke-width="3.5"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+const POP={
+ epi:{title:'Who the Flu Affects',body:`<div class="stats">
+  <div class="stat"><strong>Dec–Feb</strong><span>Typical peak of flu season in the U.S.</span></div>
+  <div class="stat"><strong>1 day</strong><span>before symptoms start, a person can already spread flu</span></div>
+  <div class="stat"><strong>5–7 days</strong><span>after getting sick, a person may still be contagious</span></div></div>
+  <p><b>How it spreads:</b> mainly through droplets made when people with flu cough, sneeze, or talk.</p>
+  <p><b>Higher risk of complications:</b> adults 65 and older, children under 5, pregnant people, and people with chronic conditions such as asthma, diabetes, or heart disease.</p>`},
+ patho:{title:'How Influenza Infection Occurs',body:`<div class="steps">
+  <div class="step"><span class="num">1</span><b>Enter</b><p>The virus enters through the nose, mouth, or eyes.</p></div>
+  <div class="step"><span class="num">2</span><b>Attach</b><p><strong>Hemagglutinin (H)</strong> binds to cells lining the respiratory tract.</p></div>
+  <div class="step"><span class="num">3</span><b>Replicate</b><p>The virus uses the cell to make copies of itself.</p></div>
+  <div class="step"><span class="num">4</span><b>Release</b><p><strong>Neuraminidase (N)</strong> frees new viruses to infect more cells.</p></div></div>
+  <div class="foot">Influenza <b>A</b> and <b>B</b> cause seasonal epidemics. Symptoms usually appear <b>1–4 days</b> after exposure.</div>`},
+ symp:{title:'Recognizing and Diagnosing the Flu',body:`<div class="cols">
+  <div><h3>Symptoms</h3><p>Flu usually starts <b>suddenly</b>:</p><ul><li>Fever or feeling feverish, chills <i>(not everyone has a fever)</i></li><li>Cough and sore throat</li><li>Runny or stuffy nose</li><li>Muscle or body aches, headache</li><li>Fatigue</li><li>Vomiting and diarrhea, more common in children</li></ul></div>
+  <div><h3>Diagnosis</h3><ul><li>During flu season, diagnosis often starts with <b>clinical judgment</b>.</li><li><b>Molecular tests</b> (such as RT-PCR) are the most accurate.</li><li><b>Rapid antigen tests</b> are fast but can miss cases: a negative result doesn’t rule out flu.</li><li>Test when the result will <b>change patient care</b>.</li></ul></div></div>`},
+ check:{title:'Check Your Knowledge',body:'<div id="quiz"></div>'}};
+const icons={epi:'ic_epi',patho:'ic_patho',symp:'ic_symp',check:'ic_check'};
+const labels={epi:'Epidemiology',patho:'Pathophysiology',symp:'Symptoms &amp; Diagnosis',check:'Check'};
+$('s5').insertAdjacentHTML('beforeend','<div class="ov" id="ov">'+Object.keys(POP).map(k=>`<div class="md" id="md-${k}" role="dialog" aria-modal="true" aria-labelledby="mt-${k}"><div class="corner"></div><div class="pcard"><img src="img/${icons[k]}.png" alt=""><span>${labels[k]}</span></div><h2 class="ptitle" id="mt-${k}">${POP[k].title}</h2><div class="pline"></div><button class="mx" aria-label="Close">${X}</button><div class="mb">${POP[k].body}</div></div>`).join('')+'</div>');
+
+const Q=[
+ ['When can a person start spreading the flu?',['About 1 day before symptoms start','Only once a fever appears','Only after a week of symptoms'],0,'People can spread flu before they even know they’re sick.'],
+ ['Which viral protein helps influenza attach to respiratory cells?',['Neuraminidase (N)','Hemagglutinin (H)','Interferon'],1,'Hemagglutinin binds to cells; neuraminidase releases new viruses.'],
+ ['What is the best way to prevent influenza?',['Using alcohol-based hand rubs','Taking antibiotics','Getting a flu shot every year'],2,'Annual vaccination is the best protection. Hand hygiene adds to it.']];
+let qi=0,qs=0;
+function quiz(){
+  const el=$('quiz');
+  if(qi>=Q.length){el.innerHTML=`<div class="score"><strong>${qs}/${Q.length}</strong><p>${qs===Q.length?'Great job! You’re ready to continue.':'Review the sections and try again.'}</p><button class="qbtn" id="qre">Try again</button></div>`;$('qre').onclick=()=>{qi=0;qs=0;quiz()};return}
+  const q=Q[qi];
+  el.innerHTML=`<div class="qn">Question ${qi+1} of ${Q.length}</div><p class="qq">${q[0]}</p>${q[1].map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}<p class="fb" id="fb" aria-live="polite"></p><button class="qbtn" id="qnx" hidden>${qi===Q.length-1?'See results':'Next question'}</button>`;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.o===q[2];if(ok)qs++;
+    el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q[2])x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');
+    $('fb').innerHTML=`<b style="color:${ok?'#2fae97':'#c9474f'}">${ok?'Correct!':'Not quite.'}</b> ${q[3]}`;
+    $('qnx').hidden=false;$('qnx').focus();
+  });
+  $('qnx').onclick=()=>{qi++;quiz()};
+}
+let opener=null;
+function openPop(k,from){opener=from;$('ov').classList.add('show');document.querySelectorAll('.md').forEach(m=>m.classList.toggle('show',m.id==='md-'+k));if(k==='check'){qi=0;qs=0;quiz()}seen.add(k);$('tile-'+k).classList.add('done');$('md-'+k).querySelector('.mx').focus()}
+function closePop(){$('ov').classList.remove('show');document.querySelectorAll('.md').forEach(m=>m.classList.remove('show'));const o=opener;opener=null;o?.focus()}
+$('ov').addEventListener('click',e=>{if(e.target.closest('.mx')||e.target.id==='ov')closePop()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('show'))closePop()});
+const seen=new Set();
+
+// ---- nav tutorial hotspots
+const hs=[
+ [783,8,'Sidebar Access','Collapse/display the course sidebar to access the MENU and RESOURCES.',540,44],
+ [790,505,'Next','Move forward to the next slide.',560,380],
+ [746,505,'Prev','Go back to the previous slide.',520,380],
+ [703,505,'Replay','Restart the current slide from the beginning.',470,380],
+ [415,505,'Seekbar','Shows the slide’s progress. Drag it to move through the slide.',280,380],
+ [53,505,'Play / Pause','Pause or resume the slide.',40,380],
+ [15,505,'Volume','Mute or unmute the course audio.',10,380],
+ [953,8,'Menu &amp; Resources','Jump to any slide in the course or open the course resources.',800,44]];
+const win=document.querySelector('#s2 .win');
+win.insertAdjacentHTML('beforeend',hs.map((h,i)=>`<button class="hs" style="left:${h[0]}px;top:${h[1]}px" data-h="${i}" aria-label="Feature ${i+1}: ${h[2]}">${i+1}</button><div class="call" id="c${i}" style="left:${h[4]}px;top:${h[5]}px"><b>${h[2]}</b><p>${h[3]}</p></div>`).join(''));
+$('s2').insertAdjacentHTML('beforeend','<button class="xbtn" data-go="next" aria-label="Close the navigation guide"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="3.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>');
+win.addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b)return;win.querySelectorAll('.call').forEach(c=>c.classList.remove('show'));$('c'+b.dataset.h).classList.add('show');b.classList.add('seen')});
+
+// ---- slides
+const S=[
+ {id:'s1',name:'The Influenza Vaccine',dur:2.4},
+ {id:'s2',name:'How to Navigate',dur:0.1},
+ {id:'s3',name:'The Flu',dur:3},
+ {id:'s4',name:'Learning Objectives',dur:6.5},
+ {id:'s5',name:'Main Menu',dur:1.4,menu:true},
+ {id:'s6',name:'Strategies to Prevent Influenza',dur:7.5,sub:true,back:4}];
+const done=new Set();
+let cur=0,t=0,playing=true,last=0;
+
+const menu=$('menu');
+function drawMenu(){menu.innerHTML=S.map((s,i)=>`<li class="${s.sub?'sub':''}"><button data-i="${i}" class="${i===cur?'cur':''}">${s.sub?'Prevention · ':''}${s.name}${done.has(i)?'<span class="chk">✓</span>':''}</button></li>`).join('')}
+menu.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+
+function render(){
+  const sl=$(S[cur].id);
+  sl.querySelectorAll('[data-t]').forEach(el=>el.classList.toggle('on',t>=+el.dataset.t));
+  $('seek').value=Math.round(Math.min(1,t/S[cur].dur)*1000);
+}
+function setPlay(p){playing=p;$('pp').setAttribute('d',p?'M7 5h4v14H7zM13 5h4v14h-4z':'M7 5l12 7-12 7z');$('play').setAttribute('aria-label',p?'Pause':'Play')}
+function go(i){
+  if(i<0||i>=S.length)return;
+  if(S[cur].sub)done.add(cur);
+  $(S[cur].id).classList.remove('act');
+  cur=i;t=0;
+  const sl=$(S[cur].id);sl.classList.add('act');
+  sl.querySelectorAll('.call').forEach(c=>c.classList.remove('show'));
+  $('tile-prev').classList.toggle('done',done.has(5));closePop();
+  $('prev').disabled=cur===0;
+  $('next').hidden=!!S[cur].menu;
+  $('next').disabled=false;
+  setPlay(true);render();drawMenu();
+}
+function next(){go(S[cur].back??cur+1)}
+function tick(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing&&t<S[cur].dur){t=Math.min(S[cur].dur,t+dt);render()}
+  if(cur===0)fx(now);
+  requestAnimationFrame(tick);
+}
+
+$('next').onclick=next;
+$('prev').onclick=()=>go(S[cur].sub?4:cur-1);
+$('replay').onclick=()=>{t=0;setPlay(true);render()};
+$('play').onclick=()=>setPlay(!playing);
+$('seek').oninput=e=>{t=e.target.value/1000*S[cur].dur;render()};
+$('vol').onclick=e=>{const m=$('vol').getAttribute('aria-pressed')!=='true';$('vol').setAttribute('aria-pressed',m);$('vol').setAttribute('aria-label',m?'Unmute':'Mute');$('volw').style.display=m?'none':''};
+$('tgl').onclick=()=>{const c=$('player').classList.toggle('collapsed');$('tgl').setAttribute('aria-expanded',!c)};
+$('tMenu').onclick=()=>{$('tMenu').setAttribute('aria-selected',true);$('tRes').setAttribute('aria-selected',false);menu.hidden=false;$('res').hidden=true};
+$('tRes').onclick=()=>{$('tRes').setAttribute('aria-selected',true);$('tMenu').setAttribute('aria-selected',false);menu.hidden=true;$('res').hidden=false};
+$('slides').addEventListener('click',e=>{
+  if(e.target.closest('[data-go=next]'))return next();
+  const tl=e.target.closest('.tile');if(!tl)return;
+  if(tl.id==='tile-prev')return go(5);
+  openPop(tl.id.slice(5),tl);
+});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||$('ov').classList.contains('show'))return;if(e.key==='ArrowRight'&&!$('next').hidden)next();if(e.key==='ArrowLeft'&&!$('prev').disabled)$('prev').click()});
+
+// ---- scale stage
+const stage=$('stage'),slides=$('slides');
+new ResizeObserver(()=>{slides.style.transform=`scale(${stage.clientWidth/1280})`}).observe(stage);
+if(innerWidth<820){$('player').classList.add('collapsed');$('tgl').setAttribute('aria-expanded',false)}
+
+// ---- title particles
+const cv=$('fx'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=Array.from({length:2600},()=>{const u=Math.random(),sp=Math.pow(Math.random(),1.8)*(Math.random()<.5?-1:1);return{u,sp,ph:Math.random()*6.28,r:Math.random()*1.6+.3,h:250+Math.random()*80,a:Math.random()*.7+.2}});
+function fx(now){
+  const k=still?0:now/1000;
+  cx.fillStyle='rgba(0,0,0,0)';cx.clearRect(0,0,1280,720);
+  for(const p of P){
+    const x=p.u*1400-60;
+    const base=650-x*0.42+Math.sin(x/170+k*.4)*55;
+    const y=base+p.sp*(90+x*0.08)+Math.sin(k*.8+p.ph)*4;
+    const pink=p.h>300;
+    cx.fillStyle=`hsla(${p.h},${pink?85:75}%,${pink?70:65}%,${p.a*(0.55+0.45*Math.sin(k+p.ph))})`;
+    cx.beginPath();cx.arc(x,y,p.r,0,6.28);cx.fill();
+  }
+}
+
+go(0);requestAnimationFrame(n=>{last=n;tick(n)});
+}
+</script>
+</body>
+</html>

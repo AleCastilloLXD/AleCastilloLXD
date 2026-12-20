@@ -21,14 +21,10 @@ export type Discipline = 'gtm' | 'learning';
 
 export interface Project {
   id: number;
-  /** Filters this case appears under (GTM Enablement, Learning Design). */
+  /** Filters this case appears under (GTM Enablement, Learning Experience). */
   disciplines: Discipline[];
-  /** Featured view: one flagship case and two secondary ones. */
-  featured?: 'flagship' | 'secondary';
   /** Executive summary at the top of the case (falls back to the card description). */
   summary?: string;
-  /** One-line hook for the featured cards. */
-  tagline?: string;
   /** Executive summary fields shown at the top of the case. */
   scope?: string;
   audience?: string;
@@ -41,6 +37,12 @@ export interface Project {
   description: string;
   image: string;
   imageAlt: string;
+  /** Visual at the top of the case, before the summary (falls back to image). */
+  hero?: string;
+  heroAlt?: string;
+  /** Screen recording shown as the top visual, with image as its poster. */
+  video?: string;
+  videoLabel?: string;
   // Detail View Fields
   role: string;
   timeline: string;
@@ -69,13 +71,4 @@ export interface ContactInfo {
   linkedin: string;
   location: string;
   cv: string;
-}
-
-export interface GalleryItem {
-  title: string;
-  caption: string;
-  /** Poster image; also the full image when there is no video. */
-  image: string;
-  imageAlt: string;
-  video?: string;
 }

@@ -1,5 +1,5 @@
 import { Sparkles, Target, Accessibility } from 'lucide-react';
-import { NavItem, Service, Project, ExperienceCard, ContactInfo, GalleryItem } from './types';
+import { NavItem, Service, Project, ExperienceCard, ContactInfo } from './types';
 
 // NAVIGATION
 export const NAV_ITEMS: NavItem[] = [
@@ -13,7 +13,7 @@ export const CONTACT: ContactInfo = {
   email: "castillo.alita@gmail.com",
   linkedin: "https://www.linkedin.com/in/ale-castillo-ld",
   location: "Querétaro, Mexico (US Central Time)",
-  cv: "/Alejandra-Castillo-Instructional-Designer.pdf",
+  cv: "/Alejandra-Castillo-Resume.pdf",
 };
 
 // SERVICES (Used for historical context, currently unused in UI)
@@ -24,8 +24,6 @@ export const PROJECTS: Project[] = [
   {
     id: 21,
     disciplines: ['gtm'],
-    featured: 'flagship',
-    tagline: "Call-based insights to targeted learning.",
     summary: "A sales-call diagnostic based on real Gong recordings revealed a product-knowledge gap. I used that insight with the enablement team to shape onboarding, refresher training and practical job aids for sellers across NORAM and EMEA.",
     scope: "Onboarding, team-wide refresher and a 5-week self-paced SAP enablement journey",
     audience: "New hires, AEs, BDRs, SDRs, SEs and CSMs across NORAM and EMEA",
@@ -34,8 +32,8 @@ export const PROJECTS: Project[] = [
     category: "Sales Enablement",
     year: "Global SaaS company · NORAM & EMEA",
     description: "The gap wasn't discovery. A diagnostic based on real sales calls revealed a product-knowledge gap. I helped translate that insight into targeted onboarding, refresher training and in-call job aids.",
-    image: "/sales-readiness-sap-journey.webp",
-    imageAlt: "Program map of the five-week, self-paced SAP enablement journey, week by week, with the time each week takes.",
+    image: "/case-sales-readiness-hero.webp",
+    imageAlt: "Sales enablement case study, from call data to targeted learning, in four steps: 01 Diagnose, a simulated call based on real Gong recordings; 02 Pinpoint, sellers read the need but picked the wrong solution; 03 Design, onboarding and MindTickle call simulations; 04 Support, in-call job aids for quick product lookups.",
     role: "Global Enablement Learning Experience Designer",
     timeline: "4 months, diagnostic to rollout",
     tools: ["Gong call recordings", "MindTickle", "Call simulations", "Job aids", "Microlearning", "Canva"],
@@ -64,8 +62,6 @@ export const PROJECTS: Project[] = [
   {
     id: 22,
     disciplines: ['gtm', 'learning'],
-    featured: 'secondary',
-    tagline: "Interactive discovery scenario",
     summary: "An interactive, bilingual branching scenario that lets SaaS sellers practice discovery questions before recommending a solution.",
     scope: "Six scenes, 8 to 10 minutes, English with full Spanish localization",
     audience: "Account Executives and SDRs learning consultative discovery",
@@ -144,8 +140,6 @@ export const PROJECTS: Project[] = [
   {
     id: 23,
     disciplines: ['gtm'],
-    featured: 'secondary',
-    tagline: "Content governance",
     summary: "I audited partner content and developed practical governance guidance to support the transition from Highspot to Sana Labs.",
     scope: "Partner content: audit, keep/retire decisions, naming standards and SCORM testing",
     audience: "AEs, SEs, Customer Success and partners",
@@ -154,8 +148,8 @@ export const PROJECTS: Project[] = [
     category: "Content Governance",
     year: "Identity security SaaS · Migration still in progress when I left",
     description: "From duplicate decks and unowned versions to a more structured content migration. I audited partner materials and created governance guidance for the move from Highspot to Sana Labs.",
-    image: "/case-content-migration.svg",
-    imageAlt: "Diagram of the migration: audit partner content, decide what stays, set naming and governance rules, test the SCORM migration.",
+    image: "/case-content-migration-hero.webp",
+    imageAlt: "Content governance case study, from content chaos to one source of truth, in four steps: 01 Audit, inventory of all partner content; 02 Decide, keep or retire with partners and team; 03 Govern, naming rules for files and folders; 04 Migrate, test SCORM to reuse, update or rebuild.",
     role: "GTM Enablement Instructional Designer (partner content scope)",
     timeline: "Migration planning and testing, 2026",
     tools: ["Highspot", "Sana Labs", "SCORM", "Content audit", "Governance standards"],
@@ -292,6 +286,25 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: 28,
+    disciplines: ['learning'],
+    audience: "Managers at healthcare organizations",
+    title: "Giving Employees Feedback: A Rise Catalog Course",
+    category: "Catalog E-Learning",
+    year: "MedTrainer catalog course",
+    description: "An Articulate Rise course that guides managers through feedback criteria, interactive practice and a scored knowledge check.",
+    image: "/rise-giving-feedback-poster.jpg",
+    imageAlt: "Title screen of the Giving Employees Feedback course in Articulate Rise.",
+    video: "/rise-giving-feedback-clip.mp4",
+    videoLabel: "Giving Employees Feedback: 20-second silent screen recording of the Rise course",
+    role: "Learning Experience Designer: instructional design and Rise development",
+    timeline: "Built at MedTrainer",
+    tools: ["Articulate Rise 360", "Interactive practice", "Scored knowledge check"],
+    overview: "A course I designed and built in Articulate Rise for MedTrainer's off-the-shelf catalog, distributed to healthcare organizations through LMS partners. It guides managers through feedback criteria, interactive practice and a scored knowledge check. The source files stayed with the company, so this is a screen recording.",
+    challenges: [],
+    detailImages: [],
+  },
+  {
     id: 27,
     disciplines: ['learning'],
     scope: "Three stages, nine onboarding steps",
@@ -399,15 +412,4 @@ export const EXPERIENCE_CARDS: ExperienceCard[] = [
     solution: "Design to WCAG from the first storyboard: captions, contrast, keyboard navigation and plain language.",
     benefit: "Inclusive learning that works for every learner and every market."
   }
-];
-
-// ARTICULATE GALLERY (Learning design page): client and catalog work whose source files stayed with each company
-export const GALLERY: GalleryItem[] = [
-  {
-    title: "Giving Employees Feedback",
-    caption: "An Articulate Rise catalog course that guides managers through feedback criteria, interactive practice and a scored knowledge check. Designed and built by me for MedTrainer's off-the-shelf catalog, distributed to healthcare organizations through LMS partners.",
-    image: "/rise-giving-feedback-poster.jpg",
-    imageAlt: "Title screen of the Giving Employees Feedback course in Articulate Rise.",
-    video: "/rise-giving-feedback-clip.mp4",
-  },
 ];

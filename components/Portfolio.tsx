@@ -1,11 +1,18 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { PROJECTS, GALLERY } from '../constants';
+import { PROJECTS } from '../constants';
 import { Project, Discipline } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 
-const imgFit = (src: string) => (src.endsWith('.svg') ? 'object-contain' : 'object-cover');
+// Diagrams and case-study infographics are shown whole; photos and screens fill the frame.
+const imgFit = (src: string) => (src.endsWith('.svg') || src.includes('-hero.') ? 'object-contain' : 'object-cover');
+/** Infographic backdrop color, so letterboxing blends into the graphic. */
+const frameBg = (src: string) => (src.includes('-hero.') ? 'bg-[#D3DEF7]' : 'bg-mist2');
 const shortTitle = (p: Project) => p.title.split(':')[0];
+/** Supporting images below the case; the top visual is not repeated. */
+const evidence = (p: Project) => p.detailImages.filter(i => i !== (p.hero ?? p.image));
+/** Thumbnail for the demo link: a screen from inside the demo, so it doesn't repeat the top visual. */
+const demoThumb = (p: Project) => evidence(p)[0];
 
 /** URL-friendly id for each case: the part of the title before the colon. */
 export const caseSlug = (p: Project) =>
@@ -18,18 +25,14 @@ const idFromHash = (hash: string): number | null => {
   return PROJECTS.find(p => caseSlug(p) === slug)?.id ?? null;
 };
 
-type Filter = 'featured' | Discipline | 'all';
+type Filter = 'all' | Discipline;
 const FILTERS: { id: Filter; label: string }[] = [
-  { id: 'featured', label: 'Featured' },
-  { id: 'gtm', label: 'GTM Enablement' },
-  { id: 'learning', label: 'Learning Design' },
   { id: 'all', label: 'All Work' },
+  { id: 'gtm', label: 'GTM Enablement' },
+  { id: 'learning', label: 'Learning Experience' },
 ];
 
 const listFor = (f: Filter): Project[] => {
-  if (f === 'featured') {
-    return [...PROJECTS.filter(p => p.featured === 'flagship'), ...PROJECTS.filter(p => p.featured === 'secondary')];
-  }
   if (f === 'all') return PROJECTS;
   // Cases that belong only to this filter come first; shared ones (e.g. The Discovery Lab) go last.
   return PROJECTS.filter(p => p.disciplines.includes(f)).sort((a, b) => a.disciplines.length - b.disciplines.length);
@@ -42,7 +45,7 @@ const btnPrimary =
   'inline-flex items-center gap-2 min-h-[44px] text-[1.0625rem] font-semibold text-mint-ink hover:text-plum underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2';
 
 export const Portfolio: React.FC = () => {
-  const [filter, setFilter] = useState<Filter>('featured');
+  const [filter, setFilter] = useState<Filter>('all');
   const [selectedId, setSelectedId] = useState<number | null>(() => idFromHash(window.location.hash));
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -127,9 +130,6 @@ export const Portfolio: React.FC = () => {
     </button>
   );
 
-  const flagship = PROJECTS.find(p => p.featured === 'flagship');
-  const secondary = PROJECTS.filter(p => p.featured === 'secondary');
-
   return (
     <section id="work" aria-labelledby="work-title" className="scroll-mt-16 px-4 sm:px-6 lg:px-8 py-14 md:py-20">
       <div className="max-w-[1240px] mx-auto">
@@ -157,69 +157,17 @@ export const Portfolio: React.FC = () => {
           {`${FILTERS.find(f => f.id === filter)?.label}: ${current.length} case studies`}
         </p>
 
-        {filter === 'featured' && flagship ? (
-          <div className="flex flex-col gap-5">
-            {/* Flagship */}
-            <article className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] bg-lilac border border-lilac-strong">
-              <div className="bg-white aspect-[16/10] md:aspect-auto md:min-h-[320px] border-b md:border-b-0 md:border-r border-lilac-strong">
-                <img src={flagship.image} alt={flagship.imageAlt} width={1200} height={750} className={`w-full h-full object-left-top ${imgFit(flagship.image)}`} />
-              </div>
-              <div className="p-6 md:p-10 flex flex-col gap-3">
-                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink">Featured case study · {flagship.category}</p>
-                <h3 className="font-display text-[1.75rem] md:text-[2.25rem] leading-tight font-bold text-plum">{shortTitle(flagship)}</h3>
-                <p className="text-lg font-semibold text-plum">{flagship.tagline}</p>
-                <p className="text-base md:text-lg text-ink leading-relaxed max-w-[62ch]">{flagship.description}</p>
-                <p className="text-[0.9375rem] text-ink">{flagship.year}</p>
-                {readCase(flagship, 'mt-auto pt-2 text-lg')}
-              </div>
-            </article>
-
-            {/* Two secondary cases with different treatments */}
-            <div className="grid md:grid-cols-2 gap-5">
-              {secondary.map(p => {
-                const dark = !!p.link;
-                return (
-                  <article key={p.id} className={`flex flex-col ${dark ? 'bg-plum text-white' : 'bg-[#E3F7F3] border border-mint'}`}>
-                    <div className={`aspect-[16/9] overflow-hidden ${dark ? 'bg-plum-700' : 'bg-white border-b border-mint'}`}>
-                      <img src={p.detailImages[0] && dark ? p.detailImages[0] : p.image} alt={p.imageAlt} loading="lazy" width={1200} height={675} className={`w-full h-full object-top ${imgFit(p.detailImages[0] && dark ? p.detailImages[0] : p.image)}`} />
-                    </div>
-                    <div className="p-6 md:p-8 flex flex-col gap-2 flex-1">
-                      <p className={`text-sm font-semibold uppercase tracking-[0.12em] ${dark ? 'text-mint' : 'text-mint-ink'}`}>
-                        {p.tagline}{dark && p.demoDuration ? ` · ${p.demoDuration} demo` : ''}
-                      </p>
-                      <h3 className={`font-display text-[1.375rem] md:text-[1.625rem] leading-snug font-bold ${dark ? 'text-white' : 'text-plum'}`}>{shortTitle(p)}</h3>
-                      <p className={`text-base md:text-lg leading-relaxed ${dark ? 'text-white/85' : 'text-ink'}`}>{p.description}</p>
-                      <p className={`text-[0.9375rem] ${dark ? 'text-white/80' : 'text-ink'}`}>{p.year}</p>
-                      <div className="mt-auto pt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-                        {dark && p.link && (
-                          <a
-                            href={p.link.href}
-                            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 bg-mint text-plum text-[1.0625rem] font-semibold hover:bg-[#C2F0E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-plum"
-                          >
-                            <Play size={16} aria-hidden="true" /> Try the demo
-                          </a>
-                        )}
-                        {readCase(p, '', dark)}
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-            <p className="text-base md:text-lg text-ink">
-              More in{' '}
-              <button type="button" onClick={() => setFilter('learning')} className="inline-flex items-center min-h-[44px] font-semibold text-mint-ink underline underline-offset-4 hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">Learning Design</button>
-              {' '}and{' '}
-              <button type="button" onClick={() => setFilter('all')} className="inline-flex items-center min-h-[44px] font-semibold text-mint-ink underline underline-offset-4 hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">All Work</button>.
-            </p>
-          </div>
-        ) : (
           <>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {current.map(p => (
                 <article key={p.id} className="flex flex-col bg-white border border-lilac-strong">
-                  <div className="aspect-[16/10] overflow-hidden bg-mist2">
+                  <div className={`relative aspect-[16/10] overflow-hidden ${frameBg(p.image)}`}>
                     <img src={p.image} alt="" loading="lazy" width={1200} height={750} className={`w-full h-full ${imgFit(p.image)}`} />
+                    {p.video && (
+                      <span aria-hidden="true" className="keep-round absolute inset-0 m-auto w-12 h-12 bg-plum/90 text-white flex items-center justify-center">
+                        <Play size={20} className="ml-0.5" />
+                      </span>
+                    )}
                   </div>
                   <p className={`px-5 py-2 text-sm font-semibold uppercase tracking-wider ${tone(p)}`}>{p.category}</p>
                   <div className="p-5 flex flex-col gap-2 flex-1">
@@ -239,29 +187,7 @@ export const Portfolio: React.FC = () => {
               ))}
             </div>
 
-            {(filter === 'learning' || filter === 'all') && GALLERY.length > 0 && (
-              <div className="mt-12 border-t border-lilac pt-10">
-                <h3 className="font-display text-2xl font-bold text-plum mb-2">Selected Articulate work</h3>
-                <p className="text-base md:text-lg text-ink mb-6 max-w-[68ch]">Client and catalog projects built in Storyline and Rise. Source files remain with each organization, so these are recordings and screens.</p>
-                <div className="grid md:grid-cols-2 gap-6">
-                  {GALLERY.map(item => (
-                    <figure key={item.title} className="border border-lilac-strong bg-white">
-                      {item.video ? (
-                        <video src={item.video} poster={item.image} controls muted loop playsInline preload="none" aria-label={`${item.title}: 20-second silent screen recording`} className="w-full aspect-[4/3] object-cover bg-mist2" />
-                      ) : (
-                        <img src={item.image} alt={item.imageAlt} loading="lazy" className="w-full aspect-[4/3] object-cover" />
-                      )}
-                      <figcaption className="p-5">
-                        <span className="block font-display text-lg font-bold text-plum mb-1">{item.title}</span>
-                        <span className="block text-ink text-base md:text-lg leading-relaxed">{item.caption}</span>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </div>
-            )}
           </>
-        )}
       </div>
 
       {/* Case study view */}
@@ -308,6 +234,29 @@ export const Portfolio: React.FC = () => {
               {/* 01 Identification */}
               <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mint-ink mb-3">{project.category}</p>
               <h2 id="case-title" className="font-display text-[2.1rem] leading-[1.1] md:text-5xl md:leading-[1.12] font-bold tracking-tight text-plum mb-3 [text-wrap:balance]">{project.title}</h2>
+              {/* Hook: the project's main visual comes before the summary */}
+              <figure className={`mt-5 mb-6 border border-lilac-strong ${frameBg(project.hero ?? project.image)}`}>
+                {project.video ? (
+                  <video
+                    key={project.video}
+                    src={project.video}
+                    poster={project.image}
+                    controls
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    aria-label={project.videoLabel ?? project.title}
+                    className="w-full h-auto max-h-[560px] bg-mist2"
+                  />
+                ) : (
+                  <img
+                    src={project.hero ?? project.image}
+                    alt={project.heroAlt ?? project.imageAlt}
+                    className="w-full h-auto max-h-[560px] object-contain"
+                  />
+                )}
+              </figure>
               <p className="text-lg text-ink leading-relaxed max-w-[70ch] mb-1">{project.summary ?? project.description}</p>
               <p className="text-sm text-ink mb-6">{project.year}</p>
 
@@ -317,8 +266,10 @@ export const Portfolio: React.FC = () => {
                   href={project.link.href}
                   className="group mb-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-3 sm:pr-6 border-2 border-plum bg-white hover:bg-lilac transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mint-ink focus-visible:ring-offset-2"
                 >
-                  <span className="relative block shrink-0 w-full sm:w-56 aspect-[16/10] overflow-hidden bg-mist2 border border-lilac-strong">
-                    <img src={project.image} alt="" width={448} height={280} className={`w-full h-full ${imgFit(project.image)} transition-transform duration-300 group-hover:scale-105`} />
+                  <span className="relative block shrink-0 w-full sm:w-56 aspect-[16/10] overflow-hidden bg-lilac border border-lilac-strong">
+                    {demoThumb(project) && (
+                      <img src={demoThumb(project)} alt="" width={448} height={280} className={`w-full h-full ${imgFit(demoThumb(project)!)} transition-transform duration-300 group-hover:scale-105`} />
+                    )}
                     <span aria-hidden="true" className="keep-round absolute inset-0 m-auto w-12 h-12 bg-plum/90 text-white flex items-center justify-center">
                       <Play size={20} className="ml-0.5" />
                     </span>
@@ -398,24 +349,26 @@ export const Portfolio: React.FC = () => {
                   </section>
                 )}
 
-                <section>
-                  <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Evidence</h3>
-                  <div className="grid gap-6">
-                    {[project.image, ...project.detailImages.filter(i => i !== project.image)].map((img, i) => {
-                      const di = project.detailImages.indexOf(img);
-                      const caption = di >= 0 && project.detailCaptions?.[di] ? project.detailCaptions[di] : project.imageAlt;
-                      return (
-                        <figure key={img} className="border border-lilac-strong bg-white">
-                          <a href={img} target="_blank" rel="noopener noreferrer" className="block bg-mist2 focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
-                            <img src={img} alt="" loading="lazy" className="w-full h-auto" />
-                            <span className="sr-only">Open full-size image in a new tab</span>
-                          </a>
-                          {caption && <figcaption className="p-4 text-[0.9375rem] md:text-base text-ink leading-relaxed">{caption}</figcaption>}
-                        </figure>
-                      );
-                    })}
-                  </div>
-                </section>
+                {evidence(project).length > 0 && (
+                  <section>
+                    <h3 className="font-display text-2xl md:text-[1.75rem] font-bold text-plum mb-4">Evidence</h3>
+                    <div className="grid gap-6">
+                      {evidence(project).map(img => {
+                        const di = project.detailImages.indexOf(img);
+                        const caption = project.detailCaptions?.[di];
+                        return (
+                          <figure key={img} className="border border-lilac-strong bg-white">
+                            <a href={img} target="_blank" rel="noopener noreferrer" className="block bg-mist2 focus:outline-none focus-visible:ring-2 focus-visible:ring-plum">
+                              <img src={img} alt="" loading="lazy" className="w-full h-auto" />
+                              <span className="sr-only">Open full-size image in a new tab</span>
+                            </a>
+                            {caption && <figcaption className="p-4 text-[0.9375rem] md:text-base text-ink leading-relaxed">{caption}</figcaption>}
+                          </figure>
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
 
                 {project.accessibility && (
                   <section>

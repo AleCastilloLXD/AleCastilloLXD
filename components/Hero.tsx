@@ -13,13 +13,13 @@ export const Hero: React.FC = () => (
         transition={{ duration: 0.5 }}
         className="md:col-span-3"
       >
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-mint mb-4">Senior Learning Experience Designer</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-mint mb-4">Senior Learning Experience Designer | Sales &amp; GTM Enablement</p>
         <h1 id="hero-title" className="font-display font-bold tracking-tight text-[2.5rem] leading-[1.1] sm:text-5xl lg:text-[4.25rem] lg:leading-[1.08] mb-5 [text-wrap:balance]">
           Learning that changes what people do<span className="text-mint">.</span>
         </h1>
         <p className="text-lg md:text-xl leading-normal text-white/90 max-w-[60ch] mb-8">
-          I design performance-focused learning for global teams, with experience in B2B SaaS sales enablement and regulated
-          industries. I turn complex knowledge into practical tools, scenarios and learning programs.
+          I design performance-focused learning experiences for global teams, specializing in B2B SaaS, sales readiness, and
+          healthcare compliance.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 mb-5">
           <a
